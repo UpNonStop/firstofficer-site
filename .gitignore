@@ -1,2 +1,4 @@
 tools/
 hb-*.html
+# the desk chatter gate is committed: the daily feed task runs it
+!tools/desk_chatter.py

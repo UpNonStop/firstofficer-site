@@ -169,3 +169,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 if(!s.getItem('fo_ft')){var q=new URLSearchParams(location.search),u={};['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','ref'].forEach(function(k){var v=q.get(k);if(v)u[k]=v.slice(0,120)});
 var r=document.referrer||'';if(r.indexOf(location.origin)===0)r='';s.setItem('fo_ft',JSON.stringify({at:new Date().toISOString(),landing:(location.pathname+location.search).slice(0,300),referrer:r.slice(0,300),utm:u}))}
 s.setItem('fo_pv',String((parseInt(s.getItem('fo_pv'),10)||0)+1))}catch(e){}})();
+
+/* Our Desk Chatter (assets/fo-chatter.js): the ticker's program news from data/desk-chatter.json, on every page */
+(function(){var c=document.currentScript,b=c&&c.src?c.src.replace(/assets\/fo-chrome\.js(?:[?#].*)?$/,''):'';if(document.querySelector('script[data-fo-chatter]'))return;var s=document.createElement('script');s.src=b+'assets/fo-chatter.js';s.async=true;s.setAttribute('data-fo-chatter','');document.head.appendChild(s)})();
