@@ -44,7 +44,7 @@ var CSS = ":host{" + decl(LIGHT) + "}\n@media (prefers-color-scheme:dark){:host{
 ".tick.chat .E{color:var(--tk-e)}.tick.chat .B{color:var(--tk-b)}.tick.chat .R{color:var(--tk-r)}.tick.chat .L{color:var(--tk-l)}",
 ".tick.chat .tkp{background:linear-gradient(90deg,var(--tk-bg0) 0,var(--tk-bg) 42%);color:var(--tk-mute)}",
 ".tick.chat .tkp:hover{color:var(--tk-strong)}",
-".tick.chat .tr{--capw:268px;gap:12px;padding-left:12px;margin-left:var(--capw);animation-duration:var(--dur,400s);animation-delay:0s;transition:opacity .25s ease}",
+".tick.chat .tr{--capw:314px;gap:12px;padding-left:12px;margin-left:var(--capw);animation-duration:var(--dur,400s);animation-delay:0s;transition:opacity .25s ease}",
 ".tick.chat.go .tr{animation-duration:var(--dur,400s)}",
 ".tick.chat .tr.swap{opacity:0}",
 /* each line is a message pill: the program's mark as its avatar, the program in the ticker's mono, the line in DM Sans */
@@ -69,7 +69,7 @@ var CSS = ":host{" + decl(LIGHT) + "}\n@media (prefers-color-scheme:dark){:host{
 ".tick.chat .st b.w{color:var(--tk-strong)}",
 ".tick.chat span.nt{display:inline;margin:0 14px;color:var(--tk-mute);text-transform:none;letter-spacing:.01em;font-size:12px;font-family:'DM Sans Italic','DM Sans',system-ui,sans-serif;font-style:italic!important}",
 /* the desk: every line lands here */
-".tick.chat .dk{--capw:268px;position:absolute;left:0;top:0;bottom:0;z-index:3;width:var(--capw);display:flex;align-items:center;gap:9px;padding:0 36px 0 14px;background:linear-gradient(90deg,var(--tk-bg) 0,var(--tk-bg) calc(100% - 30px),var(--tk-bg0) 100%);pointer-events:none}",
+".tick.chat .dk{--capw:314px;position:absolute;left:0;top:0;bottom:0;z-index:3;width:var(--capw);display:flex;align-items:center;gap:9px;padding:0 36px 0 14px;background:linear-gradient(90deg,var(--tk-bg) 0,var(--tk-bg) calc(100% - 30px),var(--tk-bg0) 100%);pointer-events:none}",
 ".tick.chat span.dkl{gap:7.5px}",
 ".tick.chat span.dkw{gap:.7em}",
 ".tick.chat .dkl b{color:var(--tk-accent)}",
@@ -159,7 +159,7 @@ function mount(tick, sr, feed) {
   tr.classList.add("swap");
   tick.classList.add("chat"); tick.setAttribute("aria-label", "Our Desk Chatter");
   var dk = document.createElement("div"); dk.className = "dk"; dk.setAttribute("aria-hidden", "true");
-  dk.innerHTML = '<span class="dkl"><span class="dkw"><b>Our Desk</b><b>Chatter</b></span><i>' + fmt(Math.max.apply(null, days)) + '</i></span><span class="dks"></span>';
+  dk.innerHTML = '<span class="dkl"><span class="dkw"><b>Our Desk</b><b>Chatter</b></span><i>' + fmt(Math.max.apply(null, days), true) + '</i></span><span class="dks"></span>';
   tick.insertBefore(dk, tr);
   tr.innerHTML = sequence(lines, programs, stamp, false) + sequence(lines, programs, stamp, true);
   var dks = dk.querySelector(".dks"), n = tr.children.length / 2, filers = [], both = [];
