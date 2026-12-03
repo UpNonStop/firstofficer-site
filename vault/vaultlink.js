@@ -128,9 +128,9 @@ export function unpackLink(frag) {
 /** A booking a card link is for: one line that names no one, the most it may cost in US dollars, and the card's last 4. */
 export const bookingOk = (B) => !!B && typeof B.line === 'string' && /^[\x20-\x7e]{6,160}$/.test(B.line) && /^\d{1,6}(\.\d{2})?$/.test(String(B.amount || '')) && Number(B.amount) > 0 && /^\d{4}$/.test(String(B.last4 || ''));
 
-/* ---- the words a person agrees to on the page: compliance.md 13.11, version 3, a draft for counsel ---- */
-export const WORDS_VERSION = 'Vault consent, version 3';
-export const WORDS = 'I agree that UpNonStop LLC, which runs First Officer, keeps the travel details and documents I send on this page, such as my name as on my passport, my passports and visas, and my airline and hotel accounts, in its private vault in Google Drive, so it can plan and book travel for me and my company. They are encrypted on my device before they are sent. Only First Officer\'s staff can open them. This page cannot show them again, not even to me, and a person viewing them in the vault cannot download, print or copy them. Each passport, visa or travel authorization is deleted when it expires or is replaced, and everything is deleted 30 days after I stop being a client. A program sign-in is kept only if I choose to give it, sealed, until I take it back. For a card, First Officer keeps its last 4 digits, its expiry and its billing address, never its full number or security code, which I send only for one booking and which are deleted once its ticket is issued. First Officer never keeps my Social Security number or bank sign-ins. I can see, correct or delete what is kept, or take this back, at any time by writing to compliance@upnonstop.com. (Vault consent, version 3.)';
+/* ---- the words a person agrees to on the page: compliance.md 13.11, version 4, a draft for counsel ---- */
+export const WORDS_VERSION = 'Vault consent, version 4';
+export const WORDS = 'I agree that UpNonStop LLC, which runs First Officer, keeps the travel details and documents I send on this page, such as my name as on my passport, my passports and visas, and my airline and hotel accounts, in its private vault in Google Drive, so it can plan and book travel for me and my company. They are encrypted on my device before they are sent. Only First Officer\'s staff can open them. This page cannot show them again, not even to me, and a person viewing them in the vault cannot download, print or copy them. Each passport, visa or travel authorization is deleted when it expires or is replaced, and everything is deleted 30 days after I stop being a client. For a card, First Officer keeps its last 4 digits, its expiry and its billing address, never its full number or security code. First Officer never asks for or keeps a password, a sign-in, my Social Security number or my bank details. I can see, correct or delete what is kept, or take this back, at any time by writing to compliance@upnonstop.com. (Vault consent, version 4.)';
 export const childWords = (name) => 'I am ' + name + '\'s parent or legal guardian, ' + name + ' is under the age of majority where they live, and I agree, for them, to the above for their details and documents.';
 /** The exact words for one consent: the paragraph, then one sentence for each child it is given for. */
 export const wordsFor = (children) => [WORDS].concat((children || []).map(childWords)).join(' ');
@@ -139,9 +139,9 @@ export const wordsTemplate = (n) => (n ? WORDS + ' ' + childWords('[the child\'s
 /** The short version, above the words, in the client's own terms. */
 export const IN_SHORT = [
   'First Officer keeps these details and documents only to plan and book your travel.',
-  'They are encrypted on this device before they leave it. Only your First Officer advisor can open them.',
+  'They are encrypted on this device before they leave it. Only First Officer\'s desk can open them.',
   'Once sent, this page cannot show them again, not even to you.',
-  'A sign-in is kept only if you choose to give it. A card\'s full number is never kept.',
+  'We never ask for a password or a sign-in, and never for a card\'s full number.',
   'You can see, correct or delete what is kept, or take this back, at any time.',
 ];
 
