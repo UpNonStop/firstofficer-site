@@ -44,7 +44,7 @@ var CSS = ":host{" + decl(LIGHT) + "}\n@media (prefers-color-scheme:dark){:host{
 ".tick.chat .E{color:var(--tk-e)}.tick.chat .B{color:var(--tk-b)}.tick.chat .R{color:var(--tk-r)}.tick.chat .L{color:var(--tk-l)}",
 ".tick.chat .tkp{background:linear-gradient(90deg,var(--tk-bg0) 0,var(--tk-bg) 42%);color:var(--tk-mute)}",
 ".tick.chat .tkp:hover{color:var(--tk-strong)}",
-".tick.chat .tr{--capw:314px;gap:12px;padding-left:12px;margin-left:var(--capw);animation-duration:var(--dur,400s);animation-delay:0s;transition:opacity .25s ease}",
+".tick.chat .tr{--capw:222px;gap:12px;padding-left:12px;margin-left:var(--capw);animation-duration:var(--dur,400s);animation-delay:0s;transition:opacity .25s ease}",
 ".tick.chat.go .tr{animation-duration:var(--dur,400s)}",
 ".tick.chat .tr.swap{opacity:0}",
 /* each line is a message pill: the program's mark as its avatar, the program in the ticker's mono, the line in DM Sans */
@@ -69,8 +69,13 @@ var CSS = ":host{" + decl(LIGHT) + "}\n@media (prefers-color-scheme:dark){:host{
 ".tick.chat .st b.w{color:var(--tk-strong)}",
 ".tick.chat span.nt{display:inline;margin:0 14px;color:var(--tk-mute);text-transform:none;letter-spacing:.01em;font-size:12px;font-family:'DM Sans Italic','DM Sans',system-ui,sans-serif;font-style:italic!important}",
 /* the desk: every line lands here */
-".tick.chat .dk{--capw:314px;position:absolute;left:0;top:0;bottom:0;z-index:3;width:var(--capw);display:flex;align-items:center;gap:9px;padding:0 36px 0 14px;background:linear-gradient(90deg,var(--tk-bg) 0,var(--tk-bg) calc(100% - 30px),var(--tk-bg0) 100%);pointer-events:none}",
-".tick.chat span.dkl{gap:7.5px}",
+".tick.chat .dk{--capw:222px;position:absolute;left:0;top:0;bottom:0;z-index:3;width:var(--capw);display:flex;align-items:center;gap:9px;padding:0 36px 0 14px;background:linear-gradient(90deg,var(--tk-bg) 0,var(--tk-bg) calc(100% - 30px),var(--tk-bg0) 100%);pointer-events:none}",
+".tick.chat span.dkl{display:grid;align-items:center;justify-items:start}",
+/* the label and the date share one slot: the date shows 5s in every 15s */
+".tick.chat .dkl>span.dkw,.tick.chat .dkl>i{grid-area:1/1;transition:opacity .4s ease}",
+".tick.chat .dkl>i{opacity:0;white-space:nowrap}",
+".tick.chat .dk.dt .dkl>span.dkw{opacity:0}",
+".tick.chat .dk.dt .dkl>i{opacity:1}",
 ".tick.chat span.dkw{gap:.7em}",
 ".tick.chat .dkl b{color:var(--tk-accent)}",
 ".tick.chat .dkl i{color:var(--tk-mute)}",
@@ -85,15 +90,16 @@ var CSS = ":host{" + decl(LIGHT) + "}\n@media (prefers-color-scheme:dark){:host{
 ".tick.chat .dks span.ck{display:none;position:absolute;right:-5px;top:-4px;width:9px;height:9px;border-radius:50%;background:#FA1896;box-shadow:0 0 0 1.5px var(--tk-bg)}",
 ".tick.chat .dks span.lg:last-child span.ck{display:block}",
 ".tick.chat .dks span.ck::after{content:\"\";position:absolute;left:3.1px;top:1.4px;width:2px;height:4px;border:solid #fff;border-width:0 1.3px 1.3px 0;transform:rotate(45deg)}",
-"@container (max-width:1000px){.tick.chat .tr{--capw:222px}.tick.chat .dk{--capw:222px}.tick.chat .dkl i{display:none}}",
+"@container (max-width:1000px){.tick.chat .tr{--capw:222px}.tick.chat .dk{--capw:222px}}",
 /* phones: the name stacks in 2 lines (the site's 11px floor holds), so the lines keep most of the strip */
-"@container (max-width:520px){.tick.chat .tr{--capw:152px}.tick.chat .dk{--capw:152px;padding:0 30px 0 12px}.tick.chat span.dkw{flex-direction:column;align-items:flex-start;gap:0;line-height:12px}}",
-"@media (prefers-reduced-motion:reduce){.tick.chat .it.vis .pip i,.tick.chat .dks span.lg.in{animation:none}.tick.chat .tr{transition:none}}"
+"@container (max-width:520px){.tick.chat .tr{--capw:152px}.tick.chat .dk{--capw:152px;padding:0 30px 0 12px}.tick.chat span.dkw{flex-direction:column;align-items:flex-start;gap:0;line-height:12px}.tick.chat .dkl>i{white-space:normal;max-width:6.5em;line-height:12px}}",
+"@media (prefers-reduced-motion:reduce){.tick.chat .it.vis .pip i,.tick.chat .dks span.lg.in{animation:none}.tick.chat .tr,.tick.chat .dkl>span.dkw,.tick.chat .dkl>i{transition:none}}"
 ].join("\n");
 
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c]; }); }
 function day(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]).getTime() : NaN; }
 function fmt(t, year) { var d = new Date(t); return MON[d.getMonth()] + " " + d.getDate() + (year ? ", " + d.getFullYear() : ""); }
+function dash(t) { var d = new Date(t); return MON[d.getMonth()] + "-" + d.getDate() + "-<wbr>" + d.getFullYear(); }   /* the desk label: Dec-2-2026 */
 function range(a, b) {
   if (a === b) return fmt(a, true);
   var ya = new Date(a).getFullYear(), yb = new Date(b).getFullYear();
@@ -159,8 +165,9 @@ function mount(tick, sr, feed) {
   tr.classList.add("swap");
   tick.classList.add("chat"); tick.setAttribute("aria-label", "Our Desk Chatter");
   var dk = document.createElement("div"); dk.className = "dk"; dk.setAttribute("aria-hidden", "true");
-  dk.innerHTML = '<span class="dkl"><span class="dkw"><b>Our Desk</b><b>Chatter</b></span><i>' + fmt(Math.max.apply(null, days), true) + '</i></span><span class="dks"></span>';
+  dk.innerHTML = '<span class="dkl"><span class="dkw"><b>Our Desk</b><b>Chatter</b></span><i>' + dash(Math.max.apply(null, days)) + '</i></span><span class="dks"></span>';
   tick.insertBefore(dk, tr);
+  (function rotate() { setTimeout(function () { dk.classList.add("dt"); setTimeout(function () { dk.classList.remove("dt"); rotate(); }, 5000); }, 10000); })();   /* label 10s, date 5s */
   tr.innerHTML = sequence(lines, programs, stamp, false) + sequence(lines, programs, stamp, true);
   var dks = dk.querySelector(".dks"), n = tr.children.length / 2, filers = [], both = [];
   for (var i = 0; i < tr.children.length; i++) { var el = tr.children[i]; if (el.dataset.id) { both.push(el); if (i < n) filers.push(el); } }
