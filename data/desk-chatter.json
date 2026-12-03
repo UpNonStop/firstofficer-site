@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
   "9": {
@@ -18,14 +18,19 @@
    "f": "11-ihg",
    "c": "Hotels"
   },
-  "19": {
-   "n": "American",
-   "f": "19-american",
+  "18": {
+   "n": "Delta",
+   "f": "18-delta",
    "c": "US airlines"
   },
   "20": {
    "n": "Southwest",
    "f": "20-southwest",
+   "c": "US airlines"
+  },
+  "22": {
+   "n": "Frontier",
+   "f": "22-frontier",
    "c": "US airlines"
   },
   "24": {
@@ -78,6 +83,15 @@
    "announced": false
   },
   {
+   "key": "frontier-travel-tuesday-2026-12",
+   "program": 22,
+   "pillar": "E",
+   "text": "Opt-in adds 5 miles and 5 status points per $1, bundles booked by Dec 7",
+   "date": "2026-12-01",
+   "ends": "2026-12-07",
+   "announced": false
+  },
+  {
    "key": "flyingblue-saf-xp-rate-2026-12",
    "program": 26,
    "pillar": "L",
@@ -105,21 +119,21 @@
    "announced": false
   },
   {
+   "key": "delta-cruises-5x-cyber-2026-11",
+   "program": 18,
+   "pillar": "E",
+   "text": "5x miles on Delta Cruises bookings through Dec 15",
+   "date": "2026-11-30",
+   "ends": "2026-12-15",
+   "announced": false
+  },
+  {
    "key": "southwest-shopping-cyber-2026-11",
    "program": 20,
    "pillar": "E",
    "text": "2,000 bonus points on $200 via Rapid Rewards Shopping, through Dec 6",
    "date": "2026-11-30",
    "ends": "2026-12-06",
-   "announced": false
-  },
-  {
-   "key": "american-buy-miles-cyber-2026-11",
-   "program": 19,
-   "pillar": "E",
-   "text": "Up to 50% off purchases of 500,000 or more miles through Dec 2",
-   "date": "2026-11-27",
-   "ends": "2026-12-02",
    "announced": false
   },
   {
