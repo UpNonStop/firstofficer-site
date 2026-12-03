@@ -7,7 +7,7 @@ Run from the repo root:
     python3 tools/check_rules.py --quiet    # failures and the verdict only
     python3 tools/check_rules.py --root DIR # check another checkout
 
-It reads legal/promises.json and checks every page a reader can open:
+It reads legal/promises.json and checks every page a reader can open, and llms.txt:
 
   1. banned_claims    no page says what the registry bans
   2. required_lines   every content page carries the lines the registry requires
@@ -100,6 +100,12 @@ def load(root):
                     raise CannotSee(f"{rel} could not be read: {e}")
     if not pages:
         raise CannotSee("no pages found. Run this from the repo root, or pass --root")
+    # crawler text: llms.txt is read by AI answer engines as the site's own summary, so it is held to the same claims
+    for extra in ("llms.txt",):
+        p = os.path.join(root, extra)
+        if os.path.isfile(p):
+            with open(p, encoding="utf-8") as f:
+                pages[extra] = "<pre>" + html.escape(f.read()) + "</pre>"
     scripts = {}
     assets = os.path.join(root, "assets")
     if os.path.isdir(assets):
@@ -156,7 +162,7 @@ def check(root):
 
     # 2. required lines, on every content page at the root
     not_content = {e["file"]: e.get("why", "") for e in reg.get("not_content_pages", [])}
-    content = [p for p in sorted(pages) if "/" not in p and not is_redirect_stub(pages[p]) and p not in not_content]
+    content = [p for p in sorted(pages) if "/" not in p and p.endswith(".html") and not is_redirect_stub(pages[p]) and p not in not_content]
     for r in reg.get("required_lines", []):
         want = re.sub(r"\s+", " ", r["text"])
         for p in content:
