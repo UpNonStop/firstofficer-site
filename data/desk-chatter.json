@@ -1,0 +1,135 @@
+{
+ "schema": 1,
+ "updated": "2026-12-02",
+ "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
+ "programs": {
+  "9": {
+   "n": "Marriott",
+   "f": "09-marriott",
+   "c": "Hotels"
+  },
+  "10": {
+   "n": "Hilton",
+   "f": "10-hilton",
+   "c": "Hotels"
+  },
+  "11": {
+   "n": "IHG",
+   "f": "11-ihg",
+   "c": "Hotels"
+  },
+  "19": {
+   "n": "American",
+   "f": "19-american",
+   "c": "US airlines"
+  },
+  "20": {
+   "n": "Southwest",
+   "f": "20-southwest",
+   "c": "US airlines"
+  },
+  "24": {
+   "n": "Atmos Rewards",
+   "f": "24-atmos-rewards",
+   "c": "US airlines"
+  },
+  "26": {
+   "n": "Flying Blue",
+   "f": "26-flying-blue",
+   "c": "Partner airlines"
+  },
+  "32": {
+   "n": "Singapore",
+   "f": "32-singapore",
+   "c": "Partner airlines"
+  },
+  "34": {
+   "n": "Etihad",
+   "f": "34-etihad",
+   "c": "Partner airlines"
+  }
+ },
+ "lines": [
+  {
+   "key": "atmos-buy-points-bonus-2026-12",
+   "program": 24,
+   "pillar": "E",
+   "text": "Up to 100% bonus on purchased points through Dec 19",
+   "date": "2026-12-02",
+   "ends": "2026-12-19",
+   "announced": false
+  },
+  {
+   "key": "marriott-giving-match-2026-12",
+   "program": 9,
+   "pillar": "L",
+   "text": "Points donated to charity matched 5x through Dec 8, up to 25 million",
+   "date": "2026-12-01",
+   "ends": "2026-12-08",
+   "announced": false
+  },
+  {
+   "key": "hilton-latam-pass-2026-12",
+   "program": 10,
+   "pillar": "B",
+   "text": "Points convert to LATAM Pass miles from Dec 1, both ways in 2027",
+   "date": "2026-12-01",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "flyingblue-saf-xp-rate-2026-12",
+   "program": 26,
+   "pillar": "L",
+   "text": "SAF XP rate went from 1 per 2,000 Miles to 1 per 3,000 on Dec 1",
+   "date": "2026-12-01",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "singapore-offline-fee-2026-12",
+   "program": 32,
+   "pillar": "L",
+   "text": "Offline service fee went from $25 to $50 on Dec 1",
+   "date": "2026-12-01",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "ihg-4x-cyber-2026-11",
+   "program": 11,
+   "pillar": "E",
+   "text": "4x points with registration on stays booked by Dec 3, nights by Dec 31",
+   "date": "2026-11-30",
+   "ends": "2026-12-03",
+   "announced": false
+  },
+  {
+   "key": "southwest-shopping-cyber-2026-11",
+   "program": 20,
+   "pillar": "E",
+   "text": "2,000 bonus points on $200 via Rapid Rewards Shopping, through Dec 6",
+   "date": "2026-11-30",
+   "ends": "2026-12-06",
+   "announced": false
+  },
+  {
+   "key": "american-buy-miles-cyber-2026-11",
+   "program": 19,
+   "pillar": "E",
+   "text": "Up to 50% off purchases of 500,000 or more miles through Dec 2",
+   "date": "2026-11-27",
+   "ends": "2026-12-02",
+   "announced": false
+  },
+  {
+   "key": "etihad-maldivian-2026-11",
+   "program": 34,
+   "pillar": "B",
+   "text": "Miles book flights on Maldivian, the Maldives airline, from Nov 27",
+   "date": "2026-11-27",
+   "ends": null,
+   "announced": false
+  }
+ ]
+}

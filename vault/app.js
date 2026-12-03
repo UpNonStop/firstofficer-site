@@ -2,8 +2,8 @@
 // (Ohad, 11/20/2026: "client can only upload, never read their upload (only operator), for safety and security reasons").
 // What it asks is Ohad's list (11/20/2026): the name exactly as on the passport, each passport with its photo page, the
 // Known Traveler and redress numbers, each visa and travel authorization with its dates and page, airline and hotel
-// accounts with a sign-in only where the person chooses to give one, and for the owner each card on file: everything but
-// its number. A card's number and code come only for one booking, by a link of its own (the card step below).
+// accounts (never a sign-in), and for the owner each card on file: everything but its number. Since 12/03/2026 (Ohad, on the
+// compliance check) the page takes no sign-in and no card number: a booking runs with the client signed in on their own device.
 //
 // The link carries all the page needs after # (a browser never sends that part to a server): a Cloud Storage policy the
 // desk signed that lets this page add files to one folder and do nothing else, the desk's public key, and the names.
@@ -12,7 +12,7 @@
 // Nothing is kept in this browser: no storage, no cookie, and nothing from anywhere but Google Cloud Storage and the
 // ledger, which the page's own content policy enforces.
 
-import { unpackLink, intakeFields, intakeKey, wordsFor, childWords, WORDS, WORDS_VERSION, IN_SHORT, CARD_VERSION, cardWords } from './vaultlink.js';
+import { unpackLink, intakeFields, intakeKey, wordsFor, childWords, WORDS, WORDS_VERSION, IN_SHORT } from './vaultlink.js';
 import { seal, sha256, b64u } from './fov.js';
 
 const CONSENT_URL = 'https://cuzuzzbezswvejnoskum.supabase.co/functions/v1/fo-vault-consent';
@@ -188,12 +188,12 @@ function consentStep() {
       S.busy = false; go.disabled = false; go.textContent = 'Agree and continue'; say(e.message || 'That did not go through. Try again.');
     }
   });
-  mount(head('Your travel details,', 'sent safely.', [L.from ? h('b', null, 'For ' + L.from + '. ') : null, 'Your First Officer advisor asks for these, to plan and book your travel. They are sealed on this device before they leave it, and only your advisor can open them.']),
+  mount(head('Your travel details,', 'sent safely.', [L.from ? h('b', null, 'For ' + L.from + '. ') : null, 'The First Officer desk asks for these, to plan your travel and book it with you. They are sealed on this device before they leave it, and only the desk can open them.']),
     steps('consent'),
     h('section.card', { 'aria-labelledby': 'v-ask' }, h('h2', { id: 'v-ask' }, 'What is asked'), h('p.lede', null, 'Asked on ' + when(asked) + '. This link works until ' + when(L.exp * 1000) + '.'), whoList()),
     h('section.card', { 'aria-labelledby': 'v-consent' }, h('h2', { id: 'v-consent' }, 'Your consent'),
       h('p.lede', null, 'Before anything is sent, in short:'),
-      h('ul.short', null, IN_SHORT.map((t) => h('li', null, h('span', null, t)))),
+      h('ul.short', null, IN_SHORT.map((t) => t.replace('your First Officer advisor', 'the First Officer desk').replace('A sign-in is kept only if you choose to give it. ', '')).map((t) => h('li', null, h('span', null, t)))),
       h('details.words', null, h('summary', null, 'The words you agree to'), h('blockquote', null, h('p', null, WORDS), kids.map((k) => h('p', null, childWords(k.name))))),
       h('label.fl', null, h('span', null, 'Your full name'), name, h('small.v', { id: 'v-sig' }, 'Typed as your signature.')),
       self ? h('label.tick', null, tickSelf, h('span', null, 'I agree to these words, for myself.')) : null,
@@ -237,15 +237,10 @@ function personForm(p) {
   if (p.parts.includes('accounts')) {
     const accounts = repeat(() => {
       const it = { Program: line('Program', RULE.text, { need: true, hint: 'Such as United MileagePlus or World of Hyatt.' }), Member: line('Member number', RULE.member, { need: true }), Name: line('Name on the account', RULE.text, {}) };
-      const keep = h('input', { type: 'checkbox' }); const user = line('Sign-in name', RULE.text, { hint: 'The email, username or member number it asks for.' }); const pw = line('Password', (v) => (v.length > 200 ? { err: 'That is longer than this line takes.' } : { v }), { type: 'password', ac: 'off' });
-      const agree = h('input', { type: 'checkbox' }); const agreeErr = h('small.ferr', { role: 'alert', hidden: true });
-      const signBox = h('div.signin', { hidden: true }, grid(user, pw), h('label.tick', null, agree, h('span', null, 'I agree that First Officer keeps this sign-in, sealed, to book in this account for me, until I take it back.')), agreeErr);
-      keep.addEventListener('change', () => { signBox.hidden = !keep.checked; });
-      Object.assign(it, { keep, user, pw, agree, agreeErr });
-      it.node = h('div', null, grid(it.Program, it.Member, it.Name), h('label.tick', null, keep, h('span', null, 'Also give the sign-in for this account, so your advisor can book in it')), signBox); return it;
+      it.node = h('div', null, grid(it.Program, it.Member, it.Name)); return it;
     }, 'Add another account', true);
     F.accounts = accounts;
-    F.sections.push(h('div.part', null, h('h3', null, 'Airline and hotel accounts'), h('p.sub', null, 'A sign-in only if you choose to give it: never a bank\'s or a card\'s.'), accounts.node));
+    F.sections.push(h('div.part', null, h('h3', null, 'Airline and hotel accounts'), h('p.sub', null, 'No sign-ins and no passwords. On a booking you sign in on your own device, and the desk guides you.'), accounts.node));
   }
   if (p.parts.includes('cards')) {
     const cards = repeat(() => {
@@ -255,7 +250,7 @@ function personForm(p) {
       it.node = h('div', null, grid(it.Whose, it.Called, it.Name, it.Last4, it.Exp), grid(it.B1, it.B2, it.City, it.State, it.Zip, it.Country)); return it;
     }, 'Add another card', true);
     F.cards = cards;
-    F.sections.push(h('div.part', null, h('h3', null, 'Cards on file'), h('p.sub', null, 'Never the full number or the security code: those you send only for one booking, by a link of its own.'), cards.node));
+    F.sections.push(h('div.part', null, h('h3', null, 'Cards on file'), h('p.sub', null, 'Never the full number or the security code.'), cards.node));
   }
   F.node = h('section.card.person', { 'aria-label': p.name }, h('h2', null, p.name), F.sections);
   return F;
@@ -287,14 +282,6 @@ function readForm(F) {
   if (F.accounts) for (const it of F.accounts.items) {
     if (blank(it)) continue;
     const v = { Program: val(it.Program), 'Member number': val(it.Member), 'Name on the account': val(it.Name), signin: null };
-    if (it.keep.checked) {
-      it.agreeErr.hidden = true;
-      const u = it.user.input.value.trim(); const pw = it.pw.input.value;
-      if (!u || !pw) { (u ? it.pw : it.user).err.textContent = 'Both the sign-in name and the password, or untick the box.'; (u ? it.pw : it.user).err.hidden = false; bad++; }
-      else if (u.length > 120 || pw.length > 200) { it.user.err.textContent = 'That is longer than this line takes.'; it.user.err.hidden = false; bad++; }
-      else if (!it.agree.checked) { it.agreeErr.textContent = 'Tick the box to give it, or untick the box above.'; it.agreeErr.hidden = false; bad++; }
-      else v.signin = { u, p: pw, agreed: true };
-    }
     body.accounts.push(v);
   }
   if (F.cards) for (const it of F.cards.items) {
@@ -340,56 +327,15 @@ function detailsStep() {
       S.busy = false; go.disabled = false; prog.hidden = true; errEl.textContent = (e.message || 'Not sent. Try again.') + ' What was sent before it stays sent.'; errEl.hidden = false;
     }
   });
-  mount(head('Your consent', 'is recorded.', 'Now the details your advisor asked for. Type each one as it is on the document. Everything is sealed on this device before it is sent.'),
+  mount(head('Your consent', 'is recorded.', 'Now the details the desk asked for. Type each one as it is on the document. Everything is sealed on this device before it is sent.'),
     steps('details'), forms.map((F) => F.node),
     h('section.card', null, errEl, prog, go,
-      h('p.seal', null, sealIcon(), h('span', null, 'Once sent, nothing can be opened from this page again, not even by you. Only your First Officer advisor can open it. You can open this link again until ' + when(L.exp * 1000) + ' to send more.'))));
+      h('p.seal', null, sealIcon(), h('span', null, 'Once sent, nothing can be opened from this page again, not even by you. Only the First Officer desk can open it. You can open this link again until ' + when(L.exp * 1000) + ' to send more.'))));
 }
 
-/* ---- a card, for one booking: its number and code, sealed, deleted once the ticket is issued ---- */
-function cardStep() {
-  const B = L.booking; const p = self;
-  const name = line('Name on the card', RULE.text, { need: true, ac: 'cc-name' });
-  const num = line('Card number', (v) => { const d = v.replace(/[\s-]/g, ''); if (!/^\d{13,19}$/.test(d) || !luhn(d)) return { err: 'That is not a whole card number. Check each digit.' }; if (d.slice(-4) !== B.last4) return { err: 'This card does not end in ' + B.last4 + ', the card this booking is for.' }; return { v: d }; }, { need: true, ac: 'cc-number', mode: 'numeric' });
-  const exp = line('Expires', RULE.mmyy, { need: true, ac: 'cc-exp', ph: 'MM/YY', mode: 'numeric' });
-  const cvc = line('Security code', (v) => (/^\d{3,4}$/.test(v) ? { v } : { err: 'The 3 or 4 digits on the card.' }), { need: true, ac: 'cc-csc', mode: 'numeric', max: 4 });
-  const sig = h('input.fld', { type: 'text', autocomplete: 'name', autocapitalize: 'words', spellcheck: 'false' }); const tick = h('input', { type: 'checkbox' });
-  const errEl = h('p.err', { role: 'alert', hidden: true }); const go = h('button.btn.pk.wide', { type: 'button' }, 'Authorize and send');
-  const words = cardWords(B);
-  go.addEventListener('click', async () => {
-    if (S.busy) return;
-    errEl.hidden = true; const say = (t) => { errEl.textContent = t; errEl.hidden = false; };
-    const got = [name, num, exp, cvc].map((x) => x.read());
-    if (got.some((r) => r.bad)) return say('A line needs another look, marked above. Nothing was sent.');
-    const signer = sig.value.trim().replace(/\s+/g, ' ');
-    if (signer.length < 3 || signer.length > 80) return say('Type your full name, as your signature.');
-    if (!tick.checked) return say('Tick the box to authorize this card for this booking, or close this page.');
-    S.busy = true; go.disabled = true; go.textContent = 'Recording your authorization';
-    try {
-      const fp = await sha256(words); const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      const j = await ledger({ kind: 'card', as: { [p.pid]: 'self' }, words: { version: CARD_VERSION, sha256: fp }, booking: B, device: { tz } }, 'authorization');
-      go.textContent = 'Sealing and sending the card';
-      const body = { kind: 'card', version: CARD_VERSION, words, sha256: fp, signer, booking: B, card: { name: got[0].v, number: got[1].v, exp: got[2].v, cvc: got[3].v }, ledger: { seq: j.seq, row_hash: j.row_hash, at: j.at }, device: { tz, lang: navigator.language || '', ua: navigator.userAgent.slice(0, 300) }, page: PAGE, link: L.link };
-      await send({ t: 'card', l: L.link, i: p.pid, e: B.last4, a: new Date().toISOString() }, new TextEncoder().encode(JSON.stringify(body)), null, '-card');
-      [name, num, exp, cvc].forEach((x) => x.clear()); body.card = null;
-      S.sent.push({ who: p.name, card: B.last4 });
-      S.busy = false; doneStep(); focusTop();
-    } catch (e) { S.busy = false; go.disabled = false; go.textContent = 'Authorize and send'; say(e.message || 'That did not go through. Try again.'); }
-  });
-  mount(head('A card for', 'one booking.', [L.from ? h('b', null, 'For ' + L.from + '. ') : null, 'Your First Officer advisor asks for this card to pay the taxes and fees of one booking. It is sealed on this device before it leaves it, and deleted once the ticket is issued.']),
-    steps('card'),
-    h('section.card', { 'aria-labelledby': 'v-bk' }, h('h2', { id: 'v-bk' }, 'The booking'), h('dl.bk', null, h('dt', null, 'For'), h('dd', null, B.line), h('dt', null, 'Up to'), h('dd', null, '$' + Number(B.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' in taxes, fees and carrier charges'), h('dt', null, 'The card'), h('dd', null, 'The one ending ' + B.last4)),
-      h('p.lede', null, 'This link works until ' + when(L.exp * 1000) + '.')),
-    h('section.card', { 'aria-labelledby': 'v-cd' }, h('h2', { id: 'v-cd' }, 'The card'), grid(name, num, exp, cvc),
-      h('details.words', { open: true }, h('summary', null, 'What you authorize'), h('blockquote', null, h('p', null, words))),
-      h('label.fl', null, h('span', null, 'Your full name'), sig, h('small.v', null, 'Typed as your signature.')), h('label.tick', null, tick, h('span', null, 'I authorize this card for this booking, as written above.')),
-      errEl, go, h('p.seal', null, sealIcon(), h('span', null, 'Once sent, this page cannot show the card again. Your advisor opens it for this booking only.'))));
-}
-
-/* ---- step 3: done ---- */
 function doneStep() {
   const said = (x) => x.card ? 'The card ending ' + x.card + ', for the booking' : [x.counts.passports ? plural(x.counts.passports, 'passport') : '', x.counts.visas ? plural(x.counts.visas, 'visa or authorization', 'visas or authorizations') : '', x.counts.accounts ? plural(x.counts.accounts, 'account') + (x.counts.signins ? ' (' + plural(x.counts.signins, 'sign-in') + ')' : '') : '', x.counts.cards ? plural(x.counts.cards, 'card') : '', x.counts.files ? plural(x.counts.files, 'page') : ''].filter(Boolean).join(', ') || 'their details';
-  mount(head('Sent.', 'Thank you.', isBooking ? 'Your advisor has the card for this booking. It is deleted once the ticket is issued, and this page cannot show it again.' : 'Your First Officer advisor has them now. For your safety, this page cannot open them again, not even for you.'),
+  mount(head('Sent.', 'Thank you.', 'The First Officer desk has them now. For your safety, this page cannot open them again, not even for you.'),
     steps('done'),
     h('section.card', { 'aria-labelledby': 'v-sent' }, h('h2', { id: 'v-sent' }, 'What you sent'),
       S.sent.length ? h('ul.sent', null, S.sent.map((x) => h('li', null, h('span', null, x.who, h('small', null, said(x)))))) : h('p.lede', null, 'Your consent, and nothing more yet.'),
@@ -398,8 +344,8 @@ function doneStep() {
 }
 
 /* ---- a link that is not whole, or has ended ---- */
-if (!L) mount(head('This link', 'is not complete.', 'Open it again from the message it came in. If it still says this, ask your First Officer advisor for a new one.'));
-else if (L.exp * 1000 <= Date.now()) mount(head('This link', 'has ended.', 'For your safety, a link works for 7 days at most. Ask your First Officer advisor for a new one.'));
-else if (isBooking) cardStep();
+if (!L) mount(head('This link', 'is not complete.', 'Open it again from the message it came in. If it still says this, ask the desk in your thread for a new one.'));
+else if (L.exp * 1000 <= Date.now()) mount(head('This link', 'has ended.', 'For your safety, a link works for 7 days at most. Ask the desk in your thread for a new one.'));
+else if (isBooking) mount(head('This page no longer', 'takes card numbers.', 'Nothing was sent. For the taxes and fees on a booking, you pay on your own device, and the desk guides you. Message the desk in your thread.'));
 else consentStep();
 window.addEventListener('hashchange', () => location.reload());

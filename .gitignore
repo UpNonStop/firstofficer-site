@@ -5,3 +5,5 @@ tools/*
 !tools/check_rules.py
 !tools/test_check_rules.py
 hb-*.html
+# the desk chatter gate is committed: the daily feed task runs it
+!tools/desk_chatter.py
