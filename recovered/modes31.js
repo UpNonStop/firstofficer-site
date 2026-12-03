@@ -31,7 +31,7 @@ function render(){
   $$('.mpane').forEach(function(e){e.innerHTML=H[e.dataset.t]});
   /* page copy, second person; the persona is only the example */
   k('fromx',x(p.from));
-  k('spendlab',poss(p.first)+' spend today');  k('spend','$'+p.spend+'K');k('spendsub','a year on cards, earning '+x(p.from));
+  k('spendlab',poss(p.first)+' spend');  k('spend','$'+p.spend+'K');k('spendsub','a year on cards, earning '+x(p.from));
   k('cats',p.cats.slice(0,3).map(function(c){return '<li><span>'+c[0]+'</span><b>'+x(c[2])+'</b><u><i style="width:'+Math.round(c[1]/mx*100)+'%"></i></u></li>'}).join(''),1);
   k('before',pts(before));k('after',pts(after));
   var bb=$('[data-k="barb"]'),ba=$('[data-k="bara"]');bb.style.width='0';ba.style.width='0';
