@@ -207,7 +207,7 @@
  "backend_hosts_check": "first-officer repo: supabase/functions/_tests/check_outbound_hosts.py",
  "required_lines": [
   {
-   "text": "Every owner shown is a fictional example. All figures are illustrative estimates. An educational tool, not a licensed financial advisor.",
+   "text": "Every owner shown is a fictional example. All figures are illustrative estimates. An educational tool, not a licensed financial advisor, investment advisor or fiduciary.",
    "why": "the footer disclaimer, on every content page"
   },
   {
