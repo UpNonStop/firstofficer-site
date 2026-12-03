@@ -13,6 +13,7 @@ var BASE = me && me.src ? me.src.replace(/assets\/fo-chatter\.js(?:[?#].*)?$/, "
 var SPEED = +window.FO_CHATTER_SPEED || 93;   /* px a second: 1.5x the tips ticker's 62 */
 var WINDOW_DAYS = 7, MIN_PROGRAMS = 6, DAY = 864e5;
 var PIL = {E: "Earn", B: "Burn", R: "Return", L: "Learn"};
+var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var NOTE_L2 = "Point transfers are typically irreversible. Always confirm current rates and availability directly with the program before transferring.";
 var NOTE_TM = "Not affiliated with, endorsed or sponsored by any bank, airline or hotel program. Program names and logos are trademarks of their owners, shown for identification only.";
@@ -92,14 +93,14 @@ var CSS = ":host{" + decl(LIGHT) + "}\n@media (prefers-color-scheme:dark){:host{
 ".tick.chat .dks span.ck::after{content:\"\";position:absolute;left:3.1px;top:1.4px;width:2px;height:4px;border:solid #fff;border-width:0 1.3px 1.3px 0;transform:rotate(45deg)}",
 "@container (max-width:1000px){.tick.chat .tr{--capw:222px}.tick.chat .dk{--capw:222px}}",
 /* phones: the name stacks in 2 lines (the site's 11px floor holds), so the lines keep most of the strip */
-"@container (max-width:520px){.tick.chat .tr{--capw:152px}.tick.chat .dk{--capw:152px;padding:0 30px 0 12px}.tick.chat span.dkw{flex-direction:column;align-items:flex-start;gap:0;line-height:12px}.tick.chat .dkl>i{white-space:normal;max-width:6.5em;line-height:12px}}",
+"@container (max-width:520px){.tick.chat .tr{--capw:152px}.tick.chat .dk{--capw:152px;padding:0 30px 0 12px}.tick.chat span.dkw{flex-direction:column;align-items:flex-start;gap:0;line-height:12px}.tick.chat .dkl>i{display:flex;flex-direction:column;align-items:flex-start;line-height:12px}.tick.chat .dkl>i .dsp{display:none}}",
 "@media (prefers-reduced-motion:reduce){.tick.chat .it.vis .pip i,.tick.chat .dks span.lg.in{animation:none}.tick.chat .tr,.tick.chat .dkl>span.dkw,.tick.chat .dkl>i{transition:none}}"
 ].join("\n");
 
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c]; }); }
 function day(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? new Date(+m[1], m[2] - 1, +m[3]).getTime() : NaN; }
 function fmt(t, year) { var d = new Date(t); return MON[d.getMonth()] + " " + d.getDate() + (year ? ", " + d.getFullYear() : ""); }
-function dash(t) { var d = new Date(t); return MON[d.getMonth()] + "-" + d.getDate() + "-<wbr>" + d.getFullYear(); }   /* the desk label: Dec-2-2026 */
+function dash(t) { var d = new Date(t); return '<span>' + MONTH[d.getMonth()] + '</span><span class="dsp">-</span><span>' + d.getDate() + "-" + d.getFullYear() + "</span>"; }   /* the desk label: December-2-2026, two lines on phones */
 function range(a, b) {
   if (a === b) return fmt(a, true);
   var ya = new Date(a).getFullYear(), yb = new Date(b).getFullYear();
@@ -180,12 +181,28 @@ function mount(tick, sr, feed) {
     dks.appendChild(c);
     while (dks.children.length > 3) dks.removeChild(dks.firstChild);
   }
+  /* the date takes exactly the width of "Our Desk Chatter", whatever the month: its letter spacing is set to fit */
+  var dkw = dk.querySelector(".dkw"), dt = dk.querySelector(".dkl>i");
+  function spread(el, want) {
+    el.style.letterSpacing = "";
+    var have = el.getBoundingClientRect().width, n = el.textContent.length;
+    if (!want || !have || !n) return;
+    el.style.letterSpacing = ((parseFloat(getComputedStyle(el).letterSpacing) || 0) + (want - have) / n).toFixed(2) + "px";
+  }
+  function fit() {
+    var want = dkw.getBoundingClientRect().width, parts = dt.children;
+    for (var k = 0; k < parts.length; k++) parts[k].style.letterSpacing = "";
+    dt.style.letterSpacing = "";
+    if (getComputedStyle(dkw).flexDirection === "column") { spread(parts[0], want); spread(parts[2], want); }   /* phones: each of the two lines */
+    else spread(dt, want);
+  }
   function measure() {
     var half = tr.offsetWidth / 2; if (!half) return;
     tr.style.setProperty("--dur", (half / SPEED).toFixed(2) + "s");
     var base = tr.getBoundingClientRect().left;
     lefts = both.map(function (el) { return el.getBoundingClientRect().left - base; });
     capEdge = dk.offsetWidth - 52;   /* where a pill's mark slides under the desk */
+    fit();
   }
   function frame() {
     raf = requestAnimationFrame(frame);
