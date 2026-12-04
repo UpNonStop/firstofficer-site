@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
   "9": {
@@ -11,11 +11,6 @@
   "10": {
    "n": "Hilton",
    "f": "10-hilton",
-   "c": "Hotels"
-  },
-  "11": {
-   "n": "IHG",
-   "f": "11-ihg",
    "c": "Hotels"
   },
   "18": {
@@ -46,11 +41,6 @@
   "32": {
    "n": "Singapore",
    "f": "32-singapore",
-   "c": "Partner airlines"
-  },
-  "34": {
-   "n": "Etihad",
-   "f": "34-etihad",
    "c": "Partner airlines"
   }
  },
@@ -110,15 +100,6 @@
    "announced": false
   },
   {
-   "key": "ihg-4x-cyber-2026-11",
-   "program": 11,
-   "pillar": "E",
-   "text": "4x points with registration on stays booked by Dec 3, nights by Dec 31",
-   "date": "2026-11-30",
-   "ends": "2026-12-03",
-   "announced": false
-  },
-  {
    "key": "delta-cruises-5x-cyber-2026-11",
    "program": 18,
    "pillar": "E",
@@ -134,15 +115,6 @@
    "text": "2,000 bonus points on $200 via Rapid Rewards Shopping, through Dec 6",
    "date": "2026-11-30",
    "ends": "2026-12-06",
-   "announced": false
-  },
-  {
-   "key": "etihad-maldivian-2026-11",
-   "program": 34,
-   "pillar": "B",
-   "text": "Miles book flights on Maldivian, the Maldives airline, from Nov 27",
-   "date": "2026-11-27",
-   "ends": null,
    "announced": false
   }
  ]
