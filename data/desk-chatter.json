@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
   "9": {
