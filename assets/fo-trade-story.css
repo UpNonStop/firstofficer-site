@@ -253,3 +253,10 @@ body.tstory .tmx .tmd .tmh .chk{line-height:1.45}
 /* Nov 22 · Safari: a card chip is an inline box, and Safari will break the line right after one, so ", then" and ", where the vendor
    takes cards" could start a new line with the comma. Each chip now carries its comma (.ccj); the line can still break after it. */
 body.tstory .ccj{white-space:nowrap}
+/* Dec 5 · the codes card: a card name that wraps inside its inline box left the comma floating beside the box, and a held
+   "(advertising)" or "(travel)" ran under the rate chip, on all 20 trade pages from 360 to 1440px. Here the chip flows as
+   text, not a box: its words wrap like the line around them, the comma stays on the last word, and nothing breaks before it
+   in Safari either, because an inline element (unlike an inline box) gives the line no break point. */
+body.tstory .ixl .cc{display:inline;white-space:normal}
+body.tstory .ixl .cc>i{display:inline-block;vertical-align:-4px;margin:0 7px 0 0}
+body.tstory .ixl .ccj{white-space:normal}
