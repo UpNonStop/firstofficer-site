@@ -24,3 +24,5 @@ jobs:
         run: python3 tools/test_check_rules.py
       - name: Every page against the registry
         run: python3 tools/check_rules.py
+      - name: Phone screenshots keep their transparent corners
+        run: python3 tools/check_shots.py

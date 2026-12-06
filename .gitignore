@@ -4,6 +4,8 @@
 tools/*
 !tools/check_rules.py
 !tools/test_check_rules.py
+# the phone screenshot check runs on every pull request too
+!tools/check_shots.py
 hb-*.html
 # the desk chatter gate is committed: the daily feed task runs it
 !tools/desk_chatter.py
