@@ -15,8 +15,8 @@ $$('.phx').forEach(function(box){
   var list=RND?raw:todSort(raw);if(!list.length)return;if(innerWidth<761)list=list.map(function(u){return u.replace(/(img\/rec\/bg\/\d\d)\.webp$/,'$1-m.webp')});
   var imgs=[],i=0,t=null,loaded=false,iv=+(box.getAttribute('data-iv')||8000);
   /* data-rand: the landing page's pool, same pick as the landing hero (one random photo per load), then a slow
-     crossfade through the rest in pool order. Loads only the photo on screen and the next one (31 remote photos). */
-  if(RND){var f0=parseInt(Q.get('ph0'),10);i=isNaN(f0)?(window.FO_BG0?FO_BG0.k%list.length:Math.floor(Math.random()*list.length)):((f0%list.length)+list.length)%list.length;
+     crossfade through the rest in pool order. Loads only the photo on screen and the next one. The first photo is the file the head script preloaded (sized for the screen). */
+  if(RND){var f0=parseInt(Q.get('ph0'),10);i=isNaN(f0)?(window.FO_BG0?FO_BG0.k%list.length:Math.floor(Math.random()*list.length)):((f0%list.length)+list.length)%list.length;if(isNaN(f0)&&window.FO_BG0&&FO_BG0.u&&FO_BG0.k<list.length)list[i]=FO_BG0.u;
     var mk=function(k){if(imgs[k])return imgs[k];var im=new Image();im.decoding='async';im.alt='';im.src=list[k];box.appendChild(im);imgs[k]=im;return im};
     var load0=function(){if(loaded)return;loaded=true;mk(i).className='on';if(!RM&&!SNAP&&list.length>1)mk((i+1)%list.length)};
     var step0=function(){if(list.length<2||document.documentElement.classList.contains('fo-still'))return;var a=mk(i);i=(i+1)%list.length;var b=mk(i);mk((i+1)%list.length);b.classList.remove('on');void b.offsetWidth;b.classList.add('on');setTimeout(function(){a.classList.remove('on')},2300)};

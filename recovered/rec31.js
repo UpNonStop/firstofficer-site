@@ -120,7 +120,7 @@ var desk=$('.desk');if(desk){
 })();
 
 /* hero photo field: dozens of low-opacity photos crossfading behind the approved hero */
-(function(){var top=document.getElementById('top');if(!top||top.querySelector('.mbg'))return;var N=31,box=document.createElement('div');box.className='rbg';box.setAttribute('aria-hidden','true');
+(function(){var top=document.getElementById('top');if(!top||top.querySelector('.mbg'))return;var N=25,box=document.createElement('div');box.className='rbg';box.setAttribute('aria-hidden','true');
   var a=document.createElement('i'),b=document.createElement('i');box.appendChild(a);box.appendChild(b);top.insertBefore(box,top.firstChild);
   var order=[];for(var k=0;k<N;k++)order.push(k);order.sort(function(){return Math.random()-.5});var n=0,cur=a;
   function src(k){return (window.FO_A||'')+'img/rec/bg/'+(k<10?'0':'')+k+'.webp'}
