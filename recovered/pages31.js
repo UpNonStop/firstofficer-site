@@ -2,7 +2,7 @@
 (function(){
 var A=window.FO_A||'',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 /* hero photos: low opacity, rotating, same pool as home */
-var bg=$('.mbg');if(bg&&!bg.classList.contains('tbg')){var N=[],SFX=innerWidth<761?'-m':'';for(var i=0;i<=30;i++)N.push(A+'img/rec/bg/'+(i<10?'0':'')+i+SFX+'.webp');
+var bg=$('.mbg');if(bg&&!bg.classList.contains('tbg')){var N=[],DPW=innerWidth*(window.devicePixelRatio||1),SFX=innerWidth<761?'-m':DPW>3000?'-x':DPW>2000?'-l':'';for(var i=0;i<=24;i++)N.push(A+'img/rec/bg/'+(i<10?'0':'')+i+SFX+'.webp');
 var off=window.FO_BG0?FO_BG0.k%N.length:Math.floor(Math.random()*N.length),cur=0,els=[0,1].map(function(){var e=document.createElement('i');bg.insertBefore(e,bg.firstChild);return e});
 /* one photo per visit: picked at random on each load (the phone-sized file on phones), it does not change while someone reads (Ohad, 31 Oct: "only when page reloads"); the first photo is already painted under the layers (--bg0, from the head) and clears once the layer is in */
 els[0].style.backgroundImage='url('+N[off]+')';els[0].classList.add('on');setTimeout(function(){bg.style.backgroundImage='none'},2600);

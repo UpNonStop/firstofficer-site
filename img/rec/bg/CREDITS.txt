@@ -1,32 +1,28 @@
-Hero photo pool: 31 photographs from Unsplash (unsplash.com/license), converted to webp for the site.
-img/rec/bg/00.webp  https://unsplash.com/photos/1507525428034-b723cf961d3e
-img/rec/bg/01.webp  https://unsplash.com/photos/1506929562872-bb421503ef21
-img/rec/bg/02.webp  https://unsplash.com/photos/1476514525535-07fb3b4ae5f1
-img/rec/bg/03.webp  https://unsplash.com/photos/1530789253388-582c481c54b0
-img/rec/bg/04.webp  https://unsplash.com/photos/1506905925346-21bda4d32df4
-img/rec/bg/05.webp  https://unsplash.com/photos/1501785888041-af3ef285b470
-img/rec/bg/06.webp  https://unsplash.com/photos/1469474968028-56623f02e42e
-img/rec/bg/07.webp  https://unsplash.com/photos/1433838552652-f9a46b332c40
-img/rec/bg/08.webp  https://unsplash.com/photos/1520250497591-112f2f40a3f4
-img/rec/bg/09.webp  https://unsplash.com/photos/1540202404-a2f29016b523
-img/rec/bg/10.webp  https://unsplash.com/photos/1519046904884-53103b34b206
-img/rec/bg/11.webp  https://unsplash.com/photos/1482938289607-e9573fc25ebb
-img/rec/bg/12.webp  https://unsplash.com/photos/1470770903676-69b98201ea1c
-img/rec/bg/13.webp  https://unsplash.com/photos/1512100356356-de1b84283e18
-img/rec/bg/14.webp  https://unsplash.com/photos/1537996194471-e657df975ab4
-img/rec/bg/15.webp  https://unsplash.com/photos/1582719478250-c89cae4dc85b
-img/rec/bg/16.webp  https://unsplash.com/photos/1542314831-068cd1dbfeeb
-img/rec/bg/17.webp  https://unsplash.com/photos/1455587734955-081b22074882
-img/rec/bg/18.webp  https://unsplash.com/photos/1571003123894-1f0594d2b5d9
-img/rec/bg/19.webp  https://unsplash.com/photos/1564501049412-61c2a3083791
-img/rec/bg/20.webp  https://unsplash.com/photos/1551882547-ff40c63fe5fa
-img/rec/bg/21.webp  https://unsplash.com/photos/1445019980597-93fa8acb246c
-img/rec/bg/22.webp  https://unsplash.com/photos/1596394516093-501ba68a0ba6
-img/rec/bg/23.webp  https://unsplash.com/photos/1578683010236-d716f9a3f461
-img/rec/bg/24.webp  https://unsplash.com/photos/1606046604972-77cc76aee944
-img/rec/bg/25.webp  https://unsplash.com/photos/1618773928121-c32242e63f39
-img/rec/bg/26.webp  https://unsplash.com/photos/1590490360182-c33d57733427
-img/rec/bg/27.webp  https://unsplash.com/photos/1562778612-e1e0cda9915c
-img/rec/bg/28.webp  https://unsplash.com/photos/1584132967334-10e028bd69f7
-img/rec/bg/29.webp  https://unsplash.com/photos/1566073771259-6a8506099945
-img/rec/bg/30.webp  https://unsplash.com/photos/1568084680786-a84f91d1153c
+Hero photo pool: 25 photographs from Envato Elements (license terms: help.elements.envato.com/hc/en-us/articles/360000628966-License-Terms), resized and converted to webp for the site.
+Each photo has 4 files: NN.webp (1920 wide), NN-l.webp (2880 wide), NN-x.webp (up to 3840 wide), NN-m.webp (phones).
+The full-size originals are not kept in this repository.
+img/rec/bg/00.webp  Overwater villas and beach, from above. Stock photo: den-belitsky / Envato Elements  https://elements.envato.com/aerial-view-of-beautiful-hotel-on-the-water-in-oce-DBGH8JS
+img/rec/bg/01.webp  New York at dawn. Stock photo: SeanPavone / Envato Elements  https://elements.envato.com/new-york-city-dawn-PCS8FKA
+img/rec/bg/02.webp  Santorini, the blue domes of Oia. Stock photo: elxeneize / Envato Elements  https://elements.envato.com/the-blue-churches-of-oia-PSNNHFD
+img/rec/bg/03.webp  Japan, Mt. Fuji through cherry blossom. Stock photo: SeanPavone / Envato Elements  https://elements.envato.com/fuji-in-spring-PYJ2UHL
+img/rec/bg/04.webp  London, Tower Bridge at sunrise. Stock photo: Chalabala / Envato Elements  https://elements.envato.com/skyline-of-london-2TLP5D9
+img/rec/bg/05.webp  Kyoto, pagoda street at twilight. Stock photo: SeanPavone / Envato Elements  https://elements.envato.com/kyoto-japan-pagoda-and-street-at-twilight-QX92W7Q
+img/rec/bg/06.webp  Dolomites, Lake Braies from above. Stock photo: baspentrubas / Envato Elements  https://elements.envato.com/beautiful-braies-lake-aerial-view-QP7BP3Y
+img/rec/bg/07.webp  Positano at dusk. Stock photo: SeanPavone / Envato Elements  https://elements.envato.com/positano-italy-along-the-amalfi-coast-9N2L4G6
+img/rec/bg/08.webp  Thailand, longtail boat on a clear beach. Stock photo: Netfalls / Envato Elements  https://elements.envato.com/holidays-paradise-beach-4294423
+img/rec/bg/09.webp  Paris, the Eiffel Tower over the Seine. Stock photo: yanadjana / Envato Elements  https://elements.envato.com/eiffel-tower-beautiful-spring-summer-photo-selecti-9HM5BLP
+img/rec/bg/10.webp  Overwater villa deck and pool. Stock photo: MikeeRogers / Envato Elements  https://elements.envato.com/gorgeous-travel-view-of-over-the-water-bungalow-VECYZFQ
+img/rec/bg/11.webp  French Alps, Lac Blanc at sunset. Stock photo: ivankmit / Envato Elements  https://elements.envato.com/colourful-sunset-on-lac-blanc-lake-in-france-alps-9TTDD8A
+img/rec/bg/12.webp  Canadian Rockies, Moraine Lake at sunrise. Stock photo: edb3_16 / Envato Elements  https://elements.envato.com/canadian-rockies-and-peyto-lake-viewed-from-the-to-67PNYUA
+img/rec/bg/13.webp  Positano from above. Stock photo: elxeneize / Envato Elements  https://elements.envato.com/aerial-view-of-the-beautiful-town-of-positano-C923NJZ
+img/rec/bg/14.webp  Venice, the Salute at sunset. Stock photo: photocreo / Envato Elements  https://elements.envato.com/venice-italy-santa-maria-della-salute-church-XYSUPF8
+img/rec/bg/15.webp  Overwater bungalows on a coral lagoon. Stock photo: mvaligursky / Envato Elements  https://elements.envato.com/over-water-bungalows-with-steps-into-green-coral-l-PPQ9Y48
+img/rec/bg/16.webp  Bali, Jatiluwih rice terraces at sunrise. Stock photo: antonpetrus / Envato Elements  https://elements.envato.com/beautiful-sunrise-over-the-jatiluwih-rice-terraces-7EXNKFL
+img/rec/bg/17.webp  Japan, Chureito pagoda and Mt. Fuji. Stock photo: SeanPavone / Envato Elements  https://elements.envato.com/fujiyoshida-japan-at-chureito-pagoda-and-mt-fuji-i-D82RBYM
+img/rec/bg/18.webp  Cappadocia, balloons over Goreme. Stock photo: nadezhdaz / Envato Elements  https://elements.envato.com/travel-to-goreme-cappadocia-turkey-EHEMNK8
+img/rec/bg/19.webp  Dolomites, Giau Pass at sunset. Stock photo: lkunl / Envato Elements  https://elements.envato.com/the-giau-pass-at-sunset-belluno-dolomites-south-ty-YRWZ8HZ
+img/rec/bg/20.webp  Seychelles, Anse Source d'Argent from above. Stock photo: Igor_Tichonow / Envato Elements  https://elements.envato.com/aerial-photo-of-amazing-granite-rocks-on-beautiful-8CDKDGD
+img/rec/bg/21.webp  Maldives, villas around a lagoon. Stock photo: DavePrimov / Envato Elements  https://elements.envato.com/maldivian-paradise-NZ2K4TX
+img/rec/bg/22.webp  Rome, the Colosseum at sunrise. Stock photo: Givaga / Envato Elements  https://elements.envato.com/colosseum-in-the-morning-P7EV3AR
+img/rec/bg/23.webp  Machu Picchu above the clouds. Stock photo: diegograndi / Envato Elements  https://elements.envato.com/panoramic-view-of-machu-picchu-inca-ruins-sacred-v-K49SYNC
+img/rec/bg/24.webp  Hawaii, Oahu shoreline. Stock photo: Galyna_Andrushko / Envato Elements  https://elements.envato.com/oahu-PXGC3FB

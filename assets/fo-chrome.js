@@ -46,6 +46,11 @@ function build(){
     var y=document.createElement('style');y.textContent='.foot .dr{background:#F3ECDF;box-shadow:0 0 0 1px rgba(110,80,40,.15),0 22px 44px -32px rgba(80,55,20,.4)}.foot .dri{background:#FBF7EF;border-color:rgba(110,80,40,.15)}.foot .dr .kick{color:#B80F68}';fs.appendChild(y);
     var fw=fs.querySelector('.more .wa');if(fw)fw.parentNode.removeChild(fw);
     if(!document.getElementById('fo-chrome-stick')){var d=document.createElement('style');d.id='fo-chrome-stick';d.textContent='@media (min-width:901px){#fo-header{display:contents}html{scroll-padding-top:84px}.cstk{top:92px}}';
+      /* the landing page only (Ohad, 6 Dec: "only in the landing page does it freeze to the already frozen top nav bar"): from 901px, where the
+         bar stays on screen, the ticker stays with it, right under the bar. On every other page the ticker keeps its place at the top of the
+         page and scrolls away. Anchored sections on the landing land below both. */
+      var pg=location.pathname.split('/').pop();
+      if(window.FO_HOME===true||pg===''||pg==='index.html'){var tks=document.createElement('style');tks.textContent='@media (min-width:901px){.tick{position:sticky!important;top:68px!important;z-index:299!important}}';hs.appendChild(tks);d.textContent+='@media (min-width:901px){html{scroll-padding-top:116px}}'}
       /* a page that hides sideways overflow on both html and body (the legal pages) makes body a scroller, and a sticky bar inside it never sticks: clip instead, same look */
       if(getComputedStyle(document.documentElement).overflowX!=='visible')d.textContent+='@media (min-width:901px){body{overflow-x:clip!important}}';
       document.head.appendChild(d)}})();

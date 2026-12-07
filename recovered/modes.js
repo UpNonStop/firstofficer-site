@@ -84,7 +84,7 @@ $$('.wnext').forEach(function(nb){nb.addEventListener('click',function(){idx=idx
 render();clock();setTimeout(function(){clock();setInterval(clock,60000)},(60-new Date().getSeconds())*1000);
 if(held)$('.mtb').classList.add('held');cycle();
 /* ---- hero photos: low opacity, rotating ---- */
-var bg=$('.mbg'),N=[];for(var i=0;i<=30;i++)N.push(A+'img/rec/bg/'+(i<10?'0':'')+i+'.webp');
+var bg=$('.mbg'),N=[];for(var i=0;i<=24;i++)N.push(A+'img/rec/bg/'+(i<10?'0':'')+i+'.webp');
 var off=Math.floor(Math.random()*N.length),cur=0,els=[0,1].map(function(){var e=document.createElement('i');bg.insertBefore(e,bg.firstChild);return e});
 els[0].style.backgroundImage='url('+N[off]+')';els[0].classList.add('on');
 if(!RM)setInterval(function(){var nx=els[1-cur];off=(off+1)%N.length;nx.style.backgroundImage='url('+N[off]+')';var im=new Image();im.onload=function(){nx.classList.add('on');els[cur].classList.remove('on');cur=1-cur};im.src=N[off]},5200);
