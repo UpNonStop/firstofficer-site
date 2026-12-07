@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
   "9": {
@@ -12,16 +12,6 @@
    "n": "Hilton",
    "f": "10-hilton",
    "c": "Hotels"
-  },
-  "18": {
-   "n": "Delta",
-   "f": "18-delta",
-   "c": "US airlines"
-  },
-  "20": {
-   "n": "Southwest",
-   "f": "20-southwest",
-   "c": "US airlines"
   },
   "22": {
    "n": "Frontier",
@@ -97,24 +87,6 @@
    "text": "Offline service fee went from $25 to $50 on Dec 1",
    "date": "2026-12-01",
    "ends": null,
-   "announced": false
-  },
-  {
-   "key": "delta-cruises-5x-cyber-2026-11",
-   "program": 18,
-   "pillar": "E",
-   "text": "5x miles on Delta Cruises bookings through Dec 15",
-   "date": "2026-11-30",
-   "ends": "2026-12-15",
-   "announced": false
-  },
-  {
-   "key": "southwest-shopping-cyber-2026-11",
-   "program": 20,
-   "pillar": "E",
-   "text": "2,000 bonus points on $200 via Rapid Rewards Shopping, through Dec 6",
-   "date": "2026-11-30",
-   "ends": "2026-12-06",
    "announced": false
   }
  ]
