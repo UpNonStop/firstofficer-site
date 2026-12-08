@@ -1,40 +1,57 @@
 {
  "schema": 1,
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
-  "9": {
-   "n": "Marriott",
-   "f": "09-marriott",
-   "c": "Hotels"
-  },
-  "10": {
-   "n": "Hilton",
-   "f": "10-hilton",
-   "c": "Hotels"
-  },
-  "22": {
-   "n": "Frontier",
-   "f": "22-frontier",
-   "c": "US airlines"
-  },
   "24": {
    "n": "Atmos Rewards",
    "f": "24-atmos-rewards",
    "c": "US airlines"
   },
-  "26": {
-   "n": "Flying Blue",
-   "f": "26-flying-blue",
+  "31": {
+   "n": "Emirates",
+   "f": "31-emirates",
    "c": "Partner airlines"
   },
-  "32": {
-   "n": "Singapore",
-   "f": "32-singapore",
+  "35": {
+   "n": "Turkish",
+   "f": "35-turkish",
+   "c": "Partner airlines"
+  },
+  "39": {
+   "n": "Qantas",
+   "f": "39-qantas",
    "c": "Partner airlines"
   }
  },
  "lines": [
+  {
+   "key": "emirates-buy-miles-bonus-2026-12",
+   "program": 31,
+   "pillar": "E",
+   "text": "Targeted Buy Miles bonus: up to 50% to Dec 10, up to 25% to Dec 22",
+   "date": "2026-12-08",
+   "ends": "2026-12-22",
+   "announced": false
+  },
+  {
+   "key": "turkish-malaysia-airlines-2026-12",
+   "program": 35,
+   "pillar": "E",
+   "text": "New partner Malaysia Airlines: flights earn Miles from Dec 8",
+   "date": "2026-12-08",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "qantas-status-on-the-ground-2026-12",
+   "program": 39,
+   "pillar": "R",
+   "text": "Status Credits from everyday spending start Dec 8, up to 140 a year",
+   "date": "2026-12-08",
+   "ends": null,
+   "announced": false
+  },
   {
    "key": "atmos-buy-points-bonus-2026-12",
    "program": 24,
@@ -42,51 +59,6 @@
    "text": "Up to 100% bonus on purchased points through Dec 19",
    "date": "2026-12-02",
    "ends": "2026-12-19",
-   "announced": false
-  },
-  {
-   "key": "marriott-giving-match-2026-12",
-   "program": 9,
-   "pillar": "L",
-   "text": "Points donated to charity matched 5x through Dec 8, up to 25 million",
-   "date": "2026-12-01",
-   "ends": "2026-12-08",
-   "announced": false
-  },
-  {
-   "key": "hilton-latam-pass-2026-12",
-   "program": 10,
-   "pillar": "B",
-   "text": "Points convert to LATAM Pass miles from Dec 1, both ways in 2027",
-   "date": "2026-12-01",
-   "ends": null,
-   "announced": false
-  },
-  {
-   "key": "frontier-travel-tuesday-2026-12",
-   "program": 22,
-   "pillar": "E",
-   "text": "Opt-in adds 5 miles and 5 status points per $1, bundles booked by Dec 7",
-   "date": "2026-12-01",
-   "ends": "2026-12-07",
-   "announced": false
-  },
-  {
-   "key": "flyingblue-saf-xp-rate-2026-12",
-   "program": 26,
-   "pillar": "L",
-   "text": "SAF XP rate went from 1 per 2,000 Miles to 1 per 3,000 on Dec 1",
-   "date": "2026-12-01",
-   "ends": null,
-   "announced": false
-  },
-  {
-   "key": "singapore-offline-fee-2026-12",
-   "program": 32,
-   "pillar": "L",
-   "text": "Offline service fee went from $25 to $50 on Dec 1",
-   "date": "2026-12-01",
-   "ends": null,
    "announced": false
   }
  ]
