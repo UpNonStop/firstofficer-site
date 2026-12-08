@@ -98,7 +98,7 @@
     return {
       Q: ['Is the ' + v.l1 + ' bill on the right card?', 'What could my year look like?', 'Who handles the booking?'],
       A: ['It earns ' + v.g1t + ' today on ' + v.g1 + '. The ' + v.g1r + ' card earns more on it, about ' + v.g1v + ' a year, est. Want the math?',
-        'About ' + v.foundYr + ' a year found for ' + v.tradeA + ' at ' + v.sp + ' a month, on average, est. The Found Money Call runs it with your numbers.',
+        'About ' + v.foundYr + ' in travel spend a year, found for ' + v.tradeA + ' spending ' + v.sp + ' a month (est., on average). The Found Money Call runs it with your numbers.',
         'A person handles every award booking, and nothing moves until you say yes.']
     };
   }

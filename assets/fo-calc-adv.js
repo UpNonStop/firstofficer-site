@@ -57,7 +57,7 @@ function bar(bal,r){var mid=Math.max(0,r.mid),bm=FEE*Math.max(3,Math.ceil(Math.m
   var sh=$('.short',bal);sh.style.left=pc(Math.min(mid,FEE),bm);sh.style.width=pc(Math.max(0,FEE-mid),bm);sh.setAttribute('data-t',mid<FEE?'short '+u10(FEE-mid):'');
   var rg=$('.rng',bal),lo=Math.max(0,r.lo),hi=Math.max(0,r.hi);rg.style.left=pc(lo,bm);rg.style.width=pc(hi-lo,bm);
   $('.mark',bal).style.left=pc(FEE,bm);$('.mark',bal).classList.toggle('lo',FEE/bm<.12);
-  bal.setAttribute('aria-label','Your desk finds about '+u10(mid)+' a month, est., against the $550 a month fee')}
+  bal.setAttribute('aria-label','Your desk finds about '+u10(mid)+' worth of points a month, est., against the $550 a month fee')}
 function bname(b,l){if(b==='abg4')return {c:'abg',r:4,w:'Amex Business Gold',k:ABGC[l.e.abg]};if(b==='ibp3')return {c:'ibp',r:3,w:'Ink Business Preferred',k:l.e.ibp3};
   if(b==='ibc5')return {c:'ibc',r:5,w:'Ink Business Cash',k:l.e.ibc5};if(b==='ibc2')return {c:'ibc',r:2,w:'Ink Business Cash',k:'gas and restaurants'};
   if(b==='bbp2')return {c:'bbp',r:2,w:'Blue Business Plus',k:'everyday purchases'};if(b==='cap2')return {c:'cap',r:2,w:'Capital One Venture Business',k:'every purchase'};return {c:'',r:1,w:'1x past the caps',k:''}}

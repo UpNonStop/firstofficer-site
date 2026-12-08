@@ -5,7 +5,8 @@
 Plain facts, as stated on the site:
 
 - Every connection is read-only. Nothing moves without the owner's yes; every transfer or booking waits for approval.
-- Every Friday the owner gets a report with the dollar value of what was captured that week, est.
+- Found money is the extra points a business's current card spending could earn, priced at First Officer's valuation, est. The owner can use them towards travel.
+- The desk tracks the owner's return on spend: points per dollar times cents per point, est.
 - No affiliate money from any bank, airline or hotel program, ever.
 - No guaranteed savings. Every figure shown is an estimate, labeled est. Award space is set by each program and is not guaranteed.
 - Not financial, tax or legal advice. The desk does not replace an accountant or financial advisor.
@@ -15,7 +16,7 @@ Plain facts, as stated on the site:
 
 - [The Rewards Desk: Earn, Burn, Return, Learn](https://firstofficer.upnonstop.com/product.html): What the desk can do: Earn, Burn, Return, Learn. Fictional examples, illustrative estimates.
 - [Rewards Desk Pricing: $550 a Month, Flat](https://firstofficer.upnonstop.com/pricing.html): $550 a month, flat, for every business, month to month. What the desk covers, what it looked like at Leo's desk, est., and what is not on the bill.
-- [Enterprise Rewards Desk: Every Team, Every Card](https://firstofficer.upnonstop.com/enterprise.html): For companies with many cardholders, several departments or several entities: one desk across every card, read-only, one number in dollars every Friday, priced for your setup. Talk to our team.
+- [Enterprise Rewards Desk: Every Team, Every Card](https://firstofficer.upnonstop.com/enterprise.html): For companies with many cardholders, several departments or several entities: one desk across every card, read-only, return on spend tracked on every card, priced for your setup. Talk to our team.
 - [Found Money Calculator for Business Card Spend](https://firstofficer.upnonstop.com/calculator.html): One slider for your monthly business card spend: what the desk could find, est., and whether it pays for itself. Go advanced to set your trade and spend line by line.
 - [Read-Only Access: What We See and Never Touch](https://firstofficer.upnonstop.com/trust.html): Read-only connections, your approval first, no affiliate money and what we do not claim.
 - [Why First Officer: A Rewards Desk on Your Side](https://firstofficer.upnonstop.com/about.html): Why First Officer exists, the rules we work by and the four pillars: Earn, Burn, Return, Learn.
@@ -24,7 +25,7 @@ Plain facts, as stated on the site:
 - [Business Card Rewards by Industry](https://firstofficer.upnonstop.com/industries.html): Your trade, your codes: 20 industries, each with an example monthly mix, the codes your vendors usually run under, and a calculator preset.
 - [How the Rewards Game Works: Eight Field Notes](https://firstofficer.upnonstop.com/field-notes.html): Eight short notes on what a point is worth, cash back, timing, expiry and who card advice serves. Illustrative estimates.
 - [The Intelligence Report: Weekly Rewards Briefing](https://firstofficer.upnonstop.com/upns.html): The Intelligence Report, every Saturday: transfer bonuses worth acting on, quiet repricings and one save from a wallet like yours.
-- [Your Rewards Desk on WhatsApp, App Coming Soon](https://firstofficer.upnonstop.com/the-app.html): The First Officer app, coming soon: the four pillars at a glance, your thread with the desk and the Friday count in dollars. Today the desk lives in WhatsApp.
+- [Your Rewards Desk on WhatsApp, App Coming Soon](https://firstofficer.upnonstop.com/the-app.html): The First Officer app, coming soon: the four pillars at a glance, your thread with the desk and your return on spend. Today the desk lives in WhatsApp.
 
 ## Industries
 
