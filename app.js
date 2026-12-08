@@ -531,7 +531,7 @@ function statePreview(){
   var row = el('div','pv-row');
   [['earn','Earn','Which card each bill goes on, and what it earns.'],
    ['burn','Burn','Where your points go furthest when you spend them.'],
-   ['return','Return','What came back this week, in dollars.'],
+   ['return','Return','What each dollar earns back, in cents.'],
    ['learn','Learn','One short lesson, built on the cards you hold.']].forEach(function(t){
     var f = el('figure','pv-c pv-' + (t[0] === 'return' ? 'ret' : t[0]));
     var im = document.createElement('img');
