@@ -16,6 +16,8 @@
   function usd(n) { return (n < 0 ? '−' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US'); }
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
   function rx(n) { return (+n).toFixed(1).replace(/\.0$/, '') + 'x'; }
+  /* cents back per $1, from a rate as the page shows it (12/07/2026: return on spend is points per dollar times cents per point) */
+  function ros(n) { return (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '') + '\u00a2'; }
   function pk(n) { return n >= 1e6 ? (n / 1e6).toFixed(2).replace(/0$/, '').replace(/\.0$/, '') + 'M' : Math.round(n / 1000) + 'k'; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function low(n) { return /^[A-Z]{2}/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1); }
@@ -44,6 +46,8 @@
       r1: rx(l1[2]), r12: same ? rx(l1[2]) : rx(l1[2]) + ' and ' + rx(l2[2]), d1: rx(l1[3]), g1l: usd(gain(l1)),
       G1: g1[0], g1: low(g1[0]), g1v: usd(gain(g1)), g1r: rx(g1[3]), g1t: rx(g1[2]),
       tx: rx(c.tx), dx: rx(c.dx), txn: (+c.tx).toFixed(1), dxn: (+c.dx).toFixed(1),
+      /* return on spend: today's rate taken as cash back, a cent a point, and the desk's rate at First Officer's 1.6 cents */
+      rosT: ros(parseFloat(rx(c.tx)) * 1), rosD: ros(parseFloat(rx(c.dx)) * 1.6),
       found: usd(c.found), foundYr: usd(c.found * 12), kept: usd(c.kept), keptYr: usd(c.kept * 12), wk: usd(c.found * 12 / 52),
       ptsT: pk(c.ptsT), ptsD: pk(c.ptsD), tripsT: (c.ptsT / TOKYO).toFixed(1), tripsD: (c.ptsD / TOKYO).toFixed(1),
       tripsMore: (Math.max(0, c.ptsD - c.ptsT) / TOKYO).toFixed(1),
