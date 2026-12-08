@@ -331,7 +331,7 @@ function screenBurn(){
     });
     body.appendChild(pf);
     if (ft.cpp_text) {
-      var tr = row(body, { title:'Each point returned', sub:ft.cpp_basis || '', value:ft.cpp_text, vclass:'p' });
+      var tr = row(body, { title:'What a point is worth', sub:ft.cpp_basis || '', value:ft.cpp_text, vclass:'p' });
       tr.appendChild(el('span','flag ' + (ft.tier || 'none'), ft.tier_text));
     } else if (ft.cpp_basis) {
       note(body, 'No figure claimed', ft.cpp_basis);
@@ -347,7 +347,7 @@ function screenBurn(){
 function screenReturn(){
   var r = STATE['return'] || {}, f = document.createDocumentFragment();
   hero(f,'return','Since we started', r.found_annual_text,
-    'found in bills that were already being paid. This number only goes up.');
+    'worth of points found in bills that were already being paid. This number only goes up.');
   var body = el('div','body');
 
   zone(body, 'What we have found');
@@ -364,7 +364,7 @@ function screenReturn(){
       sub:r.flown_trips_text + ' on the ledger, ' + r.flown_points_text + ' points, ' +
           r.flown_taxes_text + ' in taxes and fees',
       value:r.flown_cash_text || 'not on record', vclass:'p' });
-    if (r.flown_cpp_text) row(body, { tone:'p', title:'Each point returned',
+    if (r.flown_cpp_text) row(body, { tone:'p', title:'What a point is worth',
       sub:r.flown_basis || '', value:r.flown_cpp_text, vclass:'p' });
   }
 
@@ -531,7 +531,7 @@ function statePreview(){
   var row = el('div','pv-row');
   [['earn','Earn','Which card each bill goes on, and what it earns.'],
    ['burn','Burn','Where your points go furthest when you spend them.'],
-   ['return','Return','What each dollar earns back, in cents.'],
+   ['return','Return','How many cents back in travel you get for every $1 spent.'],
    ['learn','Learn','One short lesson, built on the cards you hold.']].forEach(function(t){
     var f = el('figure','pv-c pv-' + (t[0] === 'return' ? 'ret' : t[0]));
     var im = document.createElement('img');

@@ -29,10 +29,10 @@ function retPane(){
     : '<p class="znote">Earn or Burn is unknown, so Return stays blank. Unknown is not zero.</p>';
   return F.bub('o','What is the return on a dollar?',p)+
     '<div class="zkc"><div class="zkh">Return<b>cents per $1</b></div>'+rows+'</div>'+
-    F.bub('f',retKnown?'That\'s about '+cents(retCents)+' back on every dollar, est.':'Return stays blank until both are known.',p)}
+    F.bub('f',retKnown?'That\'s about '+cents(retCents)+' back in travel for every $1 spent, est.':'Return stays blank until both are known.',p)}
 function desk(){
   /* Leo's numbers, the same ones the home page and the product page use, except Return, which is the rate */
-  var t=[['earn','Earn','#107B49','$12,240','found per year, est.'],
+  var t=[['earn','Earn','#107B49','$12,240','worth of points found per year, est.'],
          ['burn','Burn','#BB4401',p.pct+'%','of the Tokyo goal, '+Math.round(p.have/1000)+'k points'],
          ['return','Return','#7149C9',retKnown?cents(retCents):'Blank',retKnown?'per $1, est.':'needs earn and burn'],
          ['learn','Learn','#085884','1.6¢','per point, est.']];

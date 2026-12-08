@@ -30,7 +30,7 @@
       el.innerHTML = '<div class="rp"><div class="rp-slot"><i></i></div><div class="rp-paper"><div class="rp-in"><div class="rp-h"><b>Return on spend</b><span>per $1, est.</span></div>' +
         '<div class="rp-sub">' + A.esc(v.TradeA) + ' at ' + v.sp + ' a month</div><div class="rp-dash"></div>' +
         rows.map(function (r, i) { return '<div class="rp-r" style="--d:' + (i * .22 + .5).toFixed(2) + 's"><span>' + A.esc(r[0]) + '</span><b>' + r[1] + '</b></div>'; }).join('') +
-        '<div class="rp-dash"></div><div class="rp-t"><span>Back on every $1</span><b>' + v.rosD + '</b></div>' +
+        '<div class="rp-dash"></div><div class="rp-t"><span>Back in travel for every $1 spent</span><b>' + v.rosD + '</b></div>' +
         '<div class="rp-st">Points per dollar times cents per point, est.</div><div class="rp-stamp">Tracked</div></div></div></div>';
     }
   };
