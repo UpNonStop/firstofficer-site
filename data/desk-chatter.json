@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
-  "24": {
-   "n": "Atmos Rewards",
-   "f": "24-atmos-rewards",
-   "c": "US airlines"
+  "30": {
+   "n": "Qatar Airways",
+   "f": "30-qatar-airways",
+   "c": "Partner airlines"
   },
   "31": {
    "n": "Emirates",
@@ -25,6 +25,15 @@
   }
  },
  "lines": [
+  {
+   "key": "qatar-indigo-partnership-2026-12",
+   "program": 30,
+   "pillar": "E",
+   "text": "New partner IndiGo: flights earn Avios across India and abroad",
+   "date": "2026-12-08",
+   "ends": null,
+   "announced": false
+  },
   {
    "key": "emirates-buy-miles-bonus-2026-12",
    "program": 31,
@@ -50,15 +59,6 @@
    "text": "Status Credits from everyday spending start Dec 8, up to 140 a year",
    "date": "2026-12-08",
    "ends": null,
-   "announced": false
-  },
-  {
-   "key": "atmos-buy-points-bonus-2026-12",
-   "program": 24,
-   "pillar": "E",
-   "text": "Up to 100% bonus on purchased points through Dec 19",
-   "date": "2026-12-02",
-   "ends": "2026-12-19",
    "announced": false
   }
  ]
