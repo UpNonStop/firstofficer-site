@@ -1,8 +1,13 @@
 {
  "schema": 1,
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
+  "13": {
+   "n": "Accor",
+   "f": "13-accor",
+   "c": "Hotels"
+  },
   "30": {
    "n": "Qatar Airways",
    "f": "30-qatar-airways",
@@ -59,6 +64,15 @@
    "text": "Status Credits from everyday spending start Dec 8, up to 140 a year",
    "date": "2026-12-08",
    "ends": null,
+   "announced": false
+  },
+  {
+   "key": "accor-50m-bonus-points-2026-12",
+   "program": 13,
+   "pillar": "E",
+   "text": "Targeted opt-in: 5,000 bonus points on 1st direct stay booked by Dec 20",
+   "date": "2026-12-06",
+   "ends": "2026-12-20",
    "announced": false
   }
  ]
