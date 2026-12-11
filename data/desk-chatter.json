@@ -1,8 +1,18 @@
 {
  "schema": 1,
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
+  "5": {
+   "n": "Bilt",
+   "f": "05-bilt",
+   "c": "Banks"
+  },
+  "12": {
+   "n": "Hyatt",
+   "f": "12-hyatt",
+   "c": "Hotels"
+  },
   "13": {
    "n": "Accor",
    "f": "13-accor",
@@ -31,6 +41,24 @@
  },
  "lines": [
   {
+   "key": "bilt-miles-and-more-transfer-2026-12",
+   "program": 5,
+   "pillar": "B",
+   "text": "New transfer partner Lufthansa Group Miles & More at 1:1 from Dec 10",
+   "date": "2026-12-10",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "hyatt-etihad-guest-link-2026-12",
+   "program": 12,
+   "pillar": "E",
+   "text": "Etihad Guest link from Dec 10: elites earn 1 point per $1 on Etihad",
+   "date": "2026-12-10",
+   "ends": null,
+   "announced": false
+  },
+  {
    "key": "qatar-indigo-partnership-2026-12",
    "program": 30,
    "pillar": "E",
@@ -43,7 +71,7 @@
    "key": "emirates-buy-miles-bonus-2026-12",
    "program": 31,
    "pillar": "E",
-   "text": "Targeted Buy Miles bonus: up to 50% to Dec 10, up to 25% to Dec 22",
+   "text": "Targeted Buy Miles bonus: up to 25% from Dec 11 through Dec 22",
    "date": "2026-12-08",
    "ends": "2026-12-22",
    "announced": false
