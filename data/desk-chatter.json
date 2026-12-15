@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
   "5": {
@@ -13,28 +13,22 @@
    "f": "12-hyatt",
    "c": "Hotels"
   },
-  "30": {
-   "n": "Qatar Airways",
-   "f": "30-qatar-airways",
-   "c": "Partner airlines"
-  },
-  "31": {
-   "n": "Emirates",
-   "f": "31-emirates",
-   "c": "Partner airlines"
-  },
-  "35": {
-   "n": "Turkish",
-   "f": "35-turkish",
-   "c": "Partner airlines"
-  },
-  "39": {
-   "n": "Qantas",
-   "f": "39-qantas",
-   "c": "Partner airlines"
+  "18": {
+   "n": "Delta",
+   "f": "18-delta",
+   "c": "US airlines"
   }
  },
  "lines": [
+  {
+   "key": "delta-vacations-medallion-offer-2026-12",
+   "program": 18,
+   "pillar": "R",
+   "text": "Medallion Members: up to $350 off Delta Vacations booked by Mar 31",
+   "date": "2026-12-14",
+   "ends": "2027-03-31",
+   "announced": false
+  },
   {
    "key": "bilt-miles-and-more-transfer-2026-12",
    "program": 5,
@@ -50,42 +44,6 @@
    "pillar": "E",
    "text": "Etihad Guest link from Dec 10: elites earn 1 point per $1 on Etihad",
    "date": "2026-12-10",
-   "ends": null,
-   "announced": false
-  },
-  {
-   "key": "qatar-indigo-partnership-2026-12",
-   "program": 30,
-   "pillar": "E",
-   "text": "New partner IndiGo: flights earn Avios across India and abroad",
-   "date": "2026-12-08",
-   "ends": null,
-   "announced": false
-  },
-  {
-   "key": "emirates-buy-miles-bonus-2026-12",
-   "program": 31,
-   "pillar": "E",
-   "text": "Targeted Buy Miles bonus: up to 25% from Dec 11 through Dec 22",
-   "date": "2026-12-08",
-   "ends": "2026-12-22",
-   "announced": false
-  },
-  {
-   "key": "turkish-malaysia-airlines-2026-12",
-   "program": 35,
-   "pillar": "E",
-   "text": "New partner Malaysia Airlines: flights earn Miles from Dec 8",
-   "date": "2026-12-08",
-   "ends": null,
-   "announced": false
-  },
-  {
-   "key": "qantas-status-on-the-ground-2026-12",
-   "program": 39,
-   "pillar": "R",
-   "text": "Status Credits from everyday spending start Dec 8, up to 140 a year",
-   "date": "2026-12-08",
    "ends": null,
    "announced": false
   }
