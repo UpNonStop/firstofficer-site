@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
   "5": {
@@ -17,14 +17,112 @@
    "n": "Delta",
    "f": "18-delta",
    "c": "US airlines"
+  },
+  "19": {
+   "n": "American",
+   "f": "19-american",
+   "c": "US airlines"
+  },
+  "25": {
+   "n": "Aeroplan",
+   "f": "25-aeroplan",
+   "c": "Partner airlines"
+  },
+  "32": {
+   "n": "Singapore",
+   "f": "32-singapore",
+   "c": "Partner airlines"
+  },
+  "35": {
+   "n": "Turkish",
+   "f": "35-turkish",
+   "c": "Partner airlines"
+  },
+  "37": {
+   "n": "ANA",
+   "f": "37-ana",
+   "c": "Partner airlines"
+  },
+  "38": {
+   "n": "EVA Air",
+   "f": "38-eva-air",
+   "c": "Partner airlines"
+  },
+  "39": {
+   "n": "Qantas",
+   "f": "39-qantas",
+   "c": "Partner airlines"
   }
  },
  "lines": [
+  {
+   "key": "turkish-asiana-partnership-end-2026-12",
+   "program": 35,
+   "pillar": "L",
+   "text": "Asiana exits Miles&Smiles: no award tickets or upgrades after Dec 16",
+   "date": "2026-12-16",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "ana-asiana-partnership-end-2026-12",
+   "program": 37,
+   "pillar": "L",
+   "text": "Asiana partnership ends: no ANA award flights on it after Dec 16",
+   "date": "2026-12-16",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "eva-asiana-partnership-end-2026-12",
+   "program": 38,
+   "pillar": "L",
+   "text": "Asiana award trips and elite perks stop after Dec 16",
+   "date": "2026-12-16",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "american-doordash-miles-2026-12",
+   "program": 19,
+   "pillar": "E",
+   "text": "New DoorDash link: 1 mile and Loyalty Point per $1 on $20+ deliveries",
+   "date": "2026-12-15",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "aeroplan-air-inuit-redemption-2026-12",
+   "program": 25,
+   "pillar": "B",
+   "text": "Points redemptions with Air Inuit open as of Dec 15",
+   "date": "2026-12-15",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "singapore-spontaneous-escapes-2026-12",
+   "program": 32,
+   "pillar": "B",
+   "text": "30% off select Saver awards for Jan travel, ticketed by Dec 31",
+   "date": "2026-12-15",
+   "ends": "2026-12-31",
+   "announced": false
+  },
   {
    "key": "delta-vacations-medallion-offer-2026-12",
    "program": 18,
    "pillar": "R",
    "text": "Medallion Members: up to $350 off Delta Vacations booked by Mar 31",
+   "date": "2026-12-14",
+   "ends": "2027-03-31",
+   "announced": false
+  },
+  {
+   "key": "qantas-hotels-double-points-2026-12",
+   "program": 39,
+   "pillar": "E",
+   "text": "Targeted opt-in: 2x points on Qantas Hotels booked Dec 14 to Mar 31",
    "date": "2026-12-14",
    "ends": "2027-03-31",
    "announced": false
