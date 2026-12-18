@@ -33,21 +33,6 @@
    "f": "32-singapore",
    "c": "Partner airlines"
   },
-  "35": {
-   "n": "Turkish",
-   "f": "35-turkish",
-   "c": "Partner airlines"
-  },
-  "37": {
-   "n": "ANA",
-   "f": "37-ana",
-   "c": "Partner airlines"
-  },
-  "38": {
-   "n": "EVA Air",
-   "f": "38-eva-air",
-   "c": "Partner airlines"
-  },
   "39": {
    "n": "Qantas",
    "f": "39-qantas",
@@ -55,33 +40,6 @@
   }
  },
  "lines": [
-  {
-   "key": "turkish-asiana-partnership-end-2026-12",
-   "program": 35,
-   "pillar": "L",
-   "text": "Asiana exits Miles&Smiles: no award tickets or upgrades after Dec 16",
-   "date": "2026-12-16",
-   "ends": null,
-   "announced": false
-  },
-  {
-   "key": "ana-asiana-partnership-end-2026-12",
-   "program": 37,
-   "pillar": "L",
-   "text": "Asiana partnership ends: no ANA award flights on it after Dec 16",
-   "date": "2026-12-16",
-   "ends": null,
-   "announced": false
-  },
-  {
-   "key": "eva-asiana-partnership-end-2026-12",
-   "program": 38,
-   "pillar": "L",
-   "text": "Asiana award trips and elite perks stop after Dec 16",
-   "date": "2026-12-16",
-   "ends": null,
-   "announced": false
-  },
   {
    "key": "american-doordash-miles-2026-12",
    "program": 19,
