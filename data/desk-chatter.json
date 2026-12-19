@@ -1,18 +1,8 @@
 {
  "schema": 1,
- "updated": "2026-12-16",
+ "updated": "2026-12-19",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
-  "5": {
-   "n": "Bilt",
-   "f": "05-bilt",
-   "c": "Banks"
-  },
-  "12": {
-   "n": "Hyatt",
-   "f": "12-hyatt",
-   "c": "Hotels"
-  },
   "18": {
    "n": "Delta",
    "f": "18-delta",
@@ -52,9 +42,32 @@
    "n": "Qantas",
    "f": "39-qantas",
    "c": "Partner airlines"
+  },
+  "45": {
+   "n": "Korean Air",
+   "f": "45-korean-air",
+   "c": "Partner airlines"
   }
  },
  "lines": [
+  {
+   "key": "korean-air-asiana-mileage-integration-2026-12",
+   "program": 45,
+   "pillar": "L",
+   "text": "Asiana Club miles integrated Dec 17, convertible to SKYPASS any time",
+   "date": "2026-12-17",
+   "ends": null,
+   "announced": false
+  },
+  {
+   "key": "american-silverbird-status-2026-12",
+   "program": 19,
+   "pillar": "R",
+   "text": "New Silverbird status tier at 10,000 Loyalty Points from May 4, 2027",
+   "date": "2026-12-16",
+   "ends": null,
+   "announced": true
+  },
   {
    "key": "turkish-asiana-partnership-end-2026-12",
    "program": 35,
@@ -125,24 +138,6 @@
    "text": "Targeted opt-in: 2x points on Qantas Hotels booked Dec 14 to Mar 31",
    "date": "2026-12-14",
    "ends": "2027-03-31",
-   "announced": false
-  },
-  {
-   "key": "bilt-miles-and-more-transfer-2026-12",
-   "program": 5,
-   "pillar": "B",
-   "text": "New transfer partner Lufthansa Group Miles & More at 1:1 from Dec 10",
-   "date": "2026-12-10",
-   "ends": null,
-   "announced": false
-  },
-  {
-   "key": "hyatt-etihad-guest-link-2026-12",
-   "program": 12,
-   "pillar": "E",
-   "text": "Etihad Guest link from Dec 10: elites earn 1 point per $1 on Etihad",
-   "date": "2026-12-10",
-   "ends": null,
    "announced": false
   }
  ]
