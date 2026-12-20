@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
   "18": {
@@ -67,6 +67,15 @@
    "date": "2026-12-16",
    "ends": null,
    "announced": true
+  },
+  {
+   "key": "aeroplan-rwandair-redemption-2026-12",
+   "program": 25,
+   "pillar": "B",
+   "text": "RwandAir joins as an air redemption partner on Dec 16",
+   "date": "2026-12-16",
+   "ends": null,
+   "announced": false
   },
   {
    "key": "turkish-asiana-partnership-end-2026-12",
