@@ -1,13 +1,8 @@
 {
  "schema": 1,
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "about": "Program news for the ticker, one line per program per day, kept 7 days. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
-  "18": {
-   "n": "Delta",
-   "f": "18-delta",
-   "c": "US airlines"
-  },
   "19": {
    "n": "American",
    "f": "19-american",
@@ -38,11 +33,6 @@
    "f": "38-eva-air",
    "c": "Partner airlines"
   },
-  "39": {
-   "n": "Qantas",
-   "f": "39-qantas",
-   "c": "Partner airlines"
-  },
   "45": {
    "n": "Korean Air",
    "f": "45-korean-air",
@@ -63,7 +53,7 @@
    "key": "american-silverbird-status-2026-12",
    "program": 19,
    "pillar": "R",
-   "text": "New Silverbird status tier at 10,000 Loyalty Points from May 4, 2027",
+   "text": "2027: new 10,000-point Silverbird tier, Platinum from 75,000 to 80,000",
    "date": "2026-12-16",
    "ends": null,
    "announced": true
@@ -129,24 +119,6 @@
    "text": "30% off select Saver awards for Jan travel, ticketed by Dec 31",
    "date": "2026-12-15",
    "ends": "2026-12-31",
-   "announced": false
-  },
-  {
-   "key": "delta-vacations-medallion-offer-2026-12",
-   "program": 18,
-   "pillar": "R",
-   "text": "Medallion Members: up to $350 off Delta Vacations booked by Mar 31",
-   "date": "2026-12-14",
-   "ends": "2027-03-31",
-   "announced": false
-  },
-  {
-   "key": "qantas-hotels-double-points-2026-12",
-   "program": 39,
-   "pillar": "E",
-   "text": "Targeted opt-in: 2x points on Qantas Hotels booked Dec 14 to Mar 31",
-   "date": "2026-12-14",
-   "ends": "2027-03-31",
    "announced": false
   }
  ]
