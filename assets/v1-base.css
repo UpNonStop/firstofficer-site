@@ -496,9 +496,9 @@ body.landed .hr-rp i:nth-child(2){animation-delay:.85s}body.landed .hr-rp i:nth-
   :root{--cl:max(0px,calc((100vw - var(--cw)) / 2));--rail:max(30px,calc(var(--cl) - 34px));--pad:max(24px,calc(var(--rail) + 52px - var(--cl)))}
   .wrap{padding:0 24px}
   .lane-l .wrap{padding-left:var(--pad)}.lane-r .wrap{padding-right:var(--pad)}
-  .s{padding:130px 0 120px}
-  .a.ai{top:var(--ain-d,138px)}.a.ao{bottom:var(--aout-d,100px)}
-  .split .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(40px,6vw,96px);align-items:start}
+  .s{padding:56px 0 48px}
+  .a.ai{top:var(--ain-d,72px)}.a.ao{bottom:var(--aout-d,56px)}
+  .split .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,4.5vw,72px);align-items:center}
   .split.lane-r .wrap>.tx{order:2}
   .split .scene{margin-top:0}
   .hero{padding:40px 0 170px}
@@ -532,4 +532,50 @@ body.landed .hr-rp i:nth-child(2){animation-delay:.85s}body.landed .hr-rp i:nth-
   .hero .st-row img:nth-child(1){--fr:-24deg;--fy:-10px;--fd:0s}.hero .st-row img:nth-child(2){--fr:-11deg;--fy:-28px;--fd:-1.4s}.hero .st-row img:nth-child(3){--fr:2deg;--fy:-36px;--fd:-2.8s;z-index:2}.hero .st-row img:nth-child(4){--fr:14deg;--fy:-26px;--fd:-4.2s}.hero .st-row img:nth-child(5){--fr:26deg;--fy:-6px;--fd:-5.6s}
   @keyframes fan{50%{transform:translate(-50%,-50%) rotate(calc(var(--fr) * 1.08)) translateY(calc(var(--fy) - 10px))}}
   .ln-node{min-width:34px;height:34px;font-size:11.5px}
+
+  /* desktop framing: keep each stage inside one viewport under the 100px header+ticker */
+  .s.split{min-height:calc(100dvh - 100px);box-sizing:border-box}
+  .fl-box{max-width:min(520px,46vh);margin:0 auto}
+  .vz-phone .ph{width:min(240px,36vh)}
+  #earn .dial{padding:12px 14px 10px}
+  #earn .d-lb b{font-size:clamp(36px,6vh,50px)}
+  #earn .ebs{gap:6px;margin-top:8px}
+  #earn .eb{padding:8px 12px}
+  .gl-box{max-width:min(340px,42vh)}
+  .bp{margin-top:4px}
+  .hr{width:min(340px,52vh)}
+  .heart{padding-top:48px;padding-bottom:40px}
+  .heart .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
+  .heart .tx.ctr{margin:0;max-width:none;text-align:left}
+  .heart .tx.ctr .kick{justify-content:flex-start}
+  .heart .tx.ctr .lede{margin:0}
+  .close{padding:28px 0 32px}
+  .close .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 36px;align-items:center;max-width:980px;text-align:left}
+  .big{margin:0;padding:4px 8px;text-align:center}
+  .big>b{font-size:clamp(42px,8vh,78px)}
+  .price{margin:0;padding:16px 18px}
+  .close .hh,.close .lede,.close .fine{grid-column:1 / -1;text-align:center}
+  .close .btn{grid-column:1 / -1;justify-self:center}
+  .close .hh{font-size:clamp(28px,4.6vh,44px);margin:4px 0 8px}
+  .close .lede{margin:0 auto 12px}
+  .close .fine{margin-top:10px}
+
+  /* Step 07: copy and channel controls on the left, full-size phone on the right */
+  #turn{padding-top:40px;padding-bottom:28px}
+  #turn .wrap{align-items:center}
+  #turn .tx .dk-ctl{margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  #turn .tx .dk-tabs{justify-content:flex-start}
+  #turn .tx .dk-t b{max-width:84px;margin-left:6px;opacity:1}
+  #turn .tx .cv-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #turn .tx .dk-pills{justify-content:flex-start;min-height:0}
+  #turn .tx .dk-cap,#turn .tx .dk-tm{max-width:36em;text-align:left;margin:0}
+  #turn .dsw{max-width:360px}
+  #turn .dk-phone{width:88%;max-height:calc(100dvh - 156px);height:auto;aspect-ratio:720/1472}
+}
+
+@media (min-width:900px) and (max-height:820px){
+  .s{padding-top:44px;padding-bottom:36px}
+  #turn{padding-top:28px;padding-bottom:20px}
+  .hh{font-size:clamp(32px,5.4vh,52px)}
+  .lede{font-size:clamp(16px,2.1vh,19px)}
 }
