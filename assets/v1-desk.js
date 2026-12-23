@@ -224,6 +224,7 @@
     show: function (el, i, force) {
       var st = el._dk, k = CH[i].k, fresh = st.cur !== i || !!force; st.cur = i;
       st.box.setAttribute('data-ch', k);
+      var turn = el.closest('#turn'); if (turn) turn.setAttribute('data-ch', k);
       st.tabs.forEach(function (t, j) { var on = j === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
       st.pan.forEach(function (p, j) { p.classList.toggle('on', j === i); });
       if (st.cap.textContent !== CH[i].cap) st.cap.textContent = CH[i].cap;
