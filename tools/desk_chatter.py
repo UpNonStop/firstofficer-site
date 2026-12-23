@@ -25,7 +25,8 @@ import argparse, datetime as dt, hashlib, json, os, re, sys
 from urllib.parse import urlparse
 
 FEED = 'data/desk-chatter.json'
-WINDOW_DAYS = 7          # a line shows for 7 days from the day it was learned, counting that day
+WINDOW_DAYS = 21         # a line shows for 21 days from the day it was learned, counting that day
+                         # a line whose ends date is today or later stays even if its date is older
 MAX_PER_PROGRAM = 3      # the site shows the newest; older ones wait in case the newest ends early
 MIN_LEN, MAX_LEN = 12, 72
 PILLARS = {'E': 'Earn', 'B': 'Burn', 'R': 'Return', 'L': 'Learn'}
@@ -218,16 +219,22 @@ def load_feed(path):
     with open(path, encoding='utf-8') as f:
         return json.load(f)
 
+def _still_open(ln, today):
+    """True when the line's end date is today or later."""
+    if not ln.get('ends'):
+        return False
+    return _date(ln['ends'], 'ends') >= today
+
 def prune(feed, today):
     keep, gone = [], []
     oldest = today - dt.timedelta(days=WINDOW_DAYS - 1)
     for ln in feed['lines']:
         d = _date(ln['date'], 'date')
         e = _date(ln['ends'], 'ends') if ln.get('ends') else None
-        if d < oldest:
-            gone.append((ln, 'older than %d days' % WINDOW_DAYS))
-        elif e and e < today:
+        if e and e < today:
             gone.append((ln, 'ended %s' % ln['ends']))
+        elif d < oldest and not _still_open(ln, today):
+            gone.append((ln, 'older than %d days' % WINDOW_DAYS))
         else:
             keep.append(ln)
     by_p = {}
@@ -246,7 +253,8 @@ def finish(feed, today):
     feed['lines'].sort(key=lambda l: (l['date'], -l['program'], l['key']), reverse=True)
     used = sorted({l['program'] for l in feed['lines']})
     feed['programs'] = {str(p): {'n': ROSTER[p][0], 'f': ROSTER[p][1], 'c': ROSTER[p][2]} for p in used}
-    feed['about'] = ('Program news for the ticker, one line per program per day, kept 7 days. '
+    feed['about'] = ('Program news for the ticker, one line per program per day, kept 21 days. '
+                     'A line whose end date is still ahead stays until that date. '
                      'Each fact was confirmed on the program\'s own site. Written by tools/desk_chatter.py.')
     return feed
 
@@ -275,14 +283,16 @@ def check_candidate(c, today, feed):
         d = _date(c['date'], 'date')
         if d > today:
             why.append('date is after today')
-        if d < today - dt.timedelta(days=WINDOW_DAYS - 1):
-            why.append('date is outside the 7-day window')
+        ends_open = False
         if c.get('ends'):
             e = _date(c['ends'], 'ends')
             if e < d:
                 why.append('ends is before date')
             if e < today:
                 why.append('already ended')
+            ends_open = e >= today
+        if d < today - dt.timedelta(days=WINDOW_DAYS - 1) and not ends_open:
+            why.append('date is outside the 21-day window')
     except ValueError as err:
         why.append(str(err))
     partners = c.get('partners') or []
@@ -340,7 +350,9 @@ def choose(feed, today):
     best = {}
     for ln in feed['lines']:
         d = _date(ln['date'], 'date')
-        if d < oldest or d > today or (ln.get('ends') and _date(ln['ends'], 'ends') < today):
+        ended = ln.get('ends') and _date(ln['ends'], 'ends') < today
+        open_end = ln.get('ends') and _date(ln['ends'], 'ends') >= today
+        if d > today or ended or (d < oldest and not open_end):
             continue
         cur = best.get(ln['program'])
         if cur is None or ln['date'] > cur['date']:

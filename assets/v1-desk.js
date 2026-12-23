@@ -152,6 +152,28 @@
       st.box = el.querySelector('.dsw'); st.tabs = $$('.dk-t', el); st.cap = el.querySelector('.dk-cap');
       st.pan = CH.map(function (c) { return el.querySelector('#dk-p-' + c.k); });
       st.pills = $$('.dk-pills button', el);
+      st.tabsEl = el.querySelector('.dk-tabs'); st.pillsEl = el.querySelector('.dk-pills');
+      st.tm = el.querySelector('.dk-tm');
+      /* desktop: park the channel tabs, app screens and notes in the unused left column under the copy */
+      this.place = function () {
+        var desk = W.matchMedia && W.matchMedia('(min-width:900px)').matches;
+        var sec = el.closest('#turn'), tx = sec && sec.querySelector('.tx');
+        if (!tx) return;
+        var slot = tx.querySelector('.dk-ctl');
+        if (desk) {
+          if (!slot) { slot = D.createElement('div'); slot.className = 'dk-ctl'; tx.appendChild(slot); }
+          slot.appendChild(st.tabsEl); slot.appendChild(st.pillsEl); slot.appendChild(st.cap); slot.appendChild(st.tm);
+        } else {
+          if (st.tabsEl.parentNode !== st.box) st.box.insertBefore(st.tabsEl, st.box.firstChild);
+          var phone = st.box.querySelector('.dk-phone');
+          if (st.pillsEl.parentNode !== st.box) st.box.insertBefore(st.pillsEl, phone.nextSibling);
+          if (st.cap.parentNode !== st.box) st.box.appendChild(st.cap);
+          if (st.tm.parentNode !== st.box) st.box.appendChild(st.tm);
+          if (slot && !slot.childNodes.length) slot.parentNode.removeChild(slot);
+        }
+      };
+      this.place();
+      W.addEventListener('resize', this.place);
       st.tabs.forEach(function (t, i) {
         t.addEventListener('click', function () {
           self.take(el); self.show(el, i);
@@ -202,6 +224,7 @@
     show: function (el, i, force) {
       var st = el._dk, k = CH[i].k, fresh = st.cur !== i || !!force; st.cur = i;
       st.box.setAttribute('data-ch', k);
+      var turn = el.closest('#turn'); if (turn) turn.setAttribute('data-ch', k);
       st.tabs.forEach(function (t, j) { var on = j === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
       st.pan.forEach(function (p, j) { p.classList.toggle('on', j === i); });
       if (st.cap.textContent !== CH[i].cap) st.cap.textContent = CH[i].cap;

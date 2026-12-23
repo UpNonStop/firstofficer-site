@@ -50,7 +50,7 @@ function build(){
          bar stays on screen, the ticker stays with it, right under the bar. On every other page the ticker keeps its place at the top of the
          page and scrolls away. Anchored sections on the landing land below both. */
       var pg=location.pathname.split('/').pop();
-      if(window.FO_HOME===true||pg===''||pg==='index.html'){var tks=document.createElement('style');tks.textContent='@media (min-width:901px){.tick{position:sticky!important;top:68px!important;z-index:299!important}}';hs.appendChild(tks);d.textContent+='@media (min-width:901px){html{scroll-padding-top:116px}}'}
+      if(window.FO_HOME===true||pg===''||pg==='index.html'){var tks=document.createElement('style');tks.textContent='@media (min-width:901px){.tick{position:sticky!important;top:68px!important;z-index:299!important}}';hs.appendChild(tks);d.textContent+='@media (min-width:901px){html{scroll-padding-top:0px}}'}
       /* a page that hides sideways overflow on both html and body (the legal pages) makes body a scroller, and a sticky bar inside it never sticks: clip instead, same look */
       if(getComputedStyle(document.documentElement).overflowX!=='visible')d.textContent+='@media (min-width:901px){body{overflow-x:clip!important}}';
       document.head.appendChild(d)}})();

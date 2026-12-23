@@ -1,9 +1,9 @@
 /* Our Desk Chatter: the header ticker's program news (assets/fo-chrome.js loads this file on every page).
    - The lines are data, data/desk-chatter.json, written each morning by the desk's daily task after every fact is
      confirmed on the program's own site and passes tools/desk_chatter.py. Nothing is typed into this file.
-   - One pill per program, never the same program twice: the newest line each program has from the last 7 days,
-     skipping any whose end date has passed. The order mixes the days and the program groups.
-   - If the feed can't be read, or fewer than 6 programs have news, the tips ticker stays as it is.
+   - One pill per program, never the same program twice: the newest line each program has from the last 21 days,
+     plus any line whose end date is today or later, skipping any whose end date has passed. The order mixes the days and the program groups.
+   - If the feed can't be read, or fewer than 3 programs have news, the tips ticker stays as it is.
    - Light or dark by the device's theme. No logo in the strip: the nav's logo sits right above it.
    - The site's own pause button, hover hold, reduced motion and off-screen pause keep working. */
 (function () {
@@ -11,7 +11,7 @@
 var me = document.currentScript;
 var BASE = me && me.src ? me.src.replace(/assets\/fo-chatter\.js(?:[?#].*)?$/, "") : "";
 var SPEED = +window.FO_CHATTER_SPEED || 93;   /* px a second: 1.5x the tips ticker's 62 */
-var WINDOW_DAYS = 7, MIN_PROGRAMS = 6, DAY = 864e5;
+var WINDOW_DAYS = 21, MIN_PROGRAMS = 3, DAY = 864e5;
 var PIL = {E: "Earn", B: "Burn", R: "Return", L: "Learn"};
 var MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -112,7 +112,8 @@ function pick(feed, today) {
   var oldest = today - (WINDOW_DAYS - 1) * DAY, best = {};
   (feed.lines || []).forEach(function (l) {
     var p = feed.programs && feed.programs[l.program], d = day(l.date), e = l.ends ? day(l.ends) : NaN;
-    if (!p || !p.f || !PIL[l.pillar] || !l.text || isNaN(d) || d > today || d < oldest || e < today) return;
+    if (!p || !p.f || !PIL[l.pillar] || !l.text || isNaN(d) || d > today || e < today) return;
+    if (d < oldest && !(l.ends && !isNaN(e) && e >= today)) return;
     var cur = best[l.program];
     if (!cur || l.date > cur.date) best[l.program] = l;
   });
