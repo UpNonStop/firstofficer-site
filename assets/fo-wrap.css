@@ -1,0 +1,23 @@
+/* Line breaks that hold on phones and desktops (Ohad, 24 Dec 2026).
+   Compound words stay whole (e-commerce, sign-in, read-only). Headlines balance.
+   Body copy keeps its last word company. A sentence in a subhead does not leave
+   its first few words dangling at the end of the line above. */
+html, body {
+  -webkit-hyphens: none;
+  hyphens: none;
+  hyphenate-limit-chars: 6 3 3;
+}
+body, p, li, dd, figcaption, blockquote, label, h1, h2, h3, h4, .sub, .lede, .msub, .hh, .h2, .hd1 {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+h1, h2, h3, h4, .h2, .hh, .hd1, .btn, .nxb {
+  text-wrap: balance;
+}
+p, li, dd, figcaption, blockquote, .sub, .lede, .msub, .pp-sub {
+  text-wrap: pretty;
+}
+.snt {
+  display: inline-block;
+  max-width: 100%;
+}

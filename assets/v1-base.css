@@ -54,7 +54,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--bfo
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--pink-t)}
 .hd1{margin:0;font:400 clamp(40px,10.6vw,86px)/.98 var(--hfont);letter-spacing:-.018em;color:var(--ink)}
 .hd1>span{display:block}.hd1 .acc{color:var(--pink)}
-.sub{margin:14px 0 18px;max-width:28em;font-size:clamp(17px,4.6vw,21px);line-height:1.5;color:var(--body)}
+.sub{margin:14px 0 18px;max-width:28em;font-size:clamp(17px,4.6vw,21px);line-height:1.5;color:var(--body);text-wrap:pretty}
+.sub .snt{display:inline-block;max-width:100%}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 10px;font-size:18px;line-height:1.3;color:var(--ink)}
 .pick select{-webkit-appearance:none;appearance:none;min-height:48px;padding:0 40px 0 16px;border:1.5px solid #F3CFE2;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FA1896' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/18px;font:600 17px/1 var(--bfont);color:var(--pink);box-shadow:0 6px 18px -12px rgba(250,24,150,.5);cursor:pointer}
 .pick select:focus-visible{outline:3px solid var(--pink-t);outline-offset:2px;border-color:var(--pink)}
