@@ -15,9 +15,9 @@
       var top = A.bySize(A.named()).slice(0, 4), rest = A.lanes().filter(function (l) { return l[0] === 'Everything else'; })[0];
       var items = top.concat(rest ? [rest] : []);
       var tot = items.reduce(function (s, l) { return s + l[1]; }, 0) || 1;
-      var VW = 340, LW = 138, RX = 262, RW = 78, H0 = 330, gap = 8;
-      /* left: one block per bill, height by its dollars (min 44) */
-      var hs = items.map(function (l) { return Math.max(44, l[1] / tot * (H0 - gap * (items.length - 1))); });
+      var VW = 360, LW = 198, RX = 278, RW = 82, H0 = 318, gap = 10, MIN = 56, MAX = 112;
+      /* bands stay proportional, with a floor so a 2-line label fits and a cap so one bill cannot become an empty slab */
+      var hs = items.map(function (l) { return Math.max(MIN, Math.min(MAX, l[1] / tot * (H0 - gap * (items.length - 1)))); });
       var sum = hs.reduce(function (a, b) { return a + b; }, 0) + gap * (items.length - 1);
       var y = 0, L = items.map(function (l, i) { var o = { l: l, y: y, h: hs[i] }; y += hs[i] + gap; return o; });
       /* right: one bucket per earning rate today */
@@ -40,17 +40,18 @@
       });
       var low = B[B.length - 1];
       var leak = '';
-      for (var k = 0; k < 6; k++) leak += '<circle class="drip" style="--d:' + (k * .37).toFixed(2) + 's" cx="' + (RX + 10 + k * 11.5) + '" cy="' + (low.y + low.h + 5) + '" r="2.8"/>';
+      for (var k = 0; k < 6; k++) leak += '<circle class="drip" style="--d:' + (k * .37).toFixed(2) + 's" cx="' + (RX + 12 + k * 12) + '" cy="' + (low.y + low.h + 5) + '" r="2.8"/>';
       var svg = '<svg viewBox="0 0 ' + VW + ' ' + H + '" role="img" aria-label="Where ' + A.esc(v.tradeA) + '’s card spend earns today, est."><defs>' + defs + '</defs>' +
         bands + '<g class="curs">' + flows + '</g>' +
         B.map(function (b) { return '<rect class="bk" x="' + RX + '" y="' + b.y + '" width="' + RW + '" height="' + b.h + '" rx="10" fill="' + bcol(b.k) + '"/>'; }).join('') +
         '<g class="drips">' + leak + '</g></svg>';
       var labs = L.map(function (o, i) {
-        return '<div class="fl-l" style="top:' + (o.y / H * 100).toFixed(2) + '%;height:' + (o.h / H * 100).toFixed(2) + '%;--d:' + (i * .12).toFixed(2) + 's">' + A.icon(o.l[0]) + '<span><b>' + A.esc(o.l[0]) + '</b><em>' + A.usd(o.l[1]) + '</em></span></div>';
+        var cy = o.y + o.h / 2;
+        return '<div class="fl-l" style="top:' + (cy / H * 100).toFixed(2) + '%;--d:' + (i * .12).toFixed(2) + 's">' + A.icon(o.l[0]) + '<span><b>' + A.esc(o.l[0]) + '</b><em>' + A.usd(o.l[1]) + '</em></span></div>';
       }).join('') + B.map(function (b) {
         return '<div class="fl-r' + (b.k < 1.25 ? ' low' : '') + (b.h < 40 ? ' sm' : '') + '" style="top:' + (b.y / H * 100).toFixed(2) + '%;height:' + (b.h / H * 100).toFixed(2) + '%"><b>' + A.rx(b.k) + '</b><em>today</em></div>';
       }).join('') + '<div class="fl-leak" style="top:' + ((low.y + low.h + 30) / H * 100).toFixed(2) + '%">left on the table</div>';
-      el.innerHTML = '<div class="fl-box" style="aspect-ratio:' + VW + '/' + H + '">' + svg + labs + '</div><p class="vz-cap">Card spend for ' + A.esc(v.tradeA) + ' at ' + A.esc(v.sp) + ' a month, by bill, and the points each earns per $1 today, est.</p>';
+      el.innerHTML = '<div class="fl-box" style="aspect-ratio:' + VW + '/' + H + '">' + svg + labs + '</div><p class="vz-cap">Card spend for ' + A.esc(v.tradeA) + ' at <span class="nw">' + A.esc(v.sp) + ' a month</span>, by bill, and the points each earns <span class="nw">per $1 today, est.</span></p>';
     }
   };
 
