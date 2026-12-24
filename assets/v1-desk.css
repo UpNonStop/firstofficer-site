@@ -125,7 +125,7 @@
 .dsw .cv-ic svg{width:5.6cqi;height:5.6cqi;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .dsw .cv-th{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:2.2cqi;padding:3cqi 3.6cqi 2.6cqi}
 .dsw .cv-dt{align-self:center;font-size:3.3cqi;font-weight:600;letter-spacing:.02em;color:#54656F;background:#F8F2E7;padding:1.1cqi 2.8cqi;border-radius:2.2cqi;margin-bottom:auto;box-shadow:0 1px 0 rgba(20,18,22,.06)}
-.dsw .cv-b{position:relative;flex:none;max-width:82%;padding:2.3cqi 3.2cqi;font-size:clamp(10.5px,4.55cqi,13.5px);line-height:1.38;border-radius:4cqi;animation:dkIn .32s cubic-bezier(.2,.8,.3,1) both;overflow-wrap:anywhere}
+.dsw .cv-b{position:relative;flex:none;max-width:82%;padding:2.3cqi 3.2cqi;font-size:clamp(10.5px,4.55cqi,13.5px);line-height:1.38;border-radius:4cqi;animation:dkIn .32s cubic-bezier(.2,.8,.3,1) both;overflow-wrap:break-word}
 .dsw .cv-b.me{align-self:flex-end}
 .dsw .cv-b.fo{align-self:flex-start}
 .dsw .cv-b i{font-style:normal}

@@ -107,7 +107,7 @@
 /* 7 fine print */
 .lv-fine{--lvh:170px}
 .fp{position:relative;height:100%;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #EFE6DA;box-shadow:0 16px 30px -22px rgba(27,34,64,.4)}
-.fp-tx{position:absolute;left:0;top:0;width:100%;box-sizing:border-box;padding:8px 10px;font:400 8.5px/1.45 var(--bfont);color:rgba(27,34,64,.42);text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.fp-tx{position:absolute;left:0;top:0;width:100%;box-sizing:border-box;padding:8px 10px;font:400 8.5px/1.45 var(--bfont);color:rgba(27,34,64,.42);text-align:justify;-webkit-hyphens:none;hyphens:none}
 .fp-tx mark{background:none;color:inherit}
 .fp-lens{position:absolute;left:0;top:0;width:118px;height:118px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 0 0 6px rgba(255,255,255,.85),0 14px 26px -10px rgba(27,34,64,.45);will-change:transform}
 .fp-big{transform-origin:0 0;color:var(--ink)}
