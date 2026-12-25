@@ -376,7 +376,7 @@
           "id": "calc-1c",
           "q": "Why don't you just assume 1¢ per point?",
           "shortQ": "Why don't you just assume 1¢ per point?",
-          "answer": "<strong>1¢ is the cash-back floor.</strong> Transferable currencies such as Chase Ultimate Rewards, American Express Membership Rewards, Capital One, or Bilt, redeemed for business-class flights or World of Hyatt stays, routinely land at <strong>2¢ to 4¢+</strong> per point, est.",
+          "answer": "<strong>1¢ is the cash-back floor.</strong> Transferable points, redeemed for business-class flights or World of Hyatt stays, routinely land at <strong>2¢ to 4¢+</strong> per point, est. Some bank points move to World of Hyatt. The rate can depend on the card, so check it before you move anything.",
           "shortAnswer": "<strong>1¢ is the cash-back floor.</strong> Transferable points routinely redeem at <strong>2¢‑4¢+</strong> on business-class flights and World of Hyatt stays, est.",
           "link": {
             "title": "See how the Rewards Desk works",
@@ -387,7 +387,7 @@
             "cta": "Open"
           },
           "followUps": [
-            "Amex vs Chase for business spend",
+            "Which wallet fits business spend?",
             "How much card spend makes $550 worth it?"
           ]
         },
@@ -594,7 +594,7 @@
             "cta": "Open"
           },
           "followUps": [
-            "Amex vs Chase for business spend",
+            "Which wallet fits business spend?",
             "Can our CFO join the call?"
           ]
         },
@@ -801,7 +801,7 @@
             "cta": "Open"
           },
           "followUps": [
-            "Amex vs Chase for business spend",
+            "Which wallet fits business spend?",
             "How does read-only access work?"
           ]
         },
@@ -1304,7 +1304,7 @@
           },
           "followUps": [
             "What could $50K/mo in spend fly?",
-            "Amex vs Chase for business spend"
+            "Which wallet fits business spend?"
           ]
         }
       ],
@@ -1361,8 +1361,8 @@
           "id": "cx-ratio",
           "q": "Why are transfer ratios not standard?",
           "shortQ": "Why are transfer ratios not standard?",
-          "answer": "Many bank points move 1:1 to airline partners. Some move at less, and some hotel points move at about 3:1. Each ratio can change, which is why the desk checks before a transfer.",
-          "shortAnswer": "Some transfers are 1:1, some are not, and ratios can change. Check before you move points.",
+          "answer": "Transfer rates are not the same across programs, and they can change. Check the current rate before you move anything.",
+          "shortAnswer": "Transfer rates differ by program and can change. Check the current rate before you move points.",
           "link": {
             "title": "Book my Found Money Call",
             "subtitle": "The Found Money Call · free, 20 minutes",
@@ -1461,7 +1461,7 @@
           "id": "exp-deval",
           "q": "Why is holding 1M+ points in one airline risky?",
           "shortQ": "Why is holding 1M+ points in one airline risky?",
-          "answer": "Airline and hotel programs can raise award prices overnight. Keeping balances in <strong>flexible bank currencies</strong> such as Chase Ultimate Rewards or American Express Membership Rewards protects you until live award space is confirmed.",
+          "answer": "Airline and hotel programs can raise award prices overnight. Keeping balances in <strong>flexible bank currencies</strong> protects you until live award space is confirmed.",
           "shortAnswer": "Airlines can raise award charts overnight. Keep points in <strong>flexible bank currencies</strong> until space is confirmed.",
           "link": {
             "title": "See how the Rewards Desk works",
@@ -1472,7 +1472,7 @@
             "cta": "Open"
           },
           "followUps": [
-            "Transfer Chase to Hyatt before checking space?",
+            "Transfer to Hyatt before checking space?",
             "Which points expire without activity?"
           ]
         },
@@ -1480,8 +1480,8 @@
           "id": "exp-which",
           "q": "Which loyalty points actually expire if an account sits idle?",
           "shortQ": "Which points expire without activity?",
-          "answer": "Many international airline programs, including <strong>Air France-KLM Flying Blue</strong>, <strong>Air Canada Aeroplan</strong>, and <strong>Singapore KrisFlyer</strong>, expire miles after <strong>18‑36 months</strong> of inactivity. Closing a bank card without moving points can forfeit them immediately.",
-          "shortAnswer": "<strong>Flying Blue</strong>, <strong>Aeroplan</strong>, and <strong>KrisFlyer</strong> can expire after <strong>18‑36 months</strong> idle. Closing a bank card can forfeit points at once.",
+          "answer": "Some airline miles expire if an account sits idle, and closing a card without moving points can forfeit them. Check that program's own clock before you assume a balance is safe.",
+          "shortAnswer": "Some miles expire if an account sits idle. Check the program clock, and move points before closing a card.",
           "link": {
             "title": "Book my Found Money Call",
             "subtitle": "The Found Money Call · free, 20 minutes",

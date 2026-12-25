@@ -447,10 +447,22 @@ body.foc-home .foc-dock {
 
 .foc-composer,
 .foc-mob-composer {
-  padding: 11px 14px 14px;
+  padding: 11px 14px 10px;
   border-top: 1px solid var(--foc-divider);
   background: var(--foc-white);
   flex-shrink: 0;
+}
+
+.foc-disclosure {
+  margin: 6px 2px 0;
+  color: var(--foc-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .foc-form,
@@ -645,7 +657,7 @@ body.foc-mcta-on .foc-mob-dock {
 
 .foc-mob-card {
   width: 100%;
-  max-height: min(248px, 29.4vh);
+  max-height: min(252px, 29.6vh);
   background: var(--foc-white);
   border-radius: 18px;
   box-shadow: var(--foc-shadow);
@@ -725,7 +737,13 @@ body.foc-mcta-on .foc-mob-dock {
 
 .foc-mob-answer { font-size: 12.8px; line-height: 1.42; }
 
-.foc-mob-composer { padding: 7px 10px 9px; }
+.foc-mob-composer { padding: 6px 10px 7px; }
+
+.foc-mob-disclosure {
+  margin: 4px 1px 0;
+  font-size: 10px;
+  line-height: 1.25;
+}
 
 .foc-mob-input {
   font-size: 16px;

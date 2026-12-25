@@ -5,6 +5,9 @@
   var ENDPOINT_DEFAULT = "https://cuzuzzbezswvejnoskum.supabase.co/functions/v1/fo-web-companion";
   var TIMEOUT_DEFAULT = 3500;
   var DESKTOP_MQ = "(min-width: 960px)";
+  var COMPANION_ALLOW_BANK_NAMES = false;
+  var HYATT_TRANSFER_NOTE = "Some bank points move to World of Hyatt. The rate can depend on the card, so check it before you move anything.";
+  var DISCLOSURE = "Answers are automated. Typed questions are sent to be answered.";
 
   var ICONS = {
     calc: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>',
@@ -206,7 +209,7 @@
     if (/\b(dubai|emirates|qatar|qsuite|qsuites|doha|abu dhabi|etihad)\b/.test(l)) {
       return {
         q: q,
-        answer: "For the Middle East, <strong>Qatar Airways Qsuites</strong> via Avios is usually the sharpest play because Chase Ultimate Rewards, American Express Membership Rewards, Capital One, and Bilt all reach Avios. Emirates can look tempting, but heavy surcharges often cut the real point value.",
+        answer: "For the Middle East, <strong>Qatar Airways Qsuites</strong> via Avios is usually the sharpest play. Emirates can look tempting, but heavy surcharges often cut the real point value. Check the current transfer rate before you move anything.",
         shortAnswer: "<strong>Qatar Qsuites</strong> via Avios usually beats Emirates on value because surcharges stay lower.",
         link: links.product,
         followUps: ["Japan business class", "What happens on the 20-min call?"]
@@ -247,11 +250,14 @@
         followUps: ["Should I include payroll in spend?", "Book my Found Money Call"]
       };
     }
-    if (/\b(amex|american express|chase|capital one|bilt|wallet|which card|best card)\b/.test(l)) {
+    if (/\b(amex|american express|chase|capital one|bilt|wallet|which card|best card|which wallet)\b/.test(l)) {
+      var walletAnswer = COMPANION_ALLOW_BANK_NAMES
+        ? "A two-card wallet often covers business spend well. " + HYATT_TRANSFER_NOTE
+        : "A two-card wallet often covers business spend well. Match each bill to the card that earns most on that merchant, and keep points flexible until a trip is real. " + HYATT_TRANSFER_NOTE;
       return {
         q: q,
-        answer: "<strong>Chase Ultimate Rewards</strong> is the clean path for 1:1 <strong>World of Hyatt</strong> transfers, while <strong>American Express Membership Rewards</strong> shines on high-cap business spend and frequent airline transfer bonuses. Most <strong>$40K+/mo</strong> owners win by running both ecosystems side by side.",
-        shortAnswer: "<strong>Chase Ultimate Rewards</strong> wins for 1:1 <strong>World of Hyatt</strong>. <strong>American Express Membership Rewards</strong> shines on high-cap spend.",
+        answer: walletAnswer,
+        shortAnswer: "Match each bill to the card that earns most on it. " + HYATT_TRANSFER_NOTE,
         link: links.calc,
         followUps: ["Will I need a dozen new credit cards?", "Why is World of Hyatt so hard to beat?"]
       };
@@ -268,10 +274,10 @@
     if (/\b(hotel|hyatt|hilton|ihg|resort|stay|nights)\b/.test(l)) {
       return {
         q: q,
-        answer: "<strong>World of Hyatt</strong>, reachable 1:1 from Chase Ultimate Rewards and Bilt, remains the gold standard for predictable award charts and zero resort fees on award nights. Keep bank points flexible until live room space is confirmed.",
-        shortAnswer: "<strong>World of Hyatt</strong> leads on predictable charts and zero resort fees on award nights. Confirm space before transferring.",
+        answer: "<strong>World of Hyatt</strong> remains a strong option for predictable award charts and zero resort fees on award nights. " + HYATT_TRANSFER_NOTE + " Keep bank points flexible until live room space is confirmed.",
+        shortAnswer: "<strong>World of Hyatt</strong> leads on predictable charts and zero resort fees on award nights. " + HYATT_TRANSFER_NOTE,
         link: links.product,
-        followUps: ["Transfer Chase to Hyatt before checking space?", "How much spend for 5 Category 7 nights?"]
+        followUps: ["Transfer to Hyatt before checking space?", "How much spend for 5 Category 7 nights?"]
       };
     }
     if (/\b(security|read.?only|bank|password|plaid|touch|safe)\b/.test(l) && manifest.pages["trust.html"]) {
@@ -494,6 +500,7 @@
                 '<input class="foc-input" type="text" data-foc-input placeholder="Ask First Officer anything..." autocomplete="off" maxlength="280" />' +
                 '<button type="submit" class="foc-send"' + (state.busy ? " disabled" : "") + ">Ask</button>" +
               "</form>" +
+              '<p class="foc-disclosure" data-foc-disclosure>' + esc(DISCLOSURE) + "</p>" +
             "</div>" +
           "</section>" +
         "</div>";
@@ -544,6 +551,7 @@
               '<input class="foc-mob-input" type="text" data-foc-input placeholder="Ask First Officer..." autocomplete="off" maxlength="280" />' +
               '<button type="submit" class="foc-mob-send"' + (state.busy ? " disabled" : "") + ">Ask</button>" +
             "</form>" +
+              '<p class="foc-disclosure foc-mob-disclosure" data-foc-disclosure>' + esc(DISCLOSURE) + "</p>" +
           "</div>" +
         "</section>";
     }
