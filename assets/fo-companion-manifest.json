@@ -1,0 +1,3044 @@
+{
+  "version": 10,
+  "endpoint": "https://cuzuzzbezswvejnoskum.supabase.co/functions/v1/fo-web-companion",
+  "timeoutMs": 3500,
+  "assetBase": "",
+  "avatar": "img/fo-av.png",
+  "exclude": [
+    "privacy-policy.html",
+    "privacy.html",
+    "terms-of-service.html",
+    "terms.html",
+    "disclaimer.html",
+    "delete-account.html",
+    "plaid-oauth.html",
+    "connect.html",
+    "no-charge.html",
+    "welcome.html",
+    "404.html",
+    "affiliates.html",
+    "credits.html",
+    "app.html",
+    "hello.html",
+    "how.html",
+    "access.html",
+    "free-from-the-desk.html",
+    "invite.html",
+    "link.html",
+    "briefing.html",
+    "strategist.html",
+    "upns-062.html",
+    "upns-063.html",
+    "upns-064.html"
+  ],
+  "excludePrefixes": [
+    "legal/",
+    "vault/",
+    "auth/"
+  ],
+  "links": {
+    "calc": {
+      "title": "Open the Spend Calculator",
+      "subtitle": "Estimate missed upside in 20 seconds",
+      "href": "calculator.html",
+      "path": "calculator.html",
+      "icon": "calc",
+      "cta": "Open"
+    },
+    "product": {
+      "title": "See how the Rewards Desk works",
+      "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+      "href": "product.html",
+      "path": "product.html",
+      "icon": "desk",
+      "cta": "Open"
+    },
+    "pricing": {
+      "title": "See the $550/mo pricing breakdown",
+      "subtitle": "Flat monthly desk fee, zero percent of your points",
+      "href": "pricing.html",
+      "path": "pricing.html",
+      "icon": "pricing",
+      "cta": "Open"
+    },
+    "book": {
+      "title": "Book my Found Money Call",
+      "subtitle": "The Found Money Call · free, 20 minutes",
+      "href": "book.html",
+      "path": "book.html",
+      "icon": "call",
+      "cta": "Book"
+    },
+    "trust": {
+      "title": "Read the read-only access policy",
+      "subtitle": "Exactly what we see and what we never touch",
+      "href": "trust.html",
+      "path": "trust.html",
+      "icon": "shield",
+      "cta": "Open"
+    },
+    "enterprise": {
+      "title": "Explore the Enterprise Desk",
+      "subtitle": "One rewards desk across teams and cards",
+      "href": "enterprise.html",
+      "path": "enterprise.html",
+      "icon": "desk",
+      "cta": "Open"
+    },
+    "industries": {
+      "title": "Browse all 20 industry playbooks",
+      "subtitle": "See how your trade's merchant codes earn more",
+      "href": "industries.html",
+      "path": "industries.html",
+      "icon": "desk",
+      "cta": "Open"
+    },
+    "fieldNotes": {
+      "title": "Read all eight Field Notes",
+      "subtitle": "How loyalty and business rewards actually work",
+      "href": "field-notes.html",
+      "path": "field-notes.html",
+      "icon": "book",
+      "cta": "Open"
+    }
+  },
+  "pages": {
+    "index.html": {
+      "id": "home",
+      "group": "core",
+      "label": "Homepage",
+      "title": "Rewards Desk for Small Business Card Spend",
+      "contextPill": "Reading · Homepage",
+      "whisper": "Curious what your spend unlocks? Ask First Officer",
+      "opener": "Ask me anything about your business spend, points, or where to start.",
+      "sections": {
+        "top": {
+          "pill": "Reading · Homepage",
+          "whisper": "Curious what your spend unlocks? Ask First Officer"
+        },
+        "leak": {
+          "pill": "Viewing · The leak",
+          "whisper": "Biggest bills earning the least? Ask First Officer"
+        },
+        "rules": {
+          "pill": "Viewing · The rules",
+          "whisper": "Rules changing under you? Ask First Officer"
+        },
+        "out": {
+          "pill": "Viewing · 96 loyalty programs",
+          "whisper": "Comparing banks and airlines? Ask First Officer"
+        },
+        "earn": {
+          "pill": "Viewing · Earn",
+          "whisper": "Want spend working harder? Ask First Officer"
+        },
+        "burn": {
+          "pill": "Viewing · Burn",
+          "whisper": "Planning where points fly? Ask First Officer"
+        },
+        "heart": {
+          "pill": "Viewing · How the Desk works",
+          "whisper": "Ready to see what your statements unlock? Ask First Officer"
+        },
+        "call": {
+          "pill": "Viewing · Found Money Call",
+          "whisper": "Wondering what the free call covers? Ask First Officer"
+        }
+      },
+      "questions": [
+        {
+          "id": "home-50k",
+          "q": "What could $50K/mo in business spend actually fly?",
+          "shortQ": "What could $50K/mo in business spend actually fly?",
+          "answer": "At 2x to 3x business-category earn, <strong>$50K/mo</strong> generates <strong>1.2M to 1.8M transferable points a year</strong>. Transferred to airline partners instead of cashed out at 1¢, that funds multiple lie-flat business-class round-trips to Europe or Asia every year, est.",
+          "shortAnswer": "At 2x‑3x, <strong>$50K/mo</strong> earns <strong>1.2M‑1.8M transferable points/yr</strong>, enough for multiple lie-flat business round-trips when transferred instead of cashed out at 1¢, est.",
+          "link": {
+            "title": "Open the Spend Calculator",
+            "subtitle": "Plug in your monthly spend in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Why do owners leave value on the table?",
+            "Is my business big enough for First Officer?"
+          ]
+        },
+        {
+          "id": "home-portal",
+          "q": "Why do most business owners leave so much value on the table?",
+          "shortQ": "Why do owners leave value on the table?",
+          "answer": "Cash-back portals and bank travel portals cap points near <strong>1¢ to 1.25¢</strong>. Moving those same points to transfer partners like <strong>Air Canada Aeroplan</strong>, <strong>Air France-KLM Flying Blue</strong>, and <strong>World of Hyatt</strong> routinely unlocks <strong>2¢ to 5¢+</strong> per point on premium cabins and stays, est.",
+          "shortAnswer": "Bank portals cap points near <strong>1¢‑1.25¢</strong>. Transfers to <strong>Aeroplan</strong>, <strong>Flying Blue</strong>, and <strong>World of Hyatt</strong> routinely unlock <strong>2¢‑5¢+</strong> per point, est.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What could $50K/mo in spend fly?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "home-size",
+          "q": "Is my business big enough for First Officer?",
+          "shortQ": "Is my business big enough for First Officer?",
+          "answer": "If you put <strong>$25K+/mo</strong> on business cards, the desk usually clears its <strong>$550/mo flat fee</strong> with room to spare, est. Under that, use the free calculator and a clean 2% business card until card spend scales.",
+          "shortAnswer": "At <strong>$25K+/mo</strong> on business cards, the desk usually clears its <strong>$550/mo flat fee</strong>, est. Under that, a clean 2% card is the better start.",
+          "link": {
+            "title": "See the $550/mo pricing breakdown",
+            "subtitle": "Flat monthly desk fee, zero percent of your points",
+            "href": "pricing.html",
+            "path": "pricing.html",
+            "icon": "pricing",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What happens on the 20-min call?",
+            "How much card spend makes $550 worth it?"
+          ]
+        }
+      ],
+      "path": "index.html"
+    },
+    "product.html": {
+      "id": "product",
+      "group": "core",
+      "label": "Product",
+      "title": "The Rewards Desk: Earn, Burn, Return, Learn",
+      "contextPill": "Reading · How the Desk Works",
+      "whisper": "Wondering what the Desk actually does? Ask First Officer",
+      "opener": "Curious how a human rewards desk runs Earn, Burn, Return, and Learn for you?",
+      "questions": [
+        {
+          "id": "prod-four",
+          "q": "What do Earn, Burn, Return, and Learn actually cover?",
+          "shortQ": "What do the four pillars cover?",
+          "answer": "<strong>Earn</strong> puts every recurring vendor on the highest-multiplier card. <strong>Burn</strong> hunts high-value award flights and stays. <strong>Return</strong> catches devaluations, expirations, and credits before they vanish. <strong>Learn</strong> sends two-minute weekly takeaways from your own spend.",
+          "shortAnswer": "<strong>Earn</strong> routes cards, <strong>Burn</strong> hunts award trips, <strong>Return</strong> catches expirations, and <strong>Learn</strong> sends 2-minute weekly briefs.",
+          "link": {
+            "title": "See the $550/mo pricing breakdown",
+            "subtitle": "Flat monthly desk fee, zero percent of your points",
+            "href": "pricing.html",
+            "path": "pricing.html",
+            "icon": "pricing",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Do you ever touch my bank accounts?",
+            "What does Day One look like?"
+          ]
+        },
+        {
+          "id": "prod-human",
+          "q": "Is First Officer software or real humans?",
+          "shortQ": "Is First Officer software or real humans?",
+          "answer": "<strong>A real human desk</strong> backed by live program monitoring across 96 bank, airline, and hotel programs. A dashboard waits for you to log in. A desk reaches out when a transfer bonus, rule change, or award seat actually affects you.",
+          "shortAnswer": "<strong>A real human desk</strong> watches 96 programs and reaches out when a rule or seat matters.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "What's in $550/mo vs. the $500 fee?",
+            "How does read-only access work?"
+          ]
+        },
+        {
+          "id": "prod-book",
+          "q": "Do you book the award flights and hotels for us?",
+          "shortQ": "Do you book the award flights and hotels for us?",
+          "answer": "Yes. When you want a trip booked, we hunt live award space, time the bank-to-partner transfer, and walk you through ticketing for an optional <strong>$500 flat itinerary fee</strong>. If you book yourself with our routing, you pay only the <strong>$550/mo</strong> desk fee.",
+          "shortAnswer": "Yes. We hunt live space and time transfers for an optional <strong>$500 itinerary fee</strong>, or hand you the routing under the <strong>$550/mo</strong> desk fee.",
+          "link": {
+            "title": "Open the Spend Calculator",
+            "subtitle": "Estimate missed upside in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Japan business class",
+            "Why is World of Hyatt so hard to beat?"
+          ]
+        }
+      ],
+      "path": "product.html"
+    },
+    "pricing.html": {
+      "id": "pricing",
+      "group": "core",
+      "label": "Pricing",
+      "title": "Rewards Desk Pricing: $550 a Month, Flat",
+      "contextPill": "Reading · Pricing ($550/mo)",
+      "whisper": "Weighing the $550/mo fee? Ask First Officer",
+      "opener": "Weighing the $550/mo flat fee? Ask me anything straight up.",
+      "questions": [
+        {
+          "id": "pri-inc",
+          "q": "What's included in $550/mo vs. the $500 itinerary fee?",
+          "shortQ": "What's in $550/mo vs. the $500 fee?",
+          "answer": "<strong>$550/mo flat</strong> covers ongoing wallet strategy, card-routing, program alerts, and desk access. The optional <strong>$500 flat fee</strong> applies per booked award itinerary, only if you want us to hunt and book a trip.",
+          "shortAnswer": "<strong>$550/mo</strong> covers strategy, routing, alerts, and desk access. The optional <strong>$500 fee</strong> applies only when we book an award trip.",
+          "link": {
+            "title": "Test your spend in the Calculator",
+            "subtitle": "Compare your upside against $550/mo",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "How much card spend makes $550 worth it?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "pri-spend",
+          "q": "How much monthly card spend do I need to make it worth it?",
+          "shortQ": "How much card spend makes $550 worth it?",
+          "answer": "Around <strong>$40K+/mo</strong> on business cards makes $550/mo straightforward to out-earn, est. From about <strong>$25K/mo</strong>, the fee usually pays for itself. That is a rule of thumb, and the Found Money Call checks it on your statements.",
+          "shortAnswer": "Around <strong>$40K+/mo</strong> on cards makes $550/mo easy to clear, est. From about <strong>$25K/mo</strong> the fee usually pays for itself.",
+          "link": {
+            "title": "Run your numbers in the Calculator",
+            "subtitle": "See your live break-even in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What if we put $0 on cards?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "pri-call",
+          "q": "What happens on the free 20-minute Found Money Call?",
+          "shortQ": "What happens on the free 20-minute Found Money Call?",
+          "answer": "Bring one typical business statement on <strong>Google Meet</strong> and leave with <strong>one concrete dollar number</strong>. If First Officer is not a clear fit for your spend, we tell you straight on the call.",
+          "shortAnswer": "Bring one typical statement on <strong>Google Meet</strong> and leave with <strong>one concrete dollar number</strong>. If we are not a fit, we say so.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Do you ever touch my bank accounts?",
+            "What does Day One look like?"
+          ]
+        }
+      ],
+      "path": "pricing.html"
+    },
+    "calculator.html": {
+      "id": "calculator",
+      "group": "core",
+      "label": "Calculator",
+      "title": "Found Money Calculator for Business Card Spend",
+      "contextPill": "Reading · Spend Calculator",
+      "whisper": "Stuck on an input? Ask First Officer",
+      "opener": "Stuck on an input? Ask me what counts as card spend or how we value points.",
+      "questions": [
+        {
+          "id": "calc-payroll",
+          "q": "Should I include payroll in my monthly spend?",
+          "shortQ": "Should I include payroll in my monthly spend?",
+          "answer": "<strong>No.</strong> Exclude payroll and bank-only wire transfers. Count only expenses a vendor will put on a business card without a losing processing surcharge.",
+          "shortAnswer": "<strong>No.</strong> Exclude payroll and wire-only bills. Count only expenses a vendor will put on a card without a losing surcharge.",
+          "link": {
+            "title": "Audit one statement on a 20-min call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "My vendor charges a 3% card fee",
+            "Why not just assume 1¢ per point?"
+          ]
+        },
+        {
+          "id": "calc-1c",
+          "q": "Why don't you just assume 1¢ per point?",
+          "shortQ": "Why don't you just assume 1¢ per point?",
+          "answer": "<strong>1¢ is the cash-back floor.</strong> Transferable points, redeemed for business-class flights or World of Hyatt stays, routinely land at <strong>2¢ to 4¢+</strong> per point, est. Some bank points move to World of Hyatt. The rate can depend on the card, so check it before you move anything.",
+          "shortAnswer": "<strong>1¢ is the cash-back floor.</strong> Transferable points routinely redeem at <strong>2¢‑4¢+</strong> on business-class flights and World of Hyatt stays, est.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Which wallet fits business spend?",
+            "How much card spend makes $550 worth it?"
+          ]
+        },
+        {
+          "id": "calc-ready",
+          "q": "Ready to see what your actual statements unlock?",
+          "shortQ": "Ready to see what your actual statements unlock?",
+          "answer": "Skip the rough estimates. Bring one typical monthly statement to a <strong>20-minute Found Money Call</strong> on Google Meet and we will walk you through your real missed upside.",
+          "shortAnswer": "Bring one typical monthly statement to a <strong>20-minute Found Money Call</strong> on Google Meet and leave with your real missed dollar number.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "What happens on the 20-min call?",
+            "How does read-only access work?"
+          ]
+        }
+      ],
+      "path": "calculator.html"
+    },
+    "book.html": {
+      "id": "book",
+      "group": "core",
+      "label": "Book a Call",
+      "title": "Free Found Money Call: 20-Minute Rewards Review",
+      "contextPill": "Reading · Book Found Money Call",
+      "whisper": "Wondering what to bring to the call? Ask First Officer",
+      "opener": "Thinking about booking the 20-minute call? Ask what to bring or how it works.",
+      "questions": [
+        {
+          "id": "book-bring",
+          "q": "What should I bring to the 20-minute call?",
+          "shortQ": "What should I bring to the 20-minute call?",
+          "answer": "Just <strong>one typical monthly business card statement</strong>, or rough category totals, and a sense of where you want to travel. No spreadsheets, no logins, and no prep work.",
+          "shortAnswer": "Just <strong>one typical monthly statement</strong> or rough category totals, plus where you want to travel. No logins needed.",
+          "link": {
+            "title": "Try the Calculator before your call",
+            "subtitle": "Get a 20-second baseline right now",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Is there any sales pressure?",
+            "How does read-only access work?"
+          ]
+        },
+        {
+          "id": "book-pitch",
+          "q": "Is it a hard sales pitch or an actual review?",
+          "shortQ": "Is it a hard sales pitch or an actual review?",
+          "answer": "<strong>An actual 20-minute statement review on Google Meet.</strong> You leave with one concrete dollar number. If First Officer is not worth $550/mo for your spend, we say so directly.",
+          "shortAnswer": "<strong>A real 20-minute review.</strong> You leave with one dollar number, and if the desk is not worth $550/mo we tell you straight.",
+          "link": {
+            "title": "See the $550/mo pricing breakdown",
+            "subtitle": "Flat monthly desk fee, zero percent of your points",
+            "href": "pricing.html",
+            "path": "pricing.html",
+            "icon": "pricing",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What does Day One look like?",
+            "How much card spend makes $550 worth it?"
+          ]
+        },
+        {
+          "id": "book-office",
+          "q": "Can my office manager or CFO join the call?",
+          "shortQ": "Can my office manager or CFO join the call?",
+          "answer": "<strong>Yes, we encourage it.</strong> Many owners bring their office manager or controller so we can map vendor surcharges, recurring bills, and employee cards in one 20-minute pass.",
+          "shortAnswer": "<strong>Yes.</strong> An office manager or controller helps map vendor fees and recurring bills in one pass.",
+          "link": {
+            "title": "Read the read-only access policy",
+            "subtitle": "Exactly what we see and what we never touch",
+            "href": "trust.html",
+            "path": "trust.html",
+            "icon": "shield",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What does Day One look like?",
+            "Do you handle multi-team companies?"
+          ]
+        }
+      ],
+      "path": "book.html"
+    },
+    "about.html": {
+      "id": "about",
+      "group": "core",
+      "label": "About",
+      "title": "Why First Officer: A Rewards Desk on Your Side",
+      "contextPill": "Reading · About First Officer",
+      "whisper": "Curious who is behind First Officer? Ask us",
+      "opener": "Every airline and bank has a team optimizing against you. Ask how we level the field.",
+      "questions": [
+        {
+          "id": "abt-who",
+          "q": "Who built First Officer and why?",
+          "shortQ": "Who built First Officer and why?",
+          "answer": "First Officer was built by <strong>Ohad Sternberg at UpNonStop</strong> after decades of flying and watching business owners leave travel value behind because they did not have time to track 96 shifting loyalty programs.",
+          "shortAnswer": "Built by <strong>Ohad Sternberg at UpNonStop</strong> so busy owners have a desk that tracks 96 shifting programs.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Do you take bank affiliate kickbacks?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "abt-bias",
+          "q": "Are your card recommendations biased by bank commissions?",
+          "shortQ": "Are card picks biased by commissions?",
+          "answer": "<strong>No.</strong> You pay a flat <strong>$550/mo</strong> desk fee, so advice works for your business. Card issuers pay us $0, and there are no affiliate links.",
+          "shortAnswer": "<strong>No.</strong> The flat <strong>$550/mo</strong> fee means recommendations serve your spend. Issuers pay us $0.",
+          "link": {
+            "title": "See the $550/mo pricing breakdown",
+            "subtitle": "Flat monthly desk fee, zero percent of your points",
+            "href": "pricing.html",
+            "path": "pricing.html",
+            "icon": "pricing",
+            "cta": "Open"
+          },
+          "followUps": [
+            "How do you track 96 programs?",
+            "Read the read-only access policy"
+          ]
+        },
+        {
+          "id": "abt-who-for",
+          "q": "Who gets the most out of First Officer?",
+          "shortQ": "Who gets the most out of First Officer?",
+          "answer": "Time-pressed owners putting <strong>$25K to $500K+/mo</strong> onto business cards: contractors, dental and medical practices, agencies, e-commerce sellers, and firms that want real flights and hotels without making points a second job.",
+          "shortAnswer": "Owners putting <strong>$25K‑$500K+/mo</strong> on business cards who want real flights and stays without a second job.",
+          "link": {
+            "title": "Browse all 20 industry playbooks",
+            "subtitle": "See how your trade's merchant codes earn more",
+            "href": "industries.html",
+            "path": "industries.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What could $50K/mo in spend fly?",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "about.html"
+    },
+    "enterprise.html": {
+      "id": "enterprise",
+      "group": "core",
+      "label": "Enterprise",
+      "title": "Enterprise Rewards Desk: Every Team, Every Card",
+      "contextPill": "Reading · Enterprise Desk",
+      "whisper": "Running multiple entities or cards? Ask First Officer",
+      "opener": "Managing multiple entities, employee cards, or $250K+/mo in spend? Ask how we structure it.",
+      "questions": [
+        {
+          "id": "ent-multi",
+          "q": "Can one desk handle multiple entities and employee cards?",
+          "shortQ": "Handle multiple entities and employee cards?",
+          "answer": "<strong>Yes.</strong> We map spend across departments, subsidiaries, and employee cards so cloud, ads, travel, and suppliers route to the highest-earning card while points stay consolidated.",
+          "shortAnswer": "<strong>Yes.</strong> We route spend across departments and employee cards to the best multipliers and keep points consolidated.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "How does read-only access work?",
+            "Does the $550/mo flat fee still apply?"
+          ]
+        },
+        {
+          "id": "ent-caps",
+          "q": "How do you handle annual category spend caps at high volume?",
+          "shortQ": "How do you handle category spend caps?",
+          "answer": "High-spend businesses blow through <strong>$50K‑$150K annual bonus caps</strong> by March. We sequence business cards and alert your finance lead before a card drops from 3x‑4x down to 1x.",
+          "shortAnswer": "Big spenders hit <strong>$50K‑$150K category caps</strong> early. We sequence cards before earn rates drop from 3x‑4x to 1x.",
+          "link": {
+            "title": "Open the Spend Calculator",
+            "subtitle": "Estimate missed upside in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Which wallet fits business spend?",
+            "Can our CFO join the call?"
+          ]
+        },
+        {
+          "id": "ent-sec",
+          "q": "What permissions do you need from our finance team?",
+          "shortQ": "What permissions do you need from our finance team?",
+          "answer": "<strong>Strictly read-only.</strong> We never ask for bank transfer permissions, never touch funds, and never hold credentials. Your controller keeps custody of every card and account.",
+          "shortAnswer": "<strong>Strictly read-only.</strong> We never move money or hold credentials. Your controller keeps custody of every account.",
+          "link": {
+            "title": "Read the read-only access policy",
+            "subtitle": "Exactly what we see and what we never touch",
+            "href": "trust.html",
+            "path": "trust.html",
+            "icon": "shield",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What happens on the 20-min call?",
+            "See how the Rewards Desk works"
+          ]
+        }
+      ],
+      "path": "enterprise.html"
+    },
+    "industries.html": {
+      "id": "industries",
+      "group": "core",
+      "label": "Industries",
+      "title": "Business Card Rewards by Industry",
+      "contextPill": "Reading · Industry Playbooks",
+      "whisper": "Looking for your trade's codes? Ask First Officer",
+      "opener": "Same four pillars, your trade's own codes. Ask which playbook matches your spend.",
+      "questions": [
+        {
+          "id": "ind-why",
+          "q": "Why does industry change which card earns most?",
+          "shortQ": "Why does industry change which card earns most?",
+          "answer": "Merchant category codes decide the multiplier. A dental lab, a diesel pump, and a Meta ads invoice can all code differently, so the same card can earn 1x on one trade and 4x on another.",
+          "shortAnswer": "Category codes decide the multiplier. The same card can earn 1x on one trade and 4x on another.",
+          "link": {
+            "title": "Open your trade's playbook",
+            "subtitle": "Twenty trades, each with its own codes",
+            "href": "industries.html",
+            "path": "industries.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Do supply houses charge card fees?",
+            "How much card spend makes $550 worth it?"
+          ]
+        },
+        {
+          "id": "ind-pick",
+          "q": "How do I find the playbook for my business?",
+          "shortQ": "How do I find the playbook for my business?",
+          "answer": "Pick your trade from the twenty playbooks. Each one shows the codes that spend runs on, the catches the desk finds, and a fictional owner with an example mix.",
+          "shortAnswer": "Open your trade's playbook for its codes, catches, and an example owner mix.",
+          "link": {
+            "title": "Open the Spend Calculator",
+            "subtitle": "Estimate missed upside in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Is my business big enough for First Officer?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "ind-other",
+          "q": "What if my trade is not one of the twenty?",
+          "shortQ": "What if my trade is not one of the twenty?",
+          "answer": "The desk still maps your actual vendors. Bring one statement to the Found Money Call and we route whatever codes your bills actually use.",
+          "shortAnswer": "We still map your real vendors. Bring one statement to the Found Money Call.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "See how the Rewards Desk works",
+            "See the $550/mo pricing breakdown"
+          ]
+        }
+      ],
+      "path": "industries.html"
+    },
+    "trust.html": {
+      "id": "trust",
+      "group": "core",
+      "label": "Trust",
+      "title": "Read-Only Access: What We See and Never Touch",
+      "contextPill": "Reading · Trust and Read-Only Access",
+      "whisper": "Questions on security or read-only access? Ask us",
+      "opener": "Checking how we handle your data? Ask anything about read-only access.",
+      "questions": [
+        {
+          "id": "tr-touch",
+          "q": "Can First Officer ever move money or charge a card?",
+          "shortQ": "Can First Officer ever move money or charge a card?",
+          "answer": "<strong>Never.</strong> Any connection is strictly <strong>read-only</strong> so we can spot misrouted spend and category caps. We cannot initiate payments, open cards, or move funds.",
+          "shortAnswer": "<strong>Never.</strong> Access is strictly <strong>read-only</strong>. We cannot move money, open cards, or charge anything.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Do I need to link accounts for the 20-min call?",
+            "How do you book trips without our logins?"
+          ]
+        },
+        {
+          "id": "tr-call",
+          "q": "Do I have to connect my bank just to do the Found Money Call?",
+          "shortQ": "Do I need to connect banks for the call?",
+          "answer": "<strong>No.</strong> For the free 20-minute Found Money Call, share one PDF statement or rough monthly category totals on Google Meet. No bank linking is required.",
+          "shortAnswer": "<strong>No.</strong> Bring one PDF statement or rough monthly totals. Zero bank linking required.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "What happens on the 20-min call?",
+            "What does Day One look like?"
+          ]
+        },
+        {
+          "id": "tr-book",
+          "q": "How do you book award trips without holding my passwords?",
+          "shortQ": "How do you book without my passwords?",
+          "answer": "We find live award space, verify taxes and transfer timing, then walk you through the transfer or send step-by-step instructions so <strong>you stay in full control</strong> of your accounts.",
+          "shortAnswer": "We find live space and timing, then guide the transfer so <strong>you keep control</strong> of your accounts.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See how the Rewards Desk works",
+            "See the $550/mo pricing breakdown"
+          ]
+        }
+      ],
+      "path": "trust.html"
+    },
+    "day-one.html": {
+      "id": "dayone",
+      "group": "core",
+      "label": "Day One",
+      "title": "Day one",
+      "contextPill": "Reading · Day One Onboarding",
+      "whisper": "Wondering what happens after you join? Ask us",
+      "opener": "Curious what your first week with First Officer actually looks like?",
+      "questions": [
+        {
+          "id": "d1-first",
+          "q": "What happens in the first 7 days after joining?",
+          "shortQ": "What happens in the first 7 days after joining?",
+          "answer": "We audit your current cards and top recurring vendors, deliver a <strong>one-page routing draft</strong> showing which card pays which vendor, and flag unused credits or transfer opportunities.",
+          "shortAnswer": "We audit cards and top vendors, hand you a <strong>one-page routing draft</strong>, and flag missed multipliers.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Do I have to apply for 10 new cards?",
+            "Can my office manager run this?"
+          ]
+        },
+        {
+          "id": "d1-cards",
+          "q": "Will you force me to open a dozen new credit cards?",
+          "shortQ": "Will you force me to open a dozen new credit cards?",
+          "answer": "<strong>No.</strong> Most owners get 80%+ of the upside from a disciplined <strong>2 to 4 card wallet</strong>, without a binder of cards or tiny rotating promos.",
+          "shortAnswer": "<strong>No.</strong> Most owners capture 80%+ of the upside with a clean <strong>2 to 4 card wallet</strong>.",
+          "link": {
+            "title": "Open the Spend Calculator",
+            "subtitle": "Estimate missed upside in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Which wallet fits business spend?",
+            "How does read-only access work?"
+          ]
+        },
+        {
+          "id": "d1-time",
+          "q": "How much of my time does this take each month?",
+          "shortQ": "How much of my time does this take each month?",
+          "answer": "After the initial setup, about <strong>two minutes a week</strong>. We monitor the 96 programs and reach out only when an action puts real money or seats in your pocket.",
+          "shortAnswer": "About <strong>two minutes a week</strong> after setup. We ping you only when an action actually pays.",
+          "link": {
+            "title": "See the $550/mo pricing breakdown",
+            "subtitle": "Flat monthly desk fee, zero percent of your points",
+            "href": "pricing.html",
+            "path": "pricing.html",
+            "icon": "pricing",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What happens on the 20-min call?",
+            "See how the Rewards Desk works"
+          ]
+        }
+      ],
+      "path": "day-one.html"
+    },
+    "freebies.html": {
+      "id": "freebies",
+      "group": "core",
+      "label": "Freebies",
+      "title": "Free Card Rewards Guides for Business Owners",
+      "contextPill": "Reading · Free From the Desk",
+      "whisper": "Browsing the free guides? Ask First Officer",
+      "opener": "Everything the desk would tell you over coffee. Ask which free tool to open first.",
+      "questions": [
+        {
+          "id": "fr-start",
+          "q": "Where should I start with the free guides?",
+          "shortQ": "Where should I start with the free guides?",
+          "answer": "Start with the Found Money Calculator for a 20-second baseline, then open the Field Notes if you want the why behind cents per point, cash back, and expiry.",
+          "shortAnswer": "Start with the Calculator, then the Field Notes if you want the why behind point value.",
+          "link": {
+            "title": "Open the Spend Calculator",
+            "subtitle": "Estimate missed upside in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Why is 2% cash back only the floor?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "fr-email",
+          "q": "Do I need to share an email to read these?",
+          "shortQ": "Do I need to share an email to read these?",
+          "answer": "The guides on this site are free to read. The companion never asks for an email, a login, a statement upload, or a card number.",
+          "shortAnswer": "Guides are free to read. This companion never asks for email, logins, statements, or card numbers.",
+          "link": {
+            "title": "Read all eight Field Notes",
+            "subtitle": "How loyalty and business rewards actually work",
+            "href": "field-notes.html",
+            "path": "field-notes.html",
+            "icon": "book",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See how the Rewards Desk works",
+            "Is my business big enough for First Officer?"
+          ]
+        },
+        {
+          "id": "fr-next",
+          "q": "When do the free tools stop being enough?",
+          "shortQ": "When do the free tools stop being enough?",
+          "answer": "Once monthly card spend is regularly past <strong>$25K</strong>, routing, caps, and award timing usually repay a desk. Under that, the calculator and a clean 2% card are the honest start.",
+          "shortAnswer": "Past about <strong>$25K/mo</strong> on cards, a desk usually earns its keep, est. Under that, start with the calculator.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "How much card spend makes $550 worth it?",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "freebies.html"
+    },
+    "education.html": {
+      "id": "education",
+      "group": "core",
+      "label": "Lessons",
+      "title": "Learn: Two minutes a week",
+      "contextPill": "Reading · Weekly Lessons",
+      "whisper": "Curious what Learn actually sends? Ask First Officer",
+      "opener": "Two minutes a week, from your own data. Ask what a lesson actually covers.",
+      "questions": [
+        {
+          "id": "ed-what",
+          "q": "What is in a weekly Learn lesson?",
+          "shortQ": "What is in a weekly Learn lesson?",
+          "answer": "One short note on what your points are worth, what changed in your programs, and the one move that matters this week. Plain words, every figure marked est.",
+          "shortAnswer": "One short note on point value, program changes, and the one move that matters this week.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "How much of my time does it take?",
+            "See how the Rewards Desk works"
+          ]
+        },
+        {
+          "id": "ed-data",
+          "q": "Are lessons generic or built from my spend?",
+          "shortQ": "Are lessons generic or built from my spend?",
+          "answer": "Learn is built from your own programs and spend, so the lesson matches the cards and clocks you actually hold.",
+          "shortAnswer": "Lessons are built from your own programs and spend, not a generic newsletter.",
+          "link": {
+            "title": "Read the read-only access policy",
+            "subtitle": "Exactly what we see and what we never touch",
+            "href": "trust.html",
+            "path": "trust.html",
+            "icon": "shield",
+            "cta": "Open"
+          },
+          "followUps": [
+            "How does read-only access work?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "ed-field",
+          "q": "How is Learn different from the Field Notes?",
+          "shortQ": "How is Learn different from the Field Notes?",
+          "answer": "Field Notes are public two-minute reads. Learn is the private weekly lesson from your own wallet after the desk is open.",
+          "shortAnswer": "Field Notes are public. Learn is the weekly lesson from your own wallet.",
+          "link": {
+            "title": "Read all eight Field Notes",
+            "subtitle": "How loyalty and business rewards actually work",
+            "href": "field-notes.html",
+            "path": "field-notes.html",
+            "icon": "book",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Read all eight Field Notes",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "education.html"
+    },
+    "the-app.html": {
+      "id": "appinfo",
+      "group": "core",
+      "label": "The App",
+      "title": "Your Rewards Desk on WhatsApp, App Coming Soon",
+      "contextPill": "Reading · The App",
+      "whisper": "Wondering where the desk lives today? Ask First Officer",
+      "opener": "The app is coming soon. Today every desk lives in one WhatsApp thread. Ask how that works.",
+      "questions": [
+        {
+          "id": "ap-today",
+          "q": "Where does the desk live until the app ships?",
+          "shortQ": "Where does the desk live until the app ships?",
+          "answer": "Today every desk lives in <strong>one WhatsApp thread</strong>. You text once. Nothing moves until you say yes. The app is coming soon and will carry the same four pillars.",
+          "shortAnswer": "Today the desk lives in <strong>one WhatsApp thread</strong>. Nothing moves until you say yes.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What do the four pillars cover?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "ap-wait",
+          "q": "Should I wait for the app before booking a call?",
+          "shortQ": "Should I wait for the app before booking a call?",
+          "answer": "No. The Found Money Call and the desk already run. The app is a later pocket view of the same work, not a prerequisite.",
+          "shortAnswer": "No. The call and the desk already run. The app is a later pocket view of the same work.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "How does read-only access work?"
+          ]
+        },
+        {
+          "id": "ap-secure",
+          "q": "Will the app ask for bank passwords?",
+          "shortQ": "Will the app ask for bank passwords?",
+          "answer": "No. Access stays read-only. We never hold passwords, never move money, and never ask for card numbers in this companion.",
+          "shortAnswer": "No. Access stays read-only. We never hold passwords or move money.",
+          "link": {
+            "title": "Read the read-only access policy",
+            "subtitle": "Exactly what we see and what we never touch",
+            "href": "trust.html",
+            "path": "trust.html",
+            "icon": "shield",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Can you ever move money or charge cards?",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "the-app.html"
+    },
+    "upns.html": {
+      "id": "upns",
+      "group": "editorial",
+      "label": "Intelligence Report",
+      "title": "The Intelligence Report: Weekly Rewards Briefing",
+      "contextPill": "Reading · Intelligence Report",
+      "whisper": "Reading this week's briefing? Ask First Officer",
+      "opener": "Every Saturday, the week, read for you. Ask which transfer bonus or repricing is worth acting on.",
+      "questions": [
+        {
+          "id": "up-what",
+          "q": "What does the Saturday Intelligence Report cover?",
+          "shortQ": "What does the Saturday Intelligence Report cover?",
+          "answer": "Transfer bonuses worth acting on, quiet repricings that shrink points, and one save from a wallet like yours. It is a briefing, not a booking.",
+          "shortAnswer": "Transfer bonuses, quiet repricings, and one save from a wallet like yours.",
+          "link": {
+            "title": "Read all eight Field Notes",
+            "subtitle": "How loyalty and business rewards actually work",
+            "href": "field-notes.html",
+            "path": "field-notes.html",
+            "icon": "book",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Never transfer before checking award space?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "up-bonus",
+          "q": "Should I transfer points as soon as a bonus opens?",
+          "shortQ": "Should I transfer points as soon as a bonus opens?",
+          "answer": "<strong>Confirm live award space first.</strong> Bank-to-partner transfers are one-way. A bonus is useful only after the seat or room you want is actually available.",
+          "shortAnswer": "<strong>Confirm live space first.</strong> Transfers are one-way, so a bonus helps only after the award is available.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Why is holding airline miles risky?",
+            "Japan business class"
+          ]
+        },
+        {
+          "id": "up-desk",
+          "q": "Can the desk watch these changes for me?",
+          "shortQ": "Can the desk watch these changes for me?",
+          "answer": "Yes. Return tracks rule changes, expirations, and credits, and the desk reaches out when a bonus or seat actually affects your wallet.",
+          "shortAnswer": "Yes. The desk watches rule changes and reaches out when a bonus or seat affects you.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "See how the Rewards Desk works",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "upns.html"
+    },
+    "field-notes.html": {
+      "id": "fieldnotes",
+      "group": "guides",
+      "label": "Field Notes",
+      "title": "How the Rewards Game Works: Eight Field Notes",
+      "contextPill": "Reading · Field Notes",
+      "whisper": "Reading how the game works? Ask First Officer",
+      "opener": "Eight notes, two minutes each. Ask which one matches the question you have today.",
+      "questions": [
+        {
+          "id": "fn-start",
+          "q": "Which Field Note should I read first?",
+          "shortQ": "Which Field Note should I read first?",
+          "answer": "Start with <strong>what a point is worth</strong>, then <strong>why 2% cash back is the floor</strong>. Those two notes explain most of the gap between a statement credit and a well-timed transfer.",
+          "shortAnswer": "Start with what a point is worth, then why 2% cash back is the floor.",
+          "link": {
+            "title": "Read Field Note 01",
+            "subtitle": "A point is not a point",
+            "href": "value.html",
+            "path": "value.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Why is 2% cash back only the floor?",
+            "Which points expire without activity?"
+          ]
+        },
+        {
+          "id": "fn-cash",
+          "q": "Why do the notes keep saying 2% is the floor?",
+          "shortQ": "Why do the notes keep saying 2% is the floor?",
+          "answer": "Cash back is simple and safe, and often the least valuable use of a point you already earned, est. Transferable points can buy several cents of travel instead of 1¢ of cash.",
+          "shortAnswer": "Cash back is safe, and often the least valuable use of a point, est.",
+          "link": {
+            "title": "Read the cash-back Field Note",
+            "subtitle": "2% feels like winning. It is the floor.",
+            "href": "cashback.html",
+            "path": "cashback.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "When does a 2% card actually win?",
+            "Open the Spend Calculator"
+          ]
+        },
+        {
+          "id": "fn-desk",
+          "q": "What does the desk do about these notes?",
+          "shortQ": "What does the desk do about these notes?",
+          "answer": "The notes explain the game. The desk watches your actual balances, clocks, and category codes, then asks before any move.",
+          "shortAnswer": "The notes explain the game. The desk watches your balances and asks before any move.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What happens on the 20-min call?",
+            "See the $550/mo pricing breakdown"
+          ]
+        }
+      ],
+      "path": "field-notes.html"
+    },
+    "value.html": {
+      "id": "value",
+      "group": "guides",
+      "label": "Point Value",
+      "title": "What a point is worth",
+      "contextPill": "Reading · What a Point Is Worth",
+      "whisper": "Wondering what a point is actually worth? Ask us",
+      "opener": "A point is not a point. Ask how cash back, portals, and transfers actually compare.",
+      "questions": [
+        {
+          "id": "val-ladder",
+          "q": "Why can the same 50,000 points be worth $500 or several thousand?",
+          "shortQ": "Why can 50,000 points be worth $500 or more?",
+          "answer": "As cash back, 50,000 points are about <strong>$500</strong>. Moved to a travel partner for a trip you wanted anyway, they can be worth <strong>$2,500 to $4,000</strong> toward a business-class ticket, est. The balance tells you nothing until you know how it will be spent.",
+          "shortAnswer": "50,000 points are about <strong>$500</strong> as cash back, or <strong>$2,500‑$4,000</strong> toward business class, est.",
+          "link": {
+            "title": "Open the Spend Calculator",
+            "subtitle": "Estimate missed upside in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Why not just assume 1¢ per point?",
+            "Why is World of Hyatt so hard to beat?"
+          ]
+        },
+        {
+          "id": "val-portal",
+          "q": "Is a bank travel portal better than cash back?",
+          "shortQ": "Is a bank travel portal better than cash back?",
+          "answer": "A portal often pays about <strong>1¢ to 1.5¢</strong>. That beats a weak statement credit, and still usually trails a well-timed transfer to an airline or World of Hyatt, est.",
+          "shortAnswer": "A portal often pays about <strong>1¢‑1.5¢</strong>, usually behind a well-timed transfer, est.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Why do owners leave value on the table?",
+            "What could $50K/mo in spend fly?"
+          ]
+        },
+        {
+          "id": "val-next",
+          "q": "How do I find what my own points are worth?",
+          "shortQ": "How do I find what my own points are worth?",
+          "answer": "Run the Calculator for a spend baseline, or bring one statement to the Found Money Call and we price the missed upside in dollars.",
+          "shortAnswer": "Use the Calculator for a baseline, or bring one statement to the Found Money Call.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "What happens on the 20-min call?",
+            "Read all eight Field Notes"
+          ]
+        }
+      ],
+      "path": "value.html"
+    },
+    "cashback.html": {
+      "id": "cashback",
+      "group": "guides",
+      "label": "Cashback Trap",
+      "title": "The floor most people settle for",
+      "contextPill": "Reading · Cashback Trap",
+      "whisper": "Reading the 2% cashback note? Ask First Officer",
+      "opener": "On a 2% cash-back card today? Ask what you are actually trading away.",
+      "questions": [
+        {
+          "id": "cb-floor",
+          "q": "Why is 2% cash back only the floor, not the ceiling?",
+          "shortQ": "Why is 2% cash back only the floor?",
+          "answer": "2% cash back is predictable, so owners stop there. On <strong>$50K/mo</strong>, 2% returns <strong>$12,000/yr</strong>. Earning 2x‑3x transferable points and redeeming at <strong>2.5¢‑4¢</strong> routinely delivers <strong>$30,000 to $50,000+</strong> in flights and hotels, est.",
+          "shortAnswer": "On <strong>$50K/mo</strong>, 2% returns <strong>$12,000/yr</strong>. Transferable points at 2x‑3x and 2.5¢‑4¢ unlock <strong>$30K‑$50K+</strong> in travel, est.",
+          "link": {
+            "title": "Compare 2% cash back vs. points",
+            "subtitle": "Plug your monthly spend into the Calculator",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "When does a 2% card actually win?",
+            "Why not just redeem in a bank portal?"
+          ]
+        },
+        {
+          "id": "cb-keep",
+          "q": "When does a 2% cash-back card actually make sense?",
+          "shortQ": "When does a 2% card actually win?",
+          "answer": "When you put under <strong>$15K‑$20K/mo</strong> on cards, rarely fly internationally, or strictly want cash statement credits. We never push points on someone who prefers cash.",
+          "shortAnswer": "Under <strong>$15K‑$20K/mo</strong> on cards, or if you never travel and want cash credits.",
+          "link": {
+            "title": "See the $550/mo pricing breakdown",
+            "subtitle": "Flat monthly desk fee, zero percent of your points",
+            "href": "pricing.html",
+            "path": "pricing.html",
+            "icon": "pricing",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Is my business big enough for First Officer?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "cb-simple",
+          "q": "How do rewards compare on simplicity?",
+          "shortQ": "How do rewards compare on simplicity?",
+          "answer": "Cash back wins on simplicity. Transferable points win on leverage: 1 point can buy several cents of travel instead of 1¢ of cash, est. The desk keeps the hard part off your plate.",
+          "shortAnswer": "Cash back wins on simplicity. Points win on leverage when someone handles the transfers.",
+          "link": {
+            "title": "Read all eight Field Notes",
+            "subtitle": "How loyalty and business rewards actually work",
+            "href": "field-notes.html",
+            "path": "field-notes.html",
+            "icon": "book",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What could $50K/mo in spend fly?",
+            "Which wallet fits business spend?"
+          ]
+        }
+      ],
+      "path": "cashback.html"
+    },
+    "complexity.html": {
+      "id": "complexity",
+      "group": "guides",
+      "label": "Complexity",
+      "title": "Why it is this hard",
+      "contextPill": "Reading · Why It Is This Hard",
+      "whisper": "Lost in award charts and codes? Ask First Officer",
+      "opener": "The rules are complex on purpose. Ask which layer is costing you the most.",
+      "questions": [
+        {
+          "id": "cx-charts",
+          "q": "Why did award charts give way to moving prices?",
+          "shortQ": "Why did award charts give way to moving prices?",
+          "answer": "Many programs now price by demand, with no published chart to plan against. The same flight can cost very different points on different days, so a fixed rule of thumb breaks.",
+          "shortAnswer": "Many programs price by demand. The same flight can cost very different points day to day.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Japan business class",
+            "Never transfer before checking award space?"
+          ]
+        },
+        {
+          "id": "cx-codes",
+          "q": "Why do bonus categories depend on merchant codes?",
+          "shortQ": "Why do bonus categories depend on merchant codes?",
+          "answer": "A bonus applies only when the merchant category code matches. A warehouse club or a parts counter may not code the way the receipt looks, and few owners are told.",
+          "shortAnswer": "A bonus applies only when the merchant code matches, which the receipt often hides.",
+          "link": {
+            "title": "Browse all 20 industry playbooks",
+            "subtitle": "See how your trade's merchant codes earn more",
+            "href": "industries.html",
+            "path": "industries.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Why does my trade change the best card?",
+            "Open the Spend Calculator"
+          ]
+        },
+        {
+          "id": "cx-ratio",
+          "q": "Why are transfer ratios not standard?",
+          "shortQ": "Why are transfer ratios not standard?",
+          "answer": "Transfer rates are not the same across programs, and they can change. Check the current rate before you move anything.",
+          "shortAnswer": "Transfer rates differ by program and can change. Check the current rate before you move points.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "What happens on the 20-min call?",
+            "Read all eight Field Notes"
+          ]
+        }
+      ],
+      "path": "complexity.html"
+    },
+    "timing.html": {
+      "id": "timing",
+      "group": "guides",
+      "label": "Timing",
+      "title": "When it has to happen",
+      "contextPill": "Reading · Timing",
+      "whisper": "Watching a transfer window? Ask First Officer",
+      "opener": "The right answer at the wrong time is the wrong answer. Ask which clock matters this week.",
+      "questions": [
+        {
+          "id": "tm-bonus",
+          "q": "How do transfer bonuses actually work?",
+          "shortQ": "How do transfer bonuses actually work?",
+          "answer": "Programs sometimes add bonus points to transfers to one partner for a short window. Move the same points a day later and they go at the usual ratio.",
+          "shortAnswer": "A transfer bonus is a short window. A day later, the same points move at the usual ratio.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Transfer as soon as a bonus opens?",
+            "Never transfer before checking award space?"
+          ]
+        },
+        {
+          "id": "tm-space",
+          "q": "When is award space usually released?",
+          "shortQ": "When is award space usually released?",
+          "answer": "Many airlines release award space about <strong>11 months</strong> ahead, and the best cabins tend to go first, est. A second window often opens inside <strong>14 days</strong>.",
+          "shortAnswer": "Many airlines release space about <strong>11 months</strong> out. A second window often opens inside <strong>14 days</strong>, est.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Can we book 4 business seats together?",
+            "Japan business class"
+          ]
+        },
+        {
+          "id": "tm-credits",
+          "q": "Why do card credits reset on different calendars?",
+          "shortQ": "Why do card credits reset on different calendars?",
+          "answer": "Calendar year, card year, quarterly, monthly. One card can carry four reset dates. A credit you forget is a credit you already paid for in the annual fee.",
+          "shortAnswer": "One card can carry four reset dates. A forgotten credit is money already paid in the fee.",
+          "link": {
+            "title": "Read all eight Field Notes",
+            "subtitle": "How loyalty and business rewards actually work",
+            "href": "field-notes.html",
+            "path": "field-notes.html",
+            "icon": "book",
+            "cta": "Open"
+          },
+          "followUps": [
+            "How does the Desk protect my points?",
+            "What happens on the 20-min call?"
+          ]
+        }
+      ],
+      "path": "timing.html"
+    },
+    "expiration.html": {
+      "id": "expiration",
+      "group": "guides",
+      "label": "Point Expiration",
+      "title": "What quietly disappears",
+      "contextPill": "Reading · Point Expiration",
+      "whisper": "Worried points are expiring or losing value? Ask us",
+      "opener": "Sitting on a pile of points? Ask which ones quietly expire or devalue first.",
+      "questions": [
+        {
+          "id": "exp-deval",
+          "q": "Why is holding 1M+ points in one airline risky?",
+          "shortQ": "Why is holding 1M+ points in one airline risky?",
+          "answer": "Airline and hotel programs can raise award prices overnight. Keeping balances in <strong>flexible bank currencies</strong> protects you until live award space is confirmed.",
+          "shortAnswer": "Airlines can raise award charts overnight. Keep points in <strong>flexible bank currencies</strong> until space is confirmed.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Transfer to Hyatt before checking space?",
+            "Which points expire without activity?"
+          ]
+        },
+        {
+          "id": "exp-which",
+          "q": "Which loyalty points actually expire if an account sits idle?",
+          "shortQ": "Which points expire without activity?",
+          "answer": "Some airline miles expire if an account sits idle, and closing a card without moving points can forfeit them. Check that program's own clock before you assume a balance is safe.",
+          "shortAnswer": "Some miles expire if an account sits idle. Check the program clock, and move points before closing a card.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "How does the Desk protect my points?",
+            "Read all eight Field Notes"
+          ]
+        },
+        {
+          "id": "exp-desk",
+          "q": "How does First Officer stop points from quietly vanishing?",
+          "shortQ": "How does the Desk protect my points?",
+          "answer": "Our <strong>Return</strong> pillar tracks balances, card anniversary dates, unused statement credits, and program rule changes, then pings you before a credit lapses or an award chart shifts.",
+          "shortAnswer": "<strong>Return</strong> tracks balances, credits, and rule changes, and alerts you before anything lapses.",
+          "link": {
+            "title": "Read all eight Field Notes",
+            "subtitle": "How loyalty and business rewards actually work",
+            "href": "field-notes.html",
+            "path": "field-notes.html",
+            "icon": "book",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What do the four pillars cover?",
+            "What happens on the 20-min call?"
+          ]
+        }
+      ],
+      "path": "expiration.html"
+    },
+    "loyalty.html": {
+      "id": "loyalty",
+      "group": "guides",
+      "label": "Loyalty",
+      "title": "Who the programs serve",
+      "contextPill": "Reading · Who Programs Serve",
+      "whisper": "Wondering who loyalty programs serve? Ask First Officer",
+      "opener": "Loyalty programs are not loyal to you. Ask how the desk sits on your side of that.",
+      "questions": [
+        {
+          "id": "ly-earn",
+          "q": "Why do owners earn blind on everyday swipes?",
+          "shortQ": "Why do owners earn blind on everyday swipes?",
+          "answer": "Thirty swipes a month, and few owners know whether each one earned 1x, 3x, or 4x. The same pump can code as fuel or as a convenience store.",
+          "shortAnswer": "Few owners know whether a swipe earned 1x, 3x, or 4x. The same pump can code two ways.",
+          "link": {
+            "title": "Open the Spend Calculator",
+            "subtitle": "Estimate missed upside in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Why do bonus categories depend on codes?",
+            "Open the Spend Calculator"
+          ]
+        },
+        {
+          "id": "ly-redeem",
+          "q": "Why is redeeming just as opaque as earning?",
+          "shortQ": "Why is redeeming just as opaque as earning?",
+          "answer": "A hotel night for 40,000 points can be a great or a poor use, depending on the date. The program does not say which. Cents per point only appear after you price the stay.",
+          "shortAnswer": "A 40,000-point night can be great or poor depending on the date. The program does not say which.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Why is World of Hyatt so hard to beat?",
+            "What a point is worth"
+          ]
+        },
+        {
+          "id": "ly-change",
+          "q": "What happens when a program raises award prices?",
+          "shortQ": "What happens when a program raises award prices?",
+          "answer": "A trip that costs 60,000 miles this year can cost more next year. Flexible bank points, held until space is confirmed, are the hedge.",
+          "shortAnswer": "Award prices can rise with little warning. Hold flexible bank points until space is confirmed.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Why is holding airline miles risky?",
+            "What happens on the 20-min call?"
+          ]
+        }
+      ],
+      "path": "loyalty.html"
+    },
+    "proactive.html": {
+      "id": "proactive",
+      "group": "guides",
+      "label": "What Works",
+      "title": "What actually works",
+      "contextPill": "Reading · What Actually Works",
+      "whisper": "Dashboards waiting vs. a desk reaching out? Ask us",
+      "opener": "A dashboard waits for you. A desk reaches out. Ask what that looks like in a normal week.",
+      "questions": [
+        {
+          "id": "pr-dash",
+          "q": "Why do tracking dashboards go unchecked?",
+          "shortQ": "Why do tracking dashboards go unchecked?",
+          "answer": "Most tracking apps get opened in week one and rarely after. An expiring balance does not wait for you to log in.",
+          "shortAnswer": "Most tracking apps go quiet after week one. An expiring balance does not wait.",
+          "link": {
+            "title": "See how the Rewards Desk works",
+            "subtitle": "Earn, Burn, Return, and Learn, run by a human desk",
+            "href": "product.html",
+            "path": "product.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "How does the Desk protect my points?",
+            "What do the four pillars cover?"
+          ]
+        },
+        {
+          "id": "pr-noise",
+          "q": "Why is a points balance without context just noise?",
+          "shortQ": "Why is a points balance without context just noise?",
+          "answer": "85,000 points. Is it a lot? Enough for the trip? About to expire? A number alone answers none of that. The desk prices the balance against a real use.",
+          "shortAnswer": "A balance alone does not say if it is enough, or about to expire. The desk prices it against a real use.",
+          "link": {
+            "title": "Open the Spend Calculator",
+            "subtitle": "Estimate missed upside in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What a point is worth",
+            "Open the Spend Calculator"
+          ]
+        },
+        {
+          "id": "pr-reach",
+          "q": "What does a proactive desk actually send?",
+          "shortQ": "What does a proactive desk actually send?",
+          "answer": "The useful message arrives before the deadline: these miles expire in 30 days, here is the fix, about five minutes. Then it waits for your yes.",
+          "shortAnswer": "A useful note arrives before the deadline, with the fix, and waits for your yes.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "What happens on the 20-min call?",
+            "See how the Rewards Desk works"
+          ]
+        }
+      ],
+      "path": "proactive.html"
+    },
+    "for-agencies.html": {
+      "id": "agencies",
+      "group": "industry",
+      "label": "Marketing Agencies",
+      "title": "Credit Card Rewards for Marketing Agencies",
+      "contextPill": "Reading · Marketing Agencies",
+      "whisper": "Client ad spend. Software. Travel. Ask First Officer",
+      "opener": "Putting Meta, Google, and SaaS spend on cards? Ask how to route them.",
+      "questions": [
+        {
+          "id": "agencies-1",
+          "q": "Why do marketing agencies drop to 1x on ad spend?",
+          "shortQ": "Why do marketing agencies drop to 1x on ad spend?",
+          "answer": "Top 3x‑4x online advertising cards carry <strong>$150K annual spend caps</strong>. An agency spending $40K+/mo on Meta and Google can blow through that cap by April and silently drop to <strong>1x</strong> unless cards are sequenced.",
+          "shortAnswer": "Top 3x‑4x online advertising cards carry <strong>$150K annual spend caps</strong>. An agency spending $40K+/mo on Meta and Google can blow through that cap by April and silently drop to <strong>1x</strong> unless cards are sequenced.",
+          "link": {
+            "title": "Model your marketing agencies spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Should client-reimbursed ad spend go on our agency cards?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "agencies-2",
+          "q": "Should client-reimbursed ad spend go on our agency cards?",
+          "shortQ": "Should client-reimbursed ad spend go on our a?",
+          "answer": "When the client agreement permits it and cash flow is managed, reimbursed ad spend is a fast point engine. Billing terms and credit limits still need a clean structure.",
+          "shortAnswer": "When the client agreement permits it and cash flow is managed, reimbursed ad spend is a fast point engine. Billing terms and credit limits still need a clean structure.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Why do marketing agencies drop to 1x on ad spend?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "agencies-3",
+          "q": "How should we route SaaS, contractors, and travel?",
+          "shortQ": "How should we route SaaS, contractors, and travel?",
+          "answer": "<strong>Software, telecom, and travel</strong> earn strong 3x‑5x multipliers on the right business cards. Overseas contractors on wire or ACH stay off fee-heavy rails.",
+          "shortAnswer": "<strong>Software, telecom, and travel</strong> earn strong 3x‑5x multipliers on the right business cards. Overseas contractors on wire or ACH stay off fee-heavy rails.",
+          "link": {
+            "title": "Stay on the Marketing Agencies playbook",
+            "subtitle": "Client ad spend. Software. Travel.",
+            "href": "for-agencies.html",
+            "path": "for-agencies.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-agencies.html"
+    },
+    "for-auto-repair.html": {
+      "id": "auto",
+      "group": "industry",
+      "label": "Auto Repair",
+      "title": "Credit Card Rewards for Auto Repair",
+      "contextPill": "Reading · Auto Repair",
+      "whisper": "Parts runs. Shop supplies. Ask First Officer",
+      "opener": "Parts counters and shop supplies every week? Ask how to route them.",
+      "questions": [
+        {
+          "id": "auto-1",
+          "q": "Do auto-parts invoices earn bonus categories?",
+          "shortQ": "Do auto-parts invoices earn bonus categories?",
+          "answer": "Parts counters often code as <strong>1x wholesale or auto supply</strong>. Moving fee-free parts and shop-supply spend onto a 2x transferable-point card lifts the yearly total without changing vendors.",
+          "shortAnswer": "Parts counters often code as <strong>1x wholesale or auto supply</strong>. Moving fee-free parts and shop-supply spend onto a 2x transferable-point card lifts the yearly total without changing vendors.",
+          "link": {
+            "title": "Model your auto repair spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What if a parts supplier adds a 3% card fee?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "auto-2",
+          "q": "What if a parts supplier adds a 3% card fee?",
+          "shortQ": "What if a parts supplier adds a 3% card fee?",
+          "answer": "Skip a 3% fee on a 2% card. Keep surcharged parts invoices on free ACH unless a welcome bonus or a high-value transfer clears the fee.",
+          "shortAnswer": "Skip a 3% fee on a 2% card. Keep surcharged parts invoices on free ACH unless a welcome bonus or a high-value transfer clears the fee.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Do auto-parts invoices earn bonus categories?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "auto-3",
+          "q": "Which shop expenses usually earn without fees?",
+          "shortQ": "Which shop expenses usually earn without fees?",
+          "answer": "Fleet fuel, software, insurance, advertising, and equipment rentals rarely surcharge. Route those to high-multiplier cards and keep fee-heavy vendors on ACH.",
+          "shortAnswer": "Fleet fuel, software, insurance, advertising, and equipment rentals rarely surcharge. Route those to high-multiplier cards and keep fee-heavy vendors on ACH.",
+          "link": {
+            "title": "Stay on the Auto Repair playbook",
+            "subtitle": "Parts runs. Shop supplies.",
+            "href": "for-auto-repair.html",
+            "path": "for-auto-repair.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-auto-repair.html"
+    },
+    "for-cleaning.html": {
+      "id": "cleaning",
+      "group": "industry",
+      "label": "Cleaning Companies",
+      "title": "Credit Card Rewards for Cleaning Companies",
+      "contextPill": "Reading · Cleaning Companies",
+      "whisper": "Supply runs and crew fuel. Ask First Officer",
+      "opener": "Supply runs and crew fuel every week? Ask how to route them.",
+      "questions": [
+        {
+          "id": "cleaning-1",
+          "q": "Which cleaning-company expenses earn the most?",
+          "shortQ": "Which cleaning-company expenses earn the most?",
+          "answer": "Crew fuel, insurance, software, and advertising usually take a card with little or no surcharge. Those lines are the first to route onto higher-multiplier business cards.",
+          "shortAnswer": "Crew fuel, insurance, software, and advertising usually take a card with little or no surcharge. Those lines are the first to route onto higher-multiplier business cards.",
+          "link": {
+            "title": "Model your cleaning companies spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Should supply-house invoices go on a card if they add a fee?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "cleaning-2",
+          "q": "Should supply-house invoices go on a card if they add a fee?",
+          "shortQ": "Should supply-house invoices go on a card if ?",
+          "answer": "Only when the fee is clearly below the point return. A 3% surcharge on a 2% card loses money. Keep those invoices on free ACH.",
+          "shortAnswer": "Only when the fee is clearly below the point return. A 3% surcharge on a 2% card loses money. Keep those invoices on free ACH.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Which cleaning-company expenses earn the most?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "cleaning-3",
+          "q": "Can a dispatcher or office manager run this?",
+          "shortQ": "Can a dispatcher or office manager run this?",
+          "answer": "Yes. A simple monthly check on fees, caps, and expirations is enough to DIY, or the desk can watch the rules and wait for your yes.",
+          "shortAnswer": "Yes. A simple monthly check on fees, caps, and expirations is enough to DIY, or the desk can watch the rules and wait for your yes.",
+          "link": {
+            "title": "Stay on the Cleaning Companies playbook",
+            "subtitle": "Supply runs and crew fuel.",
+            "href": "for-cleaning.html",
+            "path": "for-cleaning.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-cleaning.html"
+    },
+    "for-consulting.html": {
+      "id": "consulting",
+      "group": "industry",
+      "label": "Consulting Firms",
+      "title": "Credit Card Rewards for Consulting Firms",
+      "contextPill": "Reading · Consulting Firms",
+      "whisper": "Client travel and software. Ask First Officer",
+      "opener": "Client travel, software, and research spend? Ask how to route them.",
+      "questions": [
+        {
+          "id": "consulting-1",
+          "q": "Which consulting expenses earn the strongest multipliers?",
+          "shortQ": "Which consulting expenses earn the strongest ?",
+          "answer": "Airfare, hotels, software, and telecom often earn <strong>3x‑5x</strong> on the right business cards. Those lines usually take a card without a losing surcharge.",
+          "shortAnswer": "Airfare, hotels, software, and telecom often earn <strong>3x‑5x</strong> on the right business cards. Those lines usually take a card without a losing surcharge.",
+          "link": {
+            "title": "Model your consulting firms spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Should client-billable travel sit on the firm card?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "consulting-2",
+          "q": "Should client-billable travel sit on the firm card?",
+          "shortQ": "Should client-billable travel sit on the firm card?",
+          "answer": "When engagement terms allow it, billable travel on the firm card is a clean earn engine. Keep the reimbursement trail tidy for the controller.",
+          "shortAnswer": "When engagement terms allow it, billable travel on the firm card is a clean earn engine. Keep the reimbursement trail tidy for the controller.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Which consulting expenses earn the strongest multipliers?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "consulting-3",
+          "q": "How do multi-partner firms keep points clean?",
+          "shortQ": "How do multi-partner firms keep points clean?",
+          "answer": "We keep firm-level earn simple: partner travel, retreats, or executive flights, with read-only visibility and no admin drag.",
+          "shortAnswer": "We keep firm-level earn simple: partner travel, retreats, or executive flights, with read-only visibility and no admin drag.",
+          "link": {
+            "title": "Stay on the Consulting Firms playbook",
+            "subtitle": "Client travel and software.",
+            "href": "for-consulting.html",
+            "path": "for-consulting.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-consulting.html"
+    },
+    "for-contractors.html": {
+      "id": "contractors",
+      "group": "industry",
+      "label": "Contractors",
+      "title": "Credit Card Rewards for Contractors",
+      "contextPill": "Reading · Contractors",
+      "whisper": "Material runs and fleet fuel. Ask First Officer",
+      "opener": "Running big supply-house invoices? Ask how to route them.",
+      "questions": [
+        {
+          "id": "contractors-1",
+          "q": "My supply house charges 3% for cards. Should I ever pay it?",
+          "shortQ": "My supply house charges 3% for cards. Should ?",
+          "answer": "Skip it on a standard 2% card. On a <strong>$20K invoice</strong> you would pay <strong>$600</strong> to earn <strong>$400</strong>. Pay a 3% fee only when a welcome bonus or high-value transfer pushes the return cleanly past 3%.",
+          "shortAnswer": "Skip it on a standard 2% card. On a <strong>$20K invoice</strong> you would pay <strong>$600</strong> to earn <strong>$400</strong>. Pay a 3% fee only when a welcome bonus or high-value transfer pushes the return cleanly past 3%.",
+          "link": {
+            "title": "Model your contractors spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Which contractor expenses earn the most without surcharges?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "contractors-2",
+          "q": "Which contractor expenses earn the most without surcharges?",
+          "shortQ": "Which contractor expenses earn the most witho?",
+          "answer": "<strong>Fuel and fleet, advertising, insurance, software, equipment rentals</strong>, and wholesale suppliers that bake processing into pricing. Keep fee-heavy subs on free ACH.",
+          "shortAnswer": "<strong>Fuel and fleet, advertising, insurance, software, equipment rentals</strong>, and wholesale suppliers that bake processing into pricing. Keep fee-heavy subs on free ACH.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "My supply house charges 3% for cards. Should I ever pay it?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "contractors-3",
+          "q": "Can my office manager run this without me?",
+          "shortQ": "Can my office manager run this without me?",
+          "answer": "Yes. Either a 3-step monthly check on fees, caps, and expirations, or hand the desk to First Officer so we monitor rules and wait for your yes.",
+          "shortAnswer": "Yes. Either a 3-step monthly check on fees, caps, and expirations, or hand the desk to First Officer so we monitor rules and wait for your yes.",
+          "link": {
+            "title": "Stay on the Contractors playbook",
+            "subtitle": "Material runs and fleet fuel.",
+            "href": "for-contractors.html",
+            "path": "for-contractors.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-contractors.html"
+    },
+    "for-cpa-firms.html": {
+      "id": "cpa",
+      "group": "industry",
+      "label": "CPA and Accounting",
+      "title": "Credit Card Rewards for CPA and Accounting",
+      "contextPill": "Reading · CPA and Accounting",
+      "whisper": "Tax software. Filing fees. Ask First Officer",
+      "opener": "Paying tax software, insurance, and filing-season spend? Ask how to route them.",
+      "questions": [
+        {
+          "id": "cpa-1",
+          "q": "Why do CPA firms underearn on software and renewals?",
+          "shortQ": "Why do CPA firms underearn on software and renewals?",
+          "answer": "Annual tax suites, cloud hosting, malpractice insurance, and office costs often sit on one legacy <strong>1x or 1.5% card</strong>. Routing software to 3x‑5x and renewals to 2x transferable points lifts return quickly.",
+          "shortAnswer": "Annual tax suites, cloud hosting, malpractice insurance, and office costs often sit on one legacy <strong>1x or 1.5% card</strong>. Routing software to 3x‑5x and renewals to 2x transferable points lifts return quickly.",
+          "link": {
+            "title": "Model your cpa and accounting spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Does paying estimated taxes on a card ever beat the fee?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "cpa-2",
+          "q": "Does paying estimated taxes on a card ever beat the fee?",
+          "shortQ": "Does paying estimated taxes on a card ever be?",
+          "answer": "IRS processors charge roughly <strong>1.75%‑1.87%</strong>. On a <strong>2x transferable-point card</strong> or while clearing a welcome bonus, tax payments can come out ahead. Run the exact math first.",
+          "shortAnswer": "IRS processors charge roughly <strong>1.75%‑1.87%</strong>. On a <strong>2x transferable-point card</strong> or while clearing a welcome bonus, tax payments can come out ahead. Run the exact math first.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Why do CPA firms underearn on software and renewals?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "cpa-3",
+          "q": "How do multi-partner CPA firms manage points?",
+          "shortQ": "How do multi-partner CPA firms manage points?",
+          "answer": "We keep firm-level earn simple for partner travel or retreats, with read-only visibility and no admin drag.",
+          "shortAnswer": "We keep firm-level earn simple for partner travel or retreats, with read-only visibility and no admin drag.",
+          "link": {
+            "title": "Stay on the CPA and Accounting playbook",
+            "subtitle": "Tax software. Filing fees.",
+            "href": "for-cpa-firms.html",
+            "path": "for-cpa-firms.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-cpa-firms.html"
+    },
+    "for-dental.html": {
+      "id": "dental",
+      "group": "industry",
+      "label": "Dental Practices",
+      "title": "Credit Card Rewards for Dental Practices",
+      "contextPill": "Reading · Dental Practices",
+      "whisper": "Supply bills. Lab fees. Ask First Officer",
+      "opener": "Paying Henry Schein, Patterson, and dental labs every month? Ask how to route them.",
+      "questions": [
+        {
+          "id": "dental-1",
+          "q": "Do dental supply houses and labs code for bonus categories?",
+          "shortQ": "Do dental supply houses and labs code for bon?",
+          "answer": "Most dental distributors and labs code as <strong>non-bonused wholesale or medical supply (1x)</strong>. Putting $30K‑$80K/mo of those invoices on a <strong>2x transferable-point card</strong> doubles yearly points versus a 1x card.",
+          "shortAnswer": "Most dental distributors and labs code as <strong>non-bonused wholesale or medical supply (1x)</strong>. Putting $30K‑$80K/mo of those invoices on a <strong>2x transferable-point card</strong> doubles yearly points versus a 1x card.",
+          "link": {
+            "title": "Model your dental practices spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What if our lab or distributor adds a 2.5% to 3% card fee?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "dental-2",
+          "q": "What if our lab or distributor adds a 2.5% to 3% card fee?",
+          "shortQ": "What if our lab or distributor adds a 2.5% to?",
+          "answer": "Never pay a 3% fee on a 1x or 2% card. Keep surcharged labs on free ACH unless you are clearing a welcome bonus or targeting 3.5¢+ transfers.",
+          "shortAnswer": "Never pay a 3% fee on a 1x or 2% card. Keep surcharged labs on free ACH unless you are clearing a welcome bonus or targeting 3.5¢+ transfers.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Do dental supply houses and labs code for bonus categories?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "dental-3",
+          "q": "We have two dental offices. Can one desk cover both?",
+          "shortQ": "We have two dental offices. Can one desk cover both?",
+          "answer": "<strong>Yes.</strong> Multi-location practices gain from coordinating spend caps and vendor routing across both entities under one desk.",
+          "shortAnswer": "<strong>Yes.</strong> Multi-location practices gain from coordinating spend caps and vendor routing across both entities under one desk.",
+          "link": {
+            "title": "Stay on the Dental Practices playbook",
+            "subtitle": "Supply bills. Lab fees.",
+            "href": "for-dental.html",
+            "path": "for-dental.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-dental.html"
+    },
+    "for-ecommerce.html": {
+      "id": "ecommerce",
+      "group": "industry",
+      "label": "E-Commerce",
+      "title": "Credit Card Rewards for E-Commerce",
+      "contextPill": "Reading · E-Commerce",
+      "whisper": "Every ad, every package. Ask First Officer",
+      "opener": "Scaling Meta ads, shipping, and inventory? Ask how to route them.",
+      "questions": [
+        {
+          "id": "ecommerce-1",
+          "q": "Which e-commerce categories earn the highest multipliers?",
+          "shortQ": "Which e-commerce categories earn the highest ?",
+          "answer": "<strong>Online advertising</strong> and <strong>shipping</strong> are two of the highest-earning business card categories, routinely <strong>3x to 4x</strong> transferable points before caps.",
+          "shortAnswer": "<strong>Online advertising</strong> and <strong>shipping</strong> are two of the highest-earning business card categories, routinely <strong>3x to 4x</strong> transferable points before caps.",
+          "link": {
+            "title": "Model your e-commerce spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Should overseas inventory or supplier wires go on a card?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "ecommerce-2",
+          "q": "Should overseas inventory or supplier wires go on a card?",
+          "shortQ": "Should overseas inventory or supplier wires g?",
+          "answer": "Only if the supplier accepts cards with zero fee or a fee clearly below the point return. If a factory adds 3.5%, keep inventory on wire or ACH.",
+          "shortAnswer": "Only if the supplier accepts cards with zero fee or a fee clearly below the point return. If a factory adds 3.5%, keep inventory on wire or ACH.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Which e-commerce categories earn the highest multipliers?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "ecommerce-3",
+          "q": "How do we prepare the wallet before Q4 peak spend?",
+          "shortQ": "How do we prepare the wallet before Q4 peak spend?",
+          "answer": "We map the Q4 ad and shipping surge <strong>60 days ahead</strong> so fresh multipliers and limits are live before Black Friday.",
+          "shortAnswer": "We map the Q4 ad and shipping surge <strong>60 days ahead</strong> so fresh multipliers and limits are live before Black Friday.",
+          "link": {
+            "title": "Stay on the E-Commerce playbook",
+            "subtitle": "Every ad, every package.",
+            "href": "for-ecommerce.html",
+            "path": "for-ecommerce.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-ecommerce.html"
+    },
+    "for-fitness.html": {
+      "id": "fitness",
+      "group": "industry",
+      "label": "Gyms and Fitness",
+      "title": "Credit Card Rewards for Gyms and Fitness",
+      "contextPill": "Reading · Gyms and Fitness",
+      "whisper": "Equipment. Software. Marketing. Ask First Officer",
+      "opener": "Equipment, software, and member ads on cards? Ask how to route them.",
+      "questions": [
+        {
+          "id": "fitness-1",
+          "q": "Which gym expenses usually earn more than 1x?",
+          "shortQ": "Which gym expenses usually earn more than 1x?",
+          "answer": "Equipment vendors that take cards without a fee, software, advertising, and utilities are the usual lift. Route those first.",
+          "shortAnswer": "Equipment vendors that take cards without a fee, software, advertising, and utilities are the usual lift. Route those first.",
+          "link": {
+            "title": "Model your gyms and fitness spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What about equipment invoices with a card surcharge?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "fitness-2",
+          "q": "What about equipment invoices with a card surcharge?",
+          "shortQ": "What about equipment invoices with a card surcharge?",
+          "answer": "If the surcharge is 3% and the card earns 2%, ACH wins. Pay the fee only when a bonus or transfer strategy clears it.",
+          "shortAnswer": "If the surcharge is 3% and the card earns 2%, ACH wins. Pay the fee only when a bonus or transfer strategy clears it.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Which gym expenses usually earn more than 1x?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "fitness-3",
+          "q": "Can a studio manager handle the monthly check?",
+          "shortQ": "Can a studio manager handle the monthly check?",
+          "answer": "Yes. Fees, caps, and expirations fit a short monthly pass, or the desk can watch them and wait for your yes.",
+          "shortAnswer": "Yes. Fees, caps, and expirations fit a short monthly pass, or the desk can watch them and wait for your yes.",
+          "link": {
+            "title": "Stay on the Gyms and Fitness playbook",
+            "subtitle": "Equipment. Software. Marketing.",
+            "href": "for-fitness.html",
+            "path": "for-fitness.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-fitness.html"
+    },
+    "for-hvac.html": {
+      "id": "hvac",
+      "group": "industry",
+      "label": "HVAC",
+      "title": "Credit Card Rewards for HVAC",
+      "contextPill": "Reading · HVAC",
+      "whisper": "Parts orders. Fleet fuel. Equipment. Ask First Officer",
+      "opener": "Parts orders, fleet fuel, and equipment on 1x? Ask how to route them.",
+      "questions": [
+        {
+          "id": "hvac-1",
+          "q": "Why do HVAC parts orders often earn the minimum?",
+          "shortQ": "Why do HVAC parts orders often earn the minimum?",
+          "answer": "Parts and equipment distributors frequently code at <strong>1x</strong>. A 2x transferable-point card on fee-free invoices doubles that line without changing the vendor.",
+          "shortAnswer": "Parts and equipment distributors frequently code at <strong>1x</strong>. A 2x transferable-point card on fee-free invoices doubles that line without changing the vendor.",
+          "link": {
+            "title": "Model your hvac spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Fleet fuel looks like a bonus category. Does it always code that way?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "hvac-2",
+          "q": "Fleet fuel looks like a bonus category. Does it always code that way?",
+          "shortQ": "Fleet fuel looks like a bonus category. Does ?",
+          "answer": "Not always. The same pump can code as fuel or as a convenience store. The desk checks the actual merchant code before promising 3x or 4x.",
+          "shortAnswer": "Not always. The same pump can code as fuel or as a convenience store. The desk checks the actual merchant code before promising 3x or 4x.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Why do HVAC parts orders often earn the minimum?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "hvac-3",
+          "q": "Should I pay a 3% card fee on a large equipment invoice?",
+          "shortQ": "Should I pay a 3% card fee on a large equipme?",
+          "answer": "On a 2% card, no. Keep that invoice on ACH unless a welcome bonus or a 3.5¢+ transfer clears 3%.",
+          "shortAnswer": "On a 2% card, no. Keep that invoice on ACH unless a welcome bonus or a 3.5¢+ transfer clears 3%.",
+          "link": {
+            "title": "Stay on the HVAC playbook",
+            "subtitle": "Parts orders. Fleet fuel. Equipment.",
+            "href": "for-hvac.html",
+            "path": "for-hvac.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-hvac.html"
+    },
+    "for-it-services.html": {
+      "id": "it",
+      "group": "industry",
+      "label": "IT Services",
+      "title": "Credit Card Rewards for IT Services",
+      "contextPill": "Reading · IT Services",
+      "whisper": "Cloud, licenses, hardware. Ask First Officer",
+      "opener": "Cloud, licenses, and hardware every month? Ask how to route them.",
+      "questions": [
+        {
+          "id": "it-1",
+          "q": "Why is cloud and license spend some of the best-earning IT spend?",
+          "shortQ": "Why is cloud and license spend some of the be?",
+          "answer": "Software, cloud, and telecom often hit <strong>3x‑5x</strong> business categories. Those invoices usually take a card without a losing surcharge.",
+          "shortAnswer": "Software, cloud, and telecom often hit <strong>3x‑5x</strong> business categories. Those invoices usually take a card without a losing surcharge.",
+          "link": {
+            "title": "Model your it services spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Should hardware distributors with card fees go on plastic?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "it-2",
+          "q": "Should hardware distributors with card fees go on plastic?",
+          "shortQ": "Should hardware distributors with card fees g?",
+          "answer": "Only when the fee is below the return. Otherwise keep hardware on ACH and let fee-free cloud and licenses carry the points.",
+          "shortAnswer": "Only when the fee is below the return. Otherwise keep hardware on ACH and let fee-free cloud and licenses carry the points.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Why is cloud and license spend some of the best-earning IT spend?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "it-3",
+          "q": "Can one desk cover several client-facing entities?",
+          "shortQ": "Can one desk cover several client-facing entities?",
+          "answer": "Yes. We map spend across entities and employee cards, keep points consolidated, and stay read-only.",
+          "shortAnswer": "Yes. We map spend across entities and employee cards, keep points consolidated, and stay read-only.",
+          "link": {
+            "title": "Stay on the IT Services playbook",
+            "subtitle": "Cloud, licenses, hardware.",
+            "href": "for-it-services.html",
+            "path": "for-it-services.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-it-services.html"
+    },
+    "for-landscaping.html": {
+      "id": "landscaping",
+      "group": "industry",
+      "label": "Landscaping",
+      "title": "Credit Card Rewards for Landscaping",
+      "contextPill": "Reading · Landscaping",
+      "whisper": "Nursery stock. Diesel. Equipment. Ask First Officer",
+      "opener": "Nursery stock, diesel, and equipment every season? Ask how to route them.",
+      "questions": [
+        {
+          "id": "landscaping-1",
+          "q": "Which landscaping expenses earn without surcharges?",
+          "shortQ": "Which landscaping expenses earn without surcharges?",
+          "answer": "Diesel, insurance, software, advertising, and equipment rentals usually take a card cleanly. Nursery and hardscape suppliers are the ones to check for fees.",
+          "shortAnswer": "Diesel, insurance, software, advertising, and equipment rentals usually take a card cleanly. Nursery and hardscape suppliers are the ones to check for fees.",
+          "link": {
+            "title": "Model your landscaping spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Seasonal spend spikes. How do we avoid hitting caps?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "landscaping-2",
+          "q": "Seasonal spend spikes. How do we avoid hitting caps?",
+          "shortQ": "Seasonal spend spikes. How do we avoid hitting caps?",
+          "answer": "Spring and fall surges blow through annual bonus caps. We sequence cards before a 3x or 4x category drops to 1x.",
+          "shortAnswer": "Spring and fall surges blow through annual bonus caps. We sequence cards before a 3x or 4x category drops to 1x.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Which landscaping expenses earn without surcharges?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "landscaping-3",
+          "q": "Can a crew lead or office manager run this?",
+          "shortQ": "Can a crew lead or office manager run this?",
+          "answer": "Yes. A short monthly check on fees, caps, and expirations is enough, or the desk can own the watch.",
+          "shortAnswer": "Yes. A short monthly check on fees, caps, and expirations is enough, or the desk can own the watch.",
+          "link": {
+            "title": "Stay on the Landscaping playbook",
+            "subtitle": "Nursery stock. Diesel. Equipment.",
+            "href": "for-landscaping.html",
+            "path": "for-landscaping.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-landscaping.html"
+    },
+    "for-law-firms.html": {
+      "id": "law",
+      "group": "industry",
+      "label": "Law Firms",
+      "title": "Credit Card Rewards for Law Firms",
+      "contextPill": "Reading · Law Firms",
+      "whisper": "Research. Filing fees. Travel. Ask First Officer",
+      "opener": "Research tools, filing fees, and travel unrouted? Ask how to route them.",
+      "questions": [
+        {
+          "id": "law-1",
+          "q": "Which law-firm expenses usually earn more than 1x?",
+          "shortQ": "Which law-firm expenses usually earn more than 1x?",
+          "answer": "Research platforms, software, telecom, and travel often earn <strong>3x‑5x</strong>. Filing fees and court payments need a fee check before they go on a card.",
+          "shortAnswer": "Research platforms, software, telecom, and travel often earn <strong>3x‑5x</strong>. Filing fees and court payments need a fee check before they go on a card.",
+          "link": {
+            "title": "Model your law firms spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Do court or filing payments on a card beat the processor fee?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "law-2",
+          "q": "Do court or filing payments on a card beat the processor fee?",
+          "shortQ": "Do court or filing payments on a card beat th?",
+          "answer": "Only when the card return, after the processor fee, still clears cash or ACH. Run the math on the exact fee first.",
+          "shortAnswer": "Only when the card return, after the processor fee, still clears cash or ACH. Run the math on the exact fee first.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Which law-firm expenses usually earn more than 1x?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "law-3",
+          "q": "How do multi-partner firms keep points usable?",
+          "shortQ": "How do multi-partner firms keep points usable?",
+          "answer": "We keep firm-level earn simple for partner travel, with read-only visibility and no credential sharing.",
+          "shortAnswer": "We keep firm-level earn simple for partner travel, with read-only visibility and no credential sharing.",
+          "link": {
+            "title": "Stay on the Law Firms playbook",
+            "subtitle": "Research. Filing fees. Travel.",
+            "href": "for-law-firms.html",
+            "path": "for-law-firms.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-law-firms.html"
+    },
+    "for-medical.html": {
+      "id": "medical",
+      "group": "industry",
+      "label": "Medical Practices",
+      "title": "Credit Card Rewards for Medical Practices",
+      "contextPill": "Reading · Medical Practices",
+      "whisper": "Supply invoices. Lab fees. Ask First Officer",
+      "opener": "Supply invoices and lab fees earning the least? Ask how to route them.",
+      "questions": [
+        {
+          "id": "medical-1",
+          "q": "Do medical supply and lab bills code for bonuses?",
+          "shortQ": "Do medical supply and lab bills code for bonuses?",
+          "answer": "Many supply and lab invoices code at <strong>1x</strong>. A 2x transferable-point card on fee-free volume lifts the year without changing vendors.",
+          "shortAnswer": "Many supply and lab invoices code at <strong>1x</strong>. A 2x transferable-point card on fee-free volume lifts the year without changing vendors.",
+          "link": {
+            "title": "Model your medical practices spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What if a lab adds a 3% card fee?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "medical-2",
+          "q": "What if a lab adds a 3% card fee?",
+          "shortQ": "What if a lab adds a 3% card fee?",
+          "answer": "Keep surcharged labs on free ACH unless a welcome bonus or a 3.5¢+ transfer clears the fee.",
+          "shortAnswer": "Keep surcharged labs on free ACH unless a welcome bonus or a 3.5¢+ transfer clears the fee.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Do medical supply and lab bills code for bonuses?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "medical-3",
+          "q": "Can one desk cover multiple clinic locations?",
+          "shortQ": "Can one desk cover multiple clinic locations?",
+          "answer": "Yes. Coordinating caps and vendor routing across locations is where a multi-site practice gains the most.",
+          "shortAnswer": "Yes. Coordinating caps and vendor routing across locations is where a multi-site practice gains the most.",
+          "link": {
+            "title": "Stay on the Medical Practices playbook",
+            "subtitle": "Supply invoices. Lab fees.",
+            "href": "for-medical.html",
+            "path": "for-medical.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-medical.html"
+    },
+    "for-property-management.html": {
+      "id": "pm",
+      "group": "industry",
+      "label": "Property Management",
+      "title": "Credit Card Rewards for Property Management",
+      "contextPill": "Reading · Property Management",
+      "whisper": "Every repair, every turnover. Ask First Officer",
+      "opener": "Repairs, turns, and vendor invoices every month? Ask how to route them.",
+      "questions": [
+        {
+          "id": "pm-1",
+          "q": "Which property-management expenses earn cleanly on cards?",
+          "shortQ": "Which property-management expenses earn clean?",
+          "answer": "Software, insurance, advertising, and vendors that take cards without a fee are the first routes. Maintenance invoices with surcharges stay on ACH.",
+          "shortAnswer": "Software, insurance, advertising, and vendors that take cards without a fee are the first routes. Maintenance invoices with surcharges stay on ACH.",
+          "link": {
+            "title": "Model your property management spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Owner reimbursements and card spend. How do we keep that clean?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "pm-2",
+          "q": "Owner reimbursements and card spend. How do we keep that clean?",
+          "shortQ": "Owner reimbursements and card spend. How do w?",
+          "answer": "Keep owner ledgers separate from the management company's earn. The desk maps which entity actually pays each vendor.",
+          "shortAnswer": "Keep owner ledgers separate from the management company's earn. The desk maps which entity actually pays each vendor.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Which property-management expenses earn cleanly on cards?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "pm-3",
+          "q": "Can one desk cover a portfolio of buildings?",
+          "shortQ": "Can one desk cover a portfolio of buildings?",
+          "answer": "Yes. We sequence cards across the portfolio so bonus caps and employee cards stay visible.",
+          "shortAnswer": "Yes. We sequence cards across the portfolio so bonus caps and employee cards stay visible.",
+          "link": {
+            "title": "Stay on the Property Management playbook",
+            "subtitle": "Every repair, every turnover.",
+            "href": "for-property-management.html",
+            "path": "for-property-management.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-property-management.html"
+    },
+    "for-real-estate.html": {
+      "id": "re",
+      "group": "industry",
+      "label": "Real Estate",
+      "title": "Credit Card Rewards for Real Estate",
+      "contextPill": "Reading · Real Estate",
+      "whisper": "Listing ads, staging, travel. Ask First Officer",
+      "opener": "Listing ads, staging, and travel on the wrong card? Ask how to route them.",
+      "questions": [
+        {
+          "id": "re-1",
+          "q": "Do listing ads and portal fees earn advertising bonuses?",
+          "shortQ": "Do listing ads and portal fees earn advertisi?",
+          "answer": "Online listing ads often hit advertising categories at <strong>3x‑4x</strong> until the annual cap. Staging, photography, and travel are the next lines to route.",
+          "shortAnswer": "Online listing ads often hit advertising categories at <strong>3x‑4x</strong> until the annual cap. Staging, photography, and travel are the next lines to route.",
+          "link": {
+            "title": "Model your real estate spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Should I put a large staging invoice on a card with a fee?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "re-2",
+          "q": "Should I put a large staging invoice on a card with a fee?",
+          "shortQ": "Should I put a large staging invoice on a car?",
+          "answer": "If the vendor adds 3% and the card earns 2%, ACH wins. Pay the fee only when the return clears it.",
+          "shortAnswer": "If the vendor adds 3% and the card earns 2%, ACH wins. Pay the fee only when the return clears it.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Do listing ads and portal fees earn advertising bonuses?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "re-3",
+          "q": "Brokerage vs. agent cards. Whose spend is it?",
+          "shortQ": "Brokerage vs. agent cards. Whose spend is it?",
+          "answer": "Earn belongs to the entity that pays. We map brokerage vs. agent cards so points do not land in the wrong wallet.",
+          "shortAnswer": "Earn belongs to the entity that pays. We map brokerage vs. agent cards so points do not land in the wrong wallet.",
+          "link": {
+            "title": "Stay on the Real Estate playbook",
+            "subtitle": "Listing ads, staging, travel.",
+            "href": "for-real-estate.html",
+            "path": "for-real-estate.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-real-estate.html"
+    },
+    "for-restaurants.html": {
+      "id": "restaurants",
+      "group": "industry",
+      "label": "Restaurants",
+      "title": "Credit Card Rewards for Restaurants",
+      "contextPill": "Reading · Restaurants",
+      "whisper": "Food distributor orders. Ask First Officer",
+      "opener": "Food distributor orders earning zero bonus? Ask how to route them.",
+      "questions": [
+        {
+          "id": "restaurants-1",
+          "q": "Why do food distributor orders often earn 1x?",
+          "shortQ": "Why do food distributor orders often earn 1x?",
+          "answer": "Broadline distributors frequently code as wholesale, not as a bonus category. A 2x transferable-point card on fee-free orders still doubles that line.",
+          "shortAnswer": "Broadline distributors frequently code as wholesale, not as a bonus category. A 2x transferable-point card on fee-free orders still doubles that line.",
+          "link": {
+            "title": "Model your restaurants spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What if the distributor adds a card surcharge?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "restaurants-2",
+          "q": "What if the distributor adds a card surcharge?",
+          "shortQ": "What if the distributor adds a card surcharge?",
+          "answer": "A 3% fee on a 2% card loses money. Keep surcharged food orders on ACH and let fee-free ads, utilities, and software earn.",
+          "shortAnswer": "A 3% fee on a 2% card loses money. Keep surcharged food orders on ACH and let fee-free ads, utilities, and software earn.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Why do food distributor orders often earn 1x?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "restaurants-3",
+          "q": "Can a GM run the monthly card check?",
+          "shortQ": "Can a GM run the monthly card check?",
+          "answer": "Yes. Fees, caps, and expirations fit a short monthly pass, or the desk can watch them.",
+          "shortAnswer": "Yes. Fees, caps, and expirations fit a short monthly pass, or the desk can watch them.",
+          "link": {
+            "title": "Stay on the Restaurants playbook",
+            "subtitle": "Food distributor orders.",
+            "href": "for-restaurants.html",
+            "path": "for-restaurants.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-restaurants.html"
+    },
+    "for-salons.html": {
+      "id": "salons",
+      "group": "industry",
+      "label": "Salons",
+      "title": "Credit Card Rewards for Salons",
+      "contextPill": "Reading · Salons",
+      "whisper": "Product orders. Booking software. Ask First Officer",
+      "opener": "Product orders and booking software earning the minimum? Ask how to route them.",
+      "questions": [
+        {
+          "id": "salons-1",
+          "q": "Which salon expenses usually earn more than 1x?",
+          "shortQ": "Which salon expenses usually earn more than 1x?",
+          "answer": "Booking software, advertising, insurance, and product orders without a surcharge are the usual lift. Route those first.",
+          "shortAnswer": "Booking software, advertising, insurance, and product orders without a surcharge are the usual lift. Route those first.",
+          "link": {
+            "title": "Model your salons spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "Product distributors sometimes add a card fee. Pay it?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "salons-2",
+          "q": "Product distributors sometimes add a card fee. Pay it?",
+          "shortQ": "Product distributors sometimes add a card fee?",
+          "answer": "Only when the fee is below the point return. Otherwise keep product invoices on ACH.",
+          "shortAnswer": "Only when the fee is below the point return. Otherwise keep product invoices on ACH.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Which salon expenses usually earn more than 1x?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "salons-3",
+          "q": "Can a salon manager handle this without the owner?",
+          "shortQ": "Can a salon manager handle this without the owner?",
+          "answer": "Yes. A short monthly check is enough, or the desk can watch the rules and wait for a yes.",
+          "shortAnswer": "Yes. A short monthly check is enough, or the desk can watch the rules and wait for a yes.",
+          "link": {
+            "title": "Stay on the Salons playbook",
+            "subtitle": "Product orders. Booking software.",
+            "href": "for-salons.html",
+            "path": "for-salons.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-salons.html"
+    },
+    "for-trucking.html": {
+      "id": "trucking",
+      "group": "industry",
+      "label": "Trucking",
+      "title": "Credit Card Rewards for Trucking",
+      "contextPill": "Reading · Trucking",
+      "whisper": "Diesel is your biggest line. Ask First Officer",
+      "opener": "Diesel as the biggest line on the books? Ask how to route them.",
+      "questions": [
+        {
+          "id": "trucking-1",
+          "q": "Is diesel actually earning the most it can?",
+          "shortQ": "Is diesel actually earning the most it can?",
+          "answer": "Fleet fuel can be a strong bonus category, and the same pump can also code as a convenience store. The desk checks the live merchant code before promising 3x or 4x.",
+          "shortAnswer": "Fleet fuel can be a strong bonus category, and the same pump can also code as a convenience store. The desk checks the live merchant code before promising 3x or 4x.",
+          "link": {
+            "title": "Model your trucking spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What about DEF, maintenance, and factoring fees?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "trucking-2",
+          "q": "What about DEF, maintenance, and factoring fees?",
+          "shortQ": "What about DEF, maintenance, and factoring fees?",
+          "answer": "Maintenance and parts often code at 1x. Factoring and ACH-only settlements stay off cards. Route the fee-free lines first.",
+          "shortAnswer": "Maintenance and parts often code at 1x. Factoring and ACH-only settlements stay off cards. Route the fee-free lines first.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Is diesel actually earning the most it can?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "trucking-3",
+          "q": "Caps hit fast at fleet volume. How do you handle that?",
+          "shortQ": "Caps hit fast at fleet volume. How do you han?",
+          "answer": "High diesel volume blows through annual bonus caps. We sequence cards and alert the office before a card drops from 3x‑4x to 1x.",
+          "shortAnswer": "High diesel volume blows through annual bonus caps. We sequence cards and alert the office before a card drops from 3x‑4x to 1x.",
+          "link": {
+            "title": "Stay on the Trucking playbook",
+            "subtitle": "Diesel is your biggest line.",
+            "href": "for-trucking.html",
+            "path": "for-trucking.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-trucking.html"
+    },
+    "for-veterinary.html": {
+      "id": "vet",
+      "group": "industry",
+      "label": "Veterinary",
+      "title": "Credit Card Rewards for Veterinary",
+      "contextPill": "Reading · Veterinary",
+      "whisper": "Distributor orders. Labs. Imaging. Ask First Officer",
+      "opener": "Distributor orders, labs, and imaging earning the minimum? Ask how to route them.",
+      "questions": [
+        {
+          "id": "vet-1",
+          "q": "Do veterinary distributors and labs code for bonuses?",
+          "shortQ": "Do veterinary distributors and labs code for ?",
+          "answer": "Many distributor and lab invoices code at <strong>1x</strong>. A 2x transferable-point card on fee-free volume doubles that line.",
+          "shortAnswer": "Many distributor and lab invoices code at <strong>1x</strong>. A 2x transferable-point card on fee-free volume doubles that line.",
+          "link": {
+            "title": "Model your veterinary spend",
+            "subtitle": "See what this mix unlocks in 20 seconds",
+            "href": "calculator.html",
+            "path": "calculator.html",
+            "icon": "calc",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What if a lab or imaging vendor adds a 3% fee?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "vet-2",
+          "q": "What if a lab or imaging vendor adds a 3% fee?",
+          "shortQ": "What if a lab or imaging vendor adds a 3% fee?",
+          "answer": "Keep surcharged invoices on free ACH unless a welcome bonus or a 3.5¢+ transfer clears the fee.",
+          "shortAnswer": "Keep surcharged invoices on free ACH unless a welcome bonus or a 3.5¢+ transfer clears the fee.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "Do veterinary distributors and labs code for bonuses?",
+            "Can our office manager join the call?"
+          ]
+        },
+        {
+          "id": "vet-3",
+          "q": "Can one desk cover more than one clinic?",
+          "shortQ": "Can one desk cover more than one clinic?",
+          "answer": "Yes. Multi-clinic groups gain from shared cap tracking and vendor routing under one desk.",
+          "shortAnswer": "Yes. Multi-clinic groups gain from shared cap tracking and vendor routing under one desk.",
+          "link": {
+            "title": "Stay on the Veterinary playbook",
+            "subtitle": "Distributor orders. Labs. Imaging.",
+            "href": "for-veterinary.html",
+            "path": "for-veterinary.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "See the $550/mo pricing breakdown",
+            "Book my Found Money Call"
+          ]
+        }
+      ],
+      "path": "for-veterinary.html"
+    }
+  },
+  "aliases": {
+    "": "index.html",
+    "index.html": "index.html",
+    "home": "index.html"
+  }
+}
