@@ -179,3 +179,18 @@ s.setItem('fo_pv',String((parseInt(s.getItem('fo_pv'),10)||0)+1))}catch(e){}})()
 
 /* Our Desk Chatter (assets/fo-chatter.js): the ticker's program news from data/desk-chatter.json, on every page */
 (function(){var c=document.currentScript,b=c&&c.src?c.src.replace(/assets\/fo-chrome\.js(?:[?#].*)?$/,''):'';if(document.querySelector('script[data-fo-chatter]'))return;var s=document.createElement('script');s.src=b+'assets/fo-chatter.js';s.async=true;s.setAttribute('data-fo-chatter','');document.head.appendChild(s)})();
+
+/* First Officer Brain Companion: page-aware porcelain widget on public marketing pages only. Quiet/Off pages never load it. */
+(function(){
+  var path=(location.pathname||'/').split('?')[0];
+  if(/\/(legal|vault|auth)\//.test(path))return;
+  var file=path.split('/').pop()||'';
+  if(!file||file==='/')file='index.html';
+  if(file.indexOf('.')===-1)file+='.html';
+  var off={'privacy-policy.html':1,'privacy.html':1,'terms-of-service.html':1,'terms.html':1,'disclaimer.html':1,'delete-account.html':1,'plaid-oauth.html':1,'connect.html':1,'no-charge.html':1,'welcome.html':1,'404.html':1,'affiliates.html':1,'credits.html':1,'app.html':1,'hello.html':1,'how.html':1,'access.html':1,'free-from-the-desk.html':1,'invite.html':1,'link.html':1,'briefing.html':1,'strategist.html':1,'upns-062.html':1,'upns-063.html':1,'upns-064.html':1};
+  if(off[file])return;
+  var c=document.currentScript,b=c&&c.src?c.src.replace(/assets\/fo-chrome\.js(?:[?#].*)?$/,''):'';
+  if(document.querySelector('script[data-fo-companion]'))return;
+  if(!document.getElementById('fo-companion-css')){var l=document.createElement('link');l.id='fo-companion-css';l.rel='stylesheet';l.href=b+'assets/fo-companion.css';document.head.appendChild(l);}
+  var s=document.createElement('script');s.src=b+'assets/fo-companion.js';s.defer=true;s.setAttribute('data-fo-companion','');document.head.appendChild(s);
+})();
