@@ -641,7 +641,8 @@ body.foc-home .foc-dock {
   position: fixed;
   left: 12px;
   right: 12px;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  /* Lift the open card above the cashback disclaimer line on a 390×844 phone. */
+  bottom: calc(44px + env(safe-area-inset-bottom, 0px));
   z-index: 280;
   display: flex;
   flex-direction: column;
@@ -652,12 +653,13 @@ body.foc-home .foc-dock {
 .foc-mob-dock > * { pointer-events: auto; }
 
 body.foc-mcta-on .foc-mob-dock {
-  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--foc-mcta-h, 64px) + 12px + env(safe-area-inset-bottom, 0px));
 }
 
-.foc-mob-card {
+.foc-mob-card,
+.foc-mob-card.is-answer {
   width: 100%;
-  max-height: min(252px, 29.6vh);
+  max-height: min(208px, 24.6vh);
   background: var(--foc-white);
   border-radius: 18px;
   box-shadow: var(--foc-shadow);
@@ -666,10 +668,6 @@ body.foc-mcta-on .foc-mob-dock {
   display: flex;
   flex-direction: column;
   animation: foc-mob-in 180ms cubic-bezier(0.2, 0.9, 0.25, 1);
-}
-
-.foc-mob-card.is-answer {
-  max-height: min(280px, 34vh);
 }
 
 .foc-mob-card::before {
@@ -692,9 +690,10 @@ body.foc-mcta-on .foc-mob-dock {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 11px 8px;
+  padding: 8px 11px 7px;
   border-bottom: 1px solid var(--foc-divider);
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .foc-mob-id {
@@ -712,18 +711,24 @@ body.foc-mcta-on .foc-mob-dock {
 }
 
 .foc-mob-body {
-  padding: 8px 10px 6px;
+  padding: 6px 10px 4px;
   display: flex;
   flex-direction: column;
   gap: 5px;
   background: var(--foc-white);
   overflow-y: auto;
   min-height: 0;
+  flex: 1 1 auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.foc-mob-prompts {
+  gap: 4px;
 }
 
 .foc-mob-prompt-btn {
   border-radius: 10px;
-  padding: 6.5px 10px;
+  padding: 5px 10px;
 }
 
 .foc-mob-ptext {
@@ -732,12 +737,27 @@ body.foc-mcta-on .foc-mob-dock {
 
 .foc-mob-ptext {
   font-size: 12.5px;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .foc-mob-answer { font-size: 12.8px; line-height: 1.42; }
 
-.foc-mob-composer { padding: 6px 10px 7px; }
+.foc-mob-composer {
+  padding: 6px 10px 7px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 959px) {
+  body.foc-companion-mounted {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  body.foc-companion-mounted.foc-companion-open {
+    padding-bottom: calc(268px + env(safe-area-inset-bottom, 0px));
+  }
+  body.foc-companion-mounted.foc-mcta-on {
+    padding-bottom: calc(var(--foc-mcta-h, 64px) + 96px + env(safe-area-inset-bottom, 0px));
+  }
+}
 
 .foc-mob-disclosure {
   margin: 4px 1px 0;

@@ -84,6 +84,10 @@
     return window.matchMedia ? window.matchMedia(DESKTOP_MQ).matches : window.innerWidth >= 960;
   }
 
+  function isMobile() {
+    return !isDesktop();
+  }
+
   function avatarSrc() {
     return assetBase() + ((manifest && manifest.avatar) || "img/fo-av.png");
   }
@@ -365,7 +369,8 @@
       pageTitle: page.title || document.title,
       section: state.section || "",
       question: question,
-      history: historyPayload()
+      history: historyPayload(),
+      surface: isMobile() ? "mobile_web" : "desktop_web"
     };
     return fetch(endpoint(), {
       method: "POST",
@@ -722,14 +727,33 @@
     document.documentElement.style.setProperty("--foc-header", h + 12 + "px");
   }
 
+  function findMobileCta() {
+    var light = document.querySelector(".mcta.show, #hdock, .hdock");
+    if (light) return light;
+    var header = document.getElementById("fo-header");
+    if (header && header.shadowRoot) {
+      return header.shadowRoot.querySelector(".mcta.show, #hdock, .hdock");
+    }
+    return null;
+  }
+
   function syncMobileChrome() {
-    var mcta = document.querySelector(".mcta.show, #hdock, .hdock");
+    var mcta = findMobileCta();
     var shown = false;
+    var ctaH = 0;
     if (mcta) {
       var cs = window.getComputedStyle(mcta);
-      shown = cs.display !== "none" && cs.visibility !== "hidden" && mcta.getBoundingClientRect().height > 8;
+      var rect = mcta.getBoundingClientRect();
+      shown = cs.display !== "none" && cs.visibility !== "hidden" && rect.height > 8;
+      if (shown) ctaH = Math.round(rect.height);
     }
     document.body.classList.toggle("foc-mcta-on", shown);
+    document.body.classList.toggle("foc-companion-open", !!state.open && isMobile());
+    if (shown) {
+      document.documentElement.style.setProperty("--foc-mcta-h", Math.max(64, ctaH) + "px");
+    } else {
+      document.documentElement.style.removeProperty("--foc-mcta-h");
+    }
     var dock = document.querySelector("[data-foc-mob-dock]");
     if (!dock || !window.visualViewport) return;
     var kb = Math.max(0, window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop);
@@ -743,6 +767,7 @@
     root.id = "fo-companion-root";
     document.body.appendChild(root);
     if (page.id === "home") document.body.classList.add("foc-home");
+    document.body.classList.add("foc-companion-mounted");
     measureHeader();
     render(false);
     window.addEventListener("scroll", function () {
