@@ -219,9 +219,15 @@
 
   function rosOf(e) {
     var floor = (e.points || 0) * 0.01;
-    var net = Math.max(0, (e.cash || 0) - (e.taxes || 0) - (e.fee || 0));
-    var spend = e.spend || Math.max(e.points || 1, 1);
-    return {floor: floor, net: net, ros: spend ? (net / spend * 100) : 0};
+    var saved = Math.max(0, (e.cash || 0) - (e.taxes || 0));
+    var spend = e.spend || Math.max(e.cash || 0, e.points || 0, 1);
+    var ros = spend ? (saved / spend * 100) : 0;
+    return {floor: floor, net: saved, saved: saved, ros: ros};
+  }
+
+  function savedLabel(e) {
+    var cashWin = e.primary === 'cashportal' && !(e.points > 0);
+    return usd(e.saved != null ? e.saved : Math.max(0, (e.cash || 0) - (e.taxes || 0))) + (cashWin ? ' saved vs transfer' : ' saved');
   }
 
   function buildEntries() {
@@ -230,7 +236,7 @@
       return {
         id: e.id, kind: 'published', title: e.title, use: e.use, trade: e.trade, tags: e.tags, primary: e.primary,
         cash: e.cash, points: e.points, taxes: e.taxes, spend: e.spend, fee: 500, program: e.program, play: e.play,
-        url: e.url, photo: e.photo, dest: e.dest, cabin: e.cabin, floor: m.floor, net: m.net, ros: m.ros
+        url: e.url, photo: e.photo, dest: e.dest, cabin: e.cabin, floor: m.floor, net: m.net, saved: m.saved, ros: m.ros
       };
     });
     var used = {};
@@ -246,7 +252,7 @@
         var cash = tpl.cash + bump * 40;
         var points = tpl.points + bump * 500;
         var taxes = tpl.taxes;
-        var spend = Math.max(points, Math.round(points / 2.2));
+        var spend = Math.max(cash, points, Math.round(points / 2.2), 1);
         var m = rosOf({cash: cash, points: points, taxes: taxes, spend: spend, fee: 500});
         var title = tpl.cabin + ' to ' + tpl.dest;
         var use = tpl.who + ', ' + tpl.cabin.toLowerCase() + ' to ' + tpl.dest;
@@ -271,6 +277,7 @@
           cabin: tpl.cabin,
           floor: m.floor,
           net: m.net,
+          saved: m.saved,
           ros: m.ros
         });
       }
@@ -291,21 +298,50 @@
     });
   }
 
-  var PHOTO_POOL = ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24'];
+  var DEST_PHOTOS = {
+    Paris: ['09'], Rome: ['22'], London: ['04'], Kyoto: ['05'], Tokyo: ['03', '17'],
+    'New York': ['01'], Hawaii: ['24'], Santorini: ['02'], Positano: ['07', '13'],
+    Bali: ['16'], Maldives: ['21', '00', '10', '15'], Istanbul: ['18'], Venice: ['14'],
+    Japan: ['03', '05', '17']
+  };
+  var CITY_PHOTOS = { '01': 'New York', '02': 'Santorini', '03': 'Tokyo', '04': 'London', '05': 'Kyoto', '07': 'Positano', '09': 'Paris', '13': 'Positano', '14': 'Venice', '16': 'Bali', '17': 'Tokyo', '18': 'Istanbul', '21': 'Maldives', '22': 'Rome', '24': 'Hawaii' };
+  var GENERIC_PHOTOS = ['06', '08', '11', '12', '19', '20', '23'];
+
+  function photosFor(dest) {
+    if (DEST_PHOTOS[dest]) return DEST_PHOTOS[dest].slice();
+    return GENERIC_PHOTOS.slice();
+  }
+
+  function rotated(list, i) {
+    if (!list.length) return list;
+    var n = i % list.length;
+    return list.slice(n).concat(list.slice(0, n));
+  }
+
+  function photoOk(dest, id) {
+    var city = CITY_PHOTOS[id];
+    return !city || city === dest;
+  }
 
   function assignPhotos(list) {
     var cols = window.innerWidth >= 1100 ? 3 : window.innerWidth >= 760 ? 2 : 1;
     var used = [];
     return list.map(function (e, i) {
-      var pick = e.photo || PHOTO_POOL[i % PHOTO_POOL.length];
       var left = i % cols !== 0 ? used[i - 1] : '';
       var above = i >= cols ? used[i - cols] : '';
-      if (pick === left || pick === above) {
-        for (var n = 0; n < PHOTO_POOL.length; n++) {
-          var cand = PHOTO_POOL[(i + n) % PHOTO_POOL.length];
-          if (cand !== left && cand !== above) { pick = cand; break; }
+      var choices = rotated(photosFor(e.dest).filter(function (id) { return photoOk(e.dest, id); }), i);
+      if (e.photo && photoOk(e.dest, e.photo) && choices.indexOf(e.photo) < 0) choices.unshift(e.photo);
+      var pick = '';
+      for (var n = 0; n < choices.length; n++) {
+        if (choices[n] !== left && choices[n] !== above) { pick = choices[n]; break; }
+      }
+      if (!pick) {
+        var extra = GENERIC_PHOTOS.concat(choices);
+        for (var g = 0; g < extra.length; g++) {
+          if (extra[g] !== left && extra[g] !== above && photoOk(e.dest, extra[g])) { pick = extra[g]; break; }
         }
       }
+      if (!pick) pick = choices[0] || GENERIC_PHOTOS[i % GENERIC_PHOTOS.length];
       used[i] = pick;
       var copy = {};
       for (var k in e) copy[k] = e[k];
@@ -317,12 +353,14 @@
   function cardHtml(e) {
     var img = e.photo ? '<img class="rd-card-photo" src="' + photoUrl(e.photo) + '" alt="Sunlit destination photograph" width="640" height="360" loading="lazy" decoding="async">' : '';
     var stub = e.cabin.split(',')[0];
+    var rosTxt = (e.ros < 0.1 && e.saved > 0 ? 0.1 : e.ros).toFixed(1);
     return '<button type="button" class="rd-card" data-id="' + esc(e.id) + '">' +
       '<span class="rd-card-l">' + img +
       '<span class="rd-card-k">' + (e.kind === 'published' ? 'Published Daily Redemption' : 'Illustrative desk slip') + ' · ' + esc(e.dest) + '</span>' +
       '<b>' + esc(e.title) + '</b>' +
       '<span class="rd-card-use">' + esc(e.use) + '</span>' +
-      '<span class="rd-card-n"><span><em>Cash</em><b>' + usd(e.cash) + '</b></span><span><em>Points + tax</em><b>' + fmt(e.points) + ' + ' + usd(e.taxes) + '</b></span><span><em>Net RoS</em><b>' + e.ros.toFixed(1) + '% est.</b></span></span>' +
+      '<span class="rd-saved">' + esc(savedLabel(e)) + '</span>' +
+      '<span class="rd-card-n"><span><em>Cash value</em><b>' + usd(e.cash) + '</b></span><span><em>Spend</em><b>' + usd(e.spend) + '</b></span><span><em>Points + tax</em><b>' + fmt(e.points) + ' + ' + usd(e.taxes) + '</b></span><span><em>Net RoS est.</em><b>' + rosTxt + '%</b></span></span>' +
       '</span><span class="rd-card-s"><b>' + esc(stub) + '</b><i aria-hidden="true"></i></span></button>';
   }
 
