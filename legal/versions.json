@@ -295,10 +295,18 @@
    {
     "id": "2026-12-25-1c586a94",
     "from": "2026-12-25T14:15:36-05:00",
-    "until": null,
+    "until": "2026-12-26T18:58:45+00:00",
     "printed": "Last updated: December 25, 2026",
     "sha256": "1c586a9472abdd24574a7f66de8fadc580f54c84fed3adb344cbee67531207a3",
     "commit": "4ab0c2c5faf6380ede14890dd0e2c5368c2f2d33"
+   },
+   {
+    "id": "2026-12-26-7ec7b09e",
+    "from": "2026-12-26T18:58:45+00:00",
+    "until": null,
+    "printed": "Last updated: December 26, 2026",
+    "sha256": "7ec7b09e5d2d3faf19a9aa36478886730b57968f7bf485b6d14361d4f05faf37",
+    "commit": "f75a255dc40fc7869dcdea44cb0eaf1005229c8d"
    }
   ]
  }
