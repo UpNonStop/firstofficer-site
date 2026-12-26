@@ -1,4 +1,4 @@
-/* First Officer Brain Companion — production porcelain widget (desktop + mobile) */
+/* First Officer Brain Companion, production porcelain widget (desktop + mobile) */
 :root {
   --foc-white: #FFFFFF;
   --foc-well: #F6F7FA;
@@ -200,7 +200,7 @@ body.foc-launcher-dragging .foc-launcher {
   padding: 2px 8px 2px 6px;
   border-radius: 999px;
   width: fit-content;
-  max-width: 240px;
+  max-width: min(240px, 100%);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -351,6 +351,170 @@ body.foc-launcher-dragging .foc-launcher {
   font-weight: 600;
   cursor: pointer;
   display: inline;
+}
+
+/* Once the full note has been shown: a small bubble at the top of the box that opens it again. */
+.foc-note {
+  position: relative;
+  flex-shrink: 0;
+  padding: 10px 18px 7px;
+  background: var(--foc-white);
+  z-index: 3;
+}
+.foc-note + .foc-body { padding-top: 9px; }
+
+.foc-note-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 3px 7px 3px 8px;
+  border: 1px solid rgba(250, 24, 150, 0.20);
+  border-radius: 999px;
+  background: var(--foc-pink-tint);
+  color: var(--foc-slate);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+/* Finger-sized target without a bigger bubble. */
+.foc-note-pill::after {
+  content: "";
+  position: absolute;
+  inset: -9px -8px;
+}
+
+.foc-note-pill:hover,
+.foc-note.is-open .foc-note-pill {
+  color: var(--foc-ink);
+  border-color: rgba(250, 24, 150, 0.45);
+}
+
+#fo-companion-root .foc-note-pill:focus-visible,
+#fo-companion-root .foc-note-x:focus-visible,
+#fo-companion-root .foc-note-pop a:focus-visible {
+  outline: 2px solid var(--foc-pink);
+  outline-offset: 2px;
+}
+
+.foc-note-ico,
+.foc-note-chev { display: inline-flex; }
+.foc-note-ico { color: var(--foc-pink); }
+.foc-note-ico svg { width: 12px; height: 12px; display: block; }
+.foc-note-chev svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+  transform: rotate(90deg);
+  transition: transform 160ms ease;
+}
+.foc-note.is-open .foc-note-chev svg { transform: rotate(-90deg); }
+
+.foc-note-pop {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 14px;
+  right: 14px;
+  padding: 13px 34px 13px 14px;
+  border: 1px solid rgba(250, 24, 150, 0.22);
+  border-radius: 14px;
+  background: var(--foc-white);
+  box-shadow: 0 16px 36px -12px rgba(27, 34, 64, 0.28), 0 3px 10px rgba(27, 34, 64, 0.07);
+  transform-origin: 44px top;
+  animation: foc-pop 170ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.foc-note-pop[hidden] { display: none; }
+
+.foc-note-pop::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 26px;
+  width: 10px;
+  height: 10px;
+  background: var(--foc-white);
+  border-left: 1px solid rgba(250, 24, 150, 0.22);
+  border-top: 1px solid rgba(250, 24, 150, 0.22);
+  transform: rotate(45deg);
+}
+
+.foc-note-pop p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--foc-slate);
+  text-wrap: pretty;
+}
+
+.foc-note-pop a {
+  color: var(--foc-slate);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.foc-note-x {
+  appearance: none;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--foc-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.foc-note-x:hover { background: var(--foc-well); color: var(--foc-ink); }
+
+/* Where the conversation crosses from one page to the next. */
+.foc-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--foc-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.foc-divider::before,
+.foc-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--foc-divider);
+}
+.foc-divider + .foc-turn { border-top: 0; padding-top: 0; }
+
+.foc-more-btn.foc-resume { color: var(--foc-slate); font-weight: 600; }
+
+.foc-newpage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.foc-panel.is-still,
+.foc-mob-card.is-still { animation: none; }
+
+.is-arriving .foc-newpage,
+.is-arriving .foc-opener,
+.is-arriving .foc-mob-prompts,
+.is-arriving .foc-prompts { animation: foc-arrive 320ms ease both; }
+
+@keyframes foc-arrive {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .foc-section-label {
@@ -1077,6 +1241,32 @@ body.foc-mcta-on .foc-mob-dock {
   -webkit-overflow-scrolling: touch;
 }
 
+.foc-mob-card .foc-note { padding: 7px 10px 4px; }
+.foc-note + .foc-mob-body { padding-top: 3px; }
+.foc-mob-card .foc-note-pill { min-height: 24px; font-size: 10.5px; }
+.foc-mob-card .foc-note-pop { left: 10px; right: 10px; top: calc(100% + 4px); padding: 11px 34px 11px 12px; }
+.foc-mob-card .foc-note-pop p { font-size: 11.5px; line-height: 1.45; }
+.foc-mob-card .foc-note-pop::before { left: 22px; }
+.foc-mob-card .foc-asked { font-size: 12.8px; padding: 7px 12px; }
+.foc-mob-card .foc-turn { gap: 8px; padding: 4px 0 8px; }
+
+.foc-mob-ctx > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.foc-mob-opener {
+  font-size: 16px;
+  line-height: 1.22;
+  padding: 2px 2px 3px;
+  flex-shrink: 0;
+}
+
+@media (max-height: 700px) {
+  .foc-mob-opener { display: none; }
+}
+
 .foc-mob-prompts {
   gap: 4px;
   flex-shrink: 0;
@@ -1158,7 +1348,14 @@ body.foc-mcta-on .foc-mob-dock {
   }
 }
 
+.foc-ctx-badge > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .foc-mob-disclosure {
+  white-space: normal;
   margin: 4px 1px 0;
   font-size: 10px;
   line-height: 1.25;
@@ -1174,6 +1371,8 @@ body.foc-mcta-on .foc-mob-dock {
 
 @media (max-width: 959px) {
   .foc-dock { display: none !important; }
+  /* The visitor is typing in the page's own form: keep the field and the keyboard clear. */
+  body.foc-companion-aside .foc-mob-dock { visibility: hidden; opacity: 0; pointer-events: none; }
 }
 
 @media (min-width: 960px) {
@@ -1186,12 +1385,16 @@ body.foc-mcta-on .foc-mob-dock {
   .foc-live-dot,
   .foc-mob-dot,
   .foc-panel,
-  .foc-mob-card { animation: none !important; }
+  .foc-mob-card,
+  .foc-note-pop,
+  .is-arriving * { animation: none !important; }
   .foc-whisper,
   .foc-whisper-wrap,
   .foc-dock,
   .foc-mob-dock,
   .foc-whisper-dismiss,
   .foc-launcher-dismiss,
+  .foc-note-pill,
+  .foc-note-chev svg,
   .foc-mob-compliance-rest { transition: none; }
 }

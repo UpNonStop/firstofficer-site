@@ -1,4 +1,4 @@
-/* First Officer Brain Companion — Phase 1 audited answers + Phase 2 live free-text with local fallback */
+/* First Officer Brain Companion, Phase 1 audited answers + Phase 2 live free-text with local fallback */
 (function () {
   "use strict";
 
@@ -10,6 +10,8 @@
   var DISCLOSURE = "Answers are automated. Typed questions are sent to be answered.";
   var COMPLIANCE_COPY = "Before we start, a quick note: I'm an automated educational tool from First Officer by UpNonStop, not financial, credit, tax, or legal advice, and independent of any bank, airline, or hotel program. Figures are estimates, rules and award space can change with no guarantees, and please keep card numbers, passwords, and personal account details out of chat.";
   var COMPLIANCE_COPY_MOBILE = "Before we start: I'm an automated educational tool from First Officer, not financial, credit, tax, or legal advice, independent of banks, airlines, and hotels, with no guarantees.";
+  /* Short label on the bubble that stands in for the full note once a visitor has been shown it. */
+  var NOTE_LABEL = "Educational tool, not financial advice";
   var COMPLIANCE_COPY_MOBILE_MORE = "Figures are estimates, rules and award space can shift, and please keep card numbers, passwords, and account details out of chat.";
 
   var ICONS = {
@@ -28,6 +30,13 @@
   var pagePath = "";
   var CORNER_KEY = "fo-companion-corner";
   var HIDDEN_KEY = "fo-companion-icon";
+  /* Shown-once marker. Holds a fingerprint of the note's wording, so new wording shows the full note again. */
+  var NOTE_KEY = "fo-companion-note";
+  /* This tab only: open or closed, the conversation, a half-typed question. Gone when the tab closes, never sent. */
+  var SESSION_KEY = "fo-companion-session";
+  var MANIFEST_KEY = "fo-companion-manifest";
+  var NOTE_READ_MS = 2000;
+  var MAX_TURNS = 20;
   var CORNERS = { br: 1, bl: 1, tr: 1, tl: 1 };
   var DRAG_THRESHOLD = 6;
   var state = {
@@ -38,8 +47,19 @@
     section: "",
     askSeq: 0,
     corner: "br",
-    complianceOpen: false
+    complianceOpen: false,
+    noteSeen: false,
+    noteShownAt: 0,
+    noteOpen: false,
+    draft: "",
+    pending: "",
+    showLast: false,
+    scroll: 0,
+    arrived: false
   };
+  var paintedOpen = false;
+  var paintedDesktop = null;
+  var leaving = false;
   var dragCtl = {
     active: false,
     moved: false,
@@ -137,6 +157,99 @@
         '<button type="button" class="foc-launcher-dismiss" data-foc-launcher-dismiss aria-label="Hide companion">×</button>' +
       "</div>"
     );
+  }
+
+  function noteFingerprint() {
+    var text = COMPLIANCE_COPY + COMPLIANCE_COPY_MOBILE + COMPLIANCE_COPY_MOBILE_MORE;
+    var h = 5381;
+    for (var i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+
+  function readNoteSeen() {
+    var want = noteFingerprint();
+    try { if (localStorage.getItem(NOTE_KEY) === want) return true; } catch (e) {}
+    try { if (sessionStorage.getItem(NOTE_KEY) === want) return true; } catch (e) {}
+    return false;
+  }
+
+  /* The full note counts as shown once it was on screen and the visitor moved on:
+     asked something, or closed the box or left the page after a moment to read it. */
+  function settleNote(needsTime) {
+    if (state.noteSeen || !state.noteShownAt) return;
+    if (needsTime && Date.now() - state.noteShownAt < NOTE_READ_MS) return;
+    state.noteSeen = true;
+    state.complianceOpen = false;
+    try { localStorage.setItem(NOTE_KEY, noteFingerprint()); } catch (e) {
+      try { sessionStorage.setItem(NOTE_KEY, noteFingerprint()); } catch (err) {}
+    }
+  }
+
+  /* Card-length and Social Security shaped numbers never go into storage, even this tab's. */
+  function scrub(text) {
+    return String(text == null ? "" : text)
+      .replace(/(?:\d[ -]?){12,19}/g, "[removed]")
+      .replace(/\b\d{3}[- ]\d{2}[- ]\d{4}\b/g, "[removed]");
+  }
+
+  function saveSession() {
+    if (!page) return;
+    var data = {
+      v: 1,
+      page: pagePath,
+      open: !!state.open,
+      draft: scrub(state.draft),
+      pending: scrub(state.pending),
+      showLast: !!state.showLast,
+      scroll: state.scroll || 0,
+      turns: state.turns.slice(-MAX_TURNS).map(function (t) {
+        return { q: scrub(t.q), answer: scrub(t.answer), shortAnswer: scrub(t.shortAnswer), link: t.link, followUps: t.followUps, page: t.page };
+      })
+    };
+    try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  function loadSession() {
+    var data = null;
+    try { data = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch (e) {}
+    if (!data || data.v !== 1) return;
+    state.open = !!data.open && !launcherHidden();
+    state.turns = (Array.isArray(data.turns) ? data.turns : []).filter(function (t) {
+      return t && typeof t.q === "string" && typeof t.answer === "string";
+    });
+    state.draft = typeof data.draft === "string" ? data.draft : "";
+    state.pending = typeof data.pending === "string" ? data.pending : "";
+    state.busy = false;
+    state.arrived = data.page !== pagePath;
+    state.showLast = state.arrived ? false : !!data.showLast;
+    state.scroll = state.arrived ? 0 : (Number(data.scroll) || 0);
+  }
+
+  /* A question that was still being answered when the page changed is asked again here. */
+  function resumePending() {
+    var q = state.pending;
+    state.pending = "";
+    if (q && q.indexOf("[removed]") === -1) handleQuestion(q, false);
+  }
+
+  function pageLabel(file) {
+    var p = manifest && manifest.pages[file];
+    return (p && p.label) || "";
+  }
+
+  function lastTurn() {
+    return state.turns.length ? state.turns[state.turns.length - 1] : null;
+  }
+
+  /* True when the visitor carried a conversation here from another page. */
+  function onNewPage() {
+    var last = lastTurn();
+    return !!last && !!last.page && last.page !== pagePath;
+  }
+
+  /* Phones show one thing at a time: this page's prompts, or an answer. */
+  function mobileShowsAnswer() {
+    return state.busy || (state.turns.length > 0 && (!onNewPage() || state.showLast));
   }
 
   function activeContext() {
@@ -341,6 +454,9 @@
     state.askSeq += 1;
     state.turns = [];
     state.busy = false;
+    state.pending = "";
+    state.showLast = false;
+    state.scroll = 0;
     state.open = true;
     render(false);
     var body = document.querySelector("[data-foc-body], .foc-mob-body");
@@ -379,6 +495,7 @@
         if (/firstofficer\.upnonstop\.com$/i.test(u.hostname)) return u.pathname.replace(/^\//, "") + u.search + u.hash;
       } catch (e) {}
     }
+    if (/^\s*(?:javascript|data|vbscript):/i.test(href)) return "calculator.html";
     return href;
   }
 
@@ -615,7 +732,8 @@
       return Promise.resolve(localAnswer(question));
     }
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeoutMs());
+    var timedOut = false;
+    var timer = setTimeout(function () { timedOut = true; if (ctrl) ctrl.abort(); }, timeoutMs());
     var body = {
       pagePath: pagePath,
       pageTitle: page.title || document.title,
@@ -636,9 +754,13 @@
       var norm = normalizeRemote(data, question);
       if (!norm) throw new Error("companion empty");
       return norm;
-    }).catch(function () {
-      markLiveOff();
-      return localAnswer(question);
+    }).catch(function (err) {
+      function fallBack() { markLiveOff(); return localAnswer(question); }
+      if (timedOut || !(err instanceof TypeError)) return fallBack();
+      /* Leaving the page cancels the request too. Wait a beat: if we are on our way out, the next page asks again. */
+      return new Promise(function (resolve) {
+        setTimeout(function () { if (!leaving) resolve(fallBack()); }, 600);
+      });
     }).then(function (result) {
       clearTimeout(timer);
       return result;
@@ -653,7 +775,37 @@
     return '<span class="foc-compliance-ico" aria-hidden="true">' + ICONS.shield + "</span>";
   }
 
+  function noteBubbleHtml(mobile) {
+    if (!state.noteSeen) return "";
+    var copy = mobile ? COMPLIANCE_COPY_MOBILE + " " + COMPLIANCE_COPY_MOBILE_MORE : COMPLIANCE_COPY;
+    var open = !!state.noteOpen;
+    return (
+      '<div class="foc-note' + (open ? " is-open" : "") + '" data-foc-note>' +
+        '<button type="button" class="foc-note-pill" data-foc-note-toggle aria-expanded="' + (open ? "true" : "false") + '" aria-controls="foc-note-pop">' +
+          '<span class="foc-note-ico" aria-hidden="true">' + ICONS.shield + "</span>" +
+          "<span>" + esc(NOTE_LABEL) + "</span>" +
+          '<span class="foc-note-chev" aria-hidden="true">' + ICONS.chev + "</span>" +
+        "</button>" +
+        '<div class="foc-note-pop" id="foc-note-pop" data-foc-compliance role="note"' + (open ? "" : " hidden") + ">" +
+          "<p>" + esc(copy) + ' <a href="' + esc(complianceHref()) + '">Important information</a></p>' +
+          '<button type="button" class="foc-note-x" data-foc-note-close aria-label="Close note">×</button>' +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  function setNoteOpen(on) {
+    state.noteOpen = !!on;
+    var note = document.querySelector("[data-foc-note]");
+    if (!note) return;
+    note.classList.toggle("is-open", state.noteOpen);
+    note.querySelector("[data-foc-note-toggle]").setAttribute("aria-expanded", state.noteOpen ? "true" : "false");
+    note.querySelector(".foc-note-pop").hidden = !state.noteOpen;
+  }
+
   function complianceNoticeHtml(mobile) {
+    if (state.noteSeen) return "";
+    if (!state.noteShownAt) state.noteShownAt = Date.now();
     var href = esc(complianceHref());
     if (mobile) {
       var open = !!state.complianceOpen;
@@ -724,6 +876,25 @@
     );
   }
 
+  function pageDivider(text) {
+    return '<div class="foc-divider"><span>' + esc(text) + "</span></div>";
+  }
+
+  function pendingHtml() {
+    return (
+      '<div class="foc-turn" data-foc-pending>' +
+        '<div class="foc-asked-wrap"><div class="foc-asked">' + esc(state.pending) + "</div></div>" +
+        '<p class="foc-status">Checking the desk…</p>' +
+      "</div>"
+    );
+  }
+
+  /* The box only pops in when the visitor opens it. Carried to a new page, or updated in place, it holds still. */
+  function motionClass() {
+    if (!paintedOpen && !state.arrived) return "";
+    return " is-still" + (state.arrived ? " is-arriving" : "");
+  }
+
   function renderDesktop(scrollBottom) {
     var root = document.getElementById("fo-companion-root");
     if (!root) return;
@@ -745,15 +916,23 @@
         "</div>";
     } else {
       var bodyHtml;
-      if (!state.turns.length) {
-        bodyHtml =
-          complianceNoticeHtml(false) +
-          '<p class="foc-opener">' + esc(page.opener) + "</p>" +
-          '<div class="foc-section-label">Popular on this page</div>' +
-          '<div class="foc-prompts">' + promptButtons(false) + "</div>";
+      var pageHtml =
+        '<p class="foc-opener">' + esc(page.opener) + "</p>" +
+        '<div class="foc-section-label">Popular on this page</div>' +
+        '<div class="foc-prompts">' + promptButtons(false) + "</div>";
+      if (!state.turns.length && !state.busy) {
+        bodyHtml = complianceNoticeHtml(false) + pageHtml;
+      } else if (!state.busy && onNewPage() && !state.showLast) {
+        /* New page: its own content leads, with the conversation one click away. */
+        bodyHtml = complianceNoticeHtml(false) + pageHtml +
+          '<button type="button" class="foc-more-btn foc-resume" data-foc-last>' +
+            "<span>Continue your chat from " + esc(pageLabel(lastTurn().page)) + "</span>" + ICONS.chev +
+          "</button>";
       } else {
         var turnsHtml = state.turns.map(function (item, idx) {
+          var before = idx ? state.turns[idx - 1].page : item.page;
           return (
+            (idx && item.page !== before ? pageDivider("On " + pageLabel(item.page)) : "") +
             '<div class="foc-turn" data-foc-turn="' + idx + '">' +
               '<div class="foc-asked-wrap"><div class="foc-asked">' + esc(item.q) + "</div></div>" +
               '<p class="foc-answer">' + sanitizeAnswer(item.answer) + "</p>" +
@@ -761,24 +940,30 @@
             "</div>"
           );
         }).join("");
-        var last = state.turns[state.turns.length - 1];
-        var followUps = (last.followUps && last.followUps.length)
-          ? last.followUps.slice(0, 2)
-          : page.questions.filter(function (x) { return x.q !== last.q; }).slice(0, 2).map(function (x) { return x.shortQ || x.q; });
-        var moreHtml = followUps.map(function (fq) {
-          return (
-            '<button type="button" class="foc-more-btn" data-foc-followup="' + esc(fq) + '">' +
-              "<span>" + esc(fq) + "</span>" + ICONS.chev +
-            "</button>"
-          );
-        }).join("");
-        bodyHtml = complianceNoticeHtml(false) + turnsHtml +
-          (state.busy ? '<p class="foc-status">Checking the desk…</p>' : "") +
-          '<div class="foc-more"><div class="foc-section-label" style="margin:0 0 2px;">Keep exploring</div>' + moreHtml + "</div>";
+        var tailHtml;
+        if (state.busy) {
+          tailHtml = pendingHtml();
+        } else if (onNewPage()) {
+          tailHtml = '<div class="foc-newpage">' + pageDivider("Now on " + pageLabel(pagePath)) + pageHtml + "</div>";
+        } else {
+          var last = lastTurn();
+          var followUps = (last.followUps && last.followUps.length)
+            ? last.followUps.slice(0, 2)
+            : page.questions.filter(function (x) { return x.q !== last.q; }).slice(0, 2).map(function (x) { return x.shortQ || x.q; });
+          tailHtml = '<div class="foc-more"><div class="foc-section-label" style="margin:0 0 2px;">Keep exploring</div>' +
+            followUps.map(function (fq) {
+              return (
+                '<button type="button" class="foc-more-btn" data-foc-followup="' + esc(fq) + '">' +
+                  "<span>" + esc(fq) + "</span>" + ICONS.chev +
+                "</button>"
+              );
+            }).join("") + "</div>";
+        }
+        bodyHtml = complianceNoticeHtml(false) + turnsHtml + tailHtml;
       }
       dock =
         '<div class="foc-dock" data-foc-dock data-foc-corner="' + esc(state.corner || "br") + '">' +
-          '<section class="foc-panel" data-advisor-surface aria-label="First Officer Companion">' +
+          '<section class="foc-panel' + motionClass() + '" data-advisor-surface aria-label="First Officer Companion">' +
             '<header class="foc-head">' +
               '<div class="foc-head-id">' +
                 '<span class="foc-head-avatar"><img src="' + esc(avatarSrc()) + '" alt="" width="34" height="34"></span>' +
@@ -792,6 +977,7 @@
                 '<button type="button" class="foc-btn-min" data-foc-close aria-label="Minimize">' + ICONS.minus + "</button>" +
               "</div>" +
             "</header>" +
+            noteBubbleHtml(false) +
             '<div class="foc-body" data-foc-body>' + bodyHtml + "</div>" +
             '<div class="foc-composer">' +
               '<form class="foc-form" data-foc-form>' +
@@ -808,14 +994,18 @@
     applyDockCorner(root.querySelector("[data-foc-dock]"));
     if (!state.open) startWhisperLoop();
     else stopWhisperLoop();
+    var b = root.querySelector("[data-foc-body]");
+    if (!b) return;
+    var target = null;
     if (scrollBottom) {
-      var b = root.querySelector("[data-foc-body]");
-      if (b) {
-        /* Keep the opening compliance notice in view on the first answer. */
-        if (state.turns.length <= 1) b.scrollTop = 0;
-        else b.scrollTop = b.scrollHeight;
-      }
+      /* Bring the newest question to the top of the box, unless the full note is still up. */
+      target = root.querySelector("[data-foc-pending]") || root.querySelector('[data-foc-turn="' + (state.turns.length - 1) + '"]');
+      if (!state.noteSeen && state.turns.length <= 1) target = b.firstChild;
     }
+    if (target) b.scrollTop = target.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - 12;
+    else b.scrollTop = state.scroll || 0;
+    state.scroll = b.scrollTop;
+    b.addEventListener("scroll", function () { state.scroll = b.scrollTop; }, { passive: true });
   }
 
   function renderMobile() {
@@ -829,23 +1019,28 @@
       return;
     }
     var ctx = activeContext();
-    var active = state.turns.length ? state.turns[state.turns.length - 1] : null;
+    var answerView = mobileShowsAnswer();
+    var active = answerView && !state.busy ? lastTurn() : null;
     var inner;
     if (!state.open) {
       inner = '<div class="foc-min-row">' + whisperHtml() + launcherHtml() + "</div>";
     } else {
       var bodyHtml;
-      if (!active) {
-        bodyHtml = complianceNoticeHtml(true) + '<div class="foc-mob-prompts">' + promptButtons(true) + "</div>";
+      if (state.busy) {
+        bodyHtml = complianceNoticeHtml(true) + pendingHtml();
+      } else if (!active) {
+        bodyHtml =
+          complianceNoticeHtml(true) +
+          (state.noteSeen ? '<p class="foc-opener foc-mob-opener">' + esc(page.opener) + "</p>" : "") +
+          '<div class="foc-mob-prompts">' + promptButtons(true) + "</div>";
       } else {
         bodyHtml =
           complianceNoticeHtml(true) +
           '<p class="foc-mob-answer">' + sanitizeAnswer(active.shortAnswer || active.answer) + "</p>" +
-          linkCard(active, true) +
-          (state.busy ? '<p class="foc-status">Checking the desk…</p>' : "");
+          linkCard(active, true);
       }
       inner =
-        '<section class="foc-mob-card' + (active ? " is-answer" : "") + '" data-advisor-surface aria-label="First Officer Companion">' +
+        '<section class="foc-mob-card' + (answerView ? " is-answer" : "") + motionClass() + '" data-advisor-surface aria-label="First Officer Companion">' +
           '<header class="foc-mob-head">' +
             '<div class="foc-mob-id">' +
               '<span class="foc-mob-av"><img src="' + esc(avatarSrc()) + '" alt="" width="24" height="24"></span>' +
@@ -853,10 +1048,12 @@
             "</div>" +
             '<div class="foc-mob-actions">' +
               (active ? '<button type="button" class="foc-mob-back" data-foc-back>Back</button>' : "") +
-              (state.turns.length ? '<button type="button" class="foc-mob-back" data-foc-topics>Topics</button>' : "") +
+              (active ? '<button type="button" class="foc-mob-back" data-foc-topics>Topics</button>' : "") +
+              (!answerView && state.turns.length ? '<button type="button" class="foc-mob-back" data-foc-last>Last answer</button>' : "") +
               '<button type="button" class="foc-mob-min" data-foc-close aria-label="Minimize">' + ICONS.minus + "</button>" +
             "</div>" +
           "</header>" +
+          noteBubbleHtml(true) +
           '<div class="foc-mob-body">' + bodyHtml + "</div>" +
           '<div class="foc-mob-composer">' +
             '<form class="foc-mob-form" data-foc-form>' +
@@ -876,13 +1073,32 @@
   }
 
   function render(scrollBottom) {
+    var old = document.querySelector("[data-foc-input]");
+    var hadFocus = !!old && document.activeElement === old;
+    var selStart = hadFocus ? old.selectionStart : 0;
+    var selEnd = hadFocus ? old.selectionEnd : 0;
     if (isDesktop()) renderDesktop(scrollBottom);
     else renderMobile();
+    paintedOpen = state.open;
+    paintedDesktop = isDesktop();
+    state.arrived = false;
+    var inp = document.querySelector("[data-foc-input]");
+    if (inp) {
+      inp.value = state.draft;
+      if (hadFocus) {
+        inp.focus({ preventScroll: true });
+        try { inp.setSelectionRange(selStart, selEnd); } catch (e) {}
+      }
+    }
+    saveSession();
   }
 
   function pushTurn(item, live) {
+    item.page = pagePath;
     state.turns.push(item);
     state.busy = false;
+    state.pending = "";
+    state.showLast = false;
     render(true);
     if (live && typeof gtag === "function") {
       try { gtag("event", "companion_ask", { page_path: location.pathname, transport_type: "beacon" }); } catch (e) {}
@@ -892,6 +1108,8 @@
   function handleQuestion(raw, fromChip) {
     var q = String(raw || "").trim();
     if (!q || state.busy) return;
+    settleNote(false);
+    state.noteOpen = false;
     if (fromChip) {
       var exact = findPreloaded(q);
       if (exact) {
@@ -917,6 +1135,7 @@
       return;
     }
     state.busy = true;
+    state.pending = q;
     state.open = true;
     state.askSeq += 1;
     var seq = state.askSeq;
@@ -925,6 +1144,13 @@
       if (seq !== state.askSeq) return;
       pushTurn(result, true);
     });
+  }
+
+  function closeBox() {
+    settleNote(true);
+    state.open = false;
+    state.noteOpen = false;
+    render(false);
   }
 
   function bind(root) {
@@ -981,8 +1207,9 @@
     }
     var closeBtn = root.querySelector("[data-foc-close]");
     if (closeBtn) closeBtn.addEventListener("click", function () {
-      state.open = false;
-      render(false);
+      closeBox();
+      var launch = document.querySelector(".foc-launcher");
+      if (launch && isDesktop()) launch.focus({ preventScroll: true });
     });
     var topics = root.querySelector("[data-foc-topics]");
     if (topics) topics.addEventListener("click", function (e) {
@@ -992,14 +1219,35 @@
     });
     var back = root.querySelector("[data-foc-back]");
     if (back) back.addEventListener("click", function () {
-      state.turns.pop();
+      if (state.showLast) state.showLast = false;
+      else state.turns.pop();
       render(false);
     });
+    var lastBtn = root.querySelector("[data-foc-last]");
+    if (lastBtn) lastBtn.addEventListener("click", function () {
+      state.showLast = true;
+      render(true);
+    });
+    var input = root.querySelector("[data-foc-input]");
+    if (input) input.addEventListener("input", function () {
+      state.draft = input.value;
+      saveSession();
+    });
+    var noteToggle = root.querySelector("[data-foc-note-toggle]");
+    if (noteToggle) {
+      noteToggle.addEventListener("click", function () { setNoteOpen(!state.noteOpen); });
+      root.querySelector("[data-foc-note-close]").addEventListener("click", function () {
+        setNoteOpen(false);
+        noteToggle.focus({ preventScroll: true });
+      });
+    }
     root.querySelectorAll("[data-foc-qid]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var qid = btn.getAttribute("data-foc-qid");
         var found = (page.questions || []).filter(function (x) { return x.id === qid; })[0];
-        if (found) {
+        if (found && !state.busy) {
+          settleNote(false);
+          state.noteOpen = false;
           pushTurn({
             q: found.q,
             answer: found.answer,
@@ -1022,7 +1270,9 @@
         var inp = root.querySelector("[data-foc-input]");
         var val = (inp && inp.value || "").trim();
         if (!val) return;
+        if (state.busy) return;
         if (inp) inp.value = "";
+        state.draft = "";
         handleQuestion(val, false);
       });
     }
@@ -1103,7 +1353,7 @@
     }
     document.body.classList.toggle("foc-mcta-on", shown);
     document.body.classList.toggle("foc-companion-open", !!state.open && isMobile());
-    document.body.classList.toggle("foc-companion-answer", !!state.open && isMobile() && state.turns.length > 0);
+    document.body.classList.toggle("foc-companion-answer", !!state.open && isMobile() && mobileShowsAnswer());
     if (shown) {
       document.documentElement.style.setProperty("--foc-mcta-h", Math.max(64, ctaH) + "px");
     } else {
@@ -1191,9 +1441,59 @@
     });
   }
 
+  function isTypingField(el) {
+    if (!el || !el.tagName) return false;
+    if (/^(TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable) return true;
+    return el.tagName === "INPUT" && !/^(checkbox|radio|range|button|submit|reset|color|file|image)$/i.test(el.type || "");
+  }
+
+  function bindPageEvents(root) {
+    window.addEventListener("pagehide", function () {
+      leaving = true;
+      if (state.open) settleNote(true);
+      saveSession();
+    });
+    /* Back and forward can bring a page back exactly as it was left. Catch it up with what happened since. */
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      leaving = false;
+      state.askSeq += 1;
+      state.noteSeen = readNoteSeen();
+      state.noteOpen = false;
+      loadSession();
+      render(false);
+      resumePending();
+    });
+    document.addEventListener("click", function (e) {
+      if (!state.noteOpen) return;
+      if (e.target && e.target.closest && e.target.closest("[data-foc-note]")) return;
+      setNoteOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !state.noteOpen) return;
+      setNoteOpen(false);
+      var pill = document.querySelector("[data-foc-note-toggle]");
+      if (pill) pill.focus({ preventScroll: true });
+    });
+    /* On a phone, step aside while the visitor types in the page's own form, then come back. */
+    var asideTimer = null;
+    document.addEventListener("focusin", function (e) {
+      var el = e.composedPath ? e.composedPath()[0] : e.target;
+      if (root.contains(el) || !isTypingField(el)) return;
+      clearTimeout(asideTimer);
+      document.body.classList.add("foc-companion-aside");
+    });
+    document.addEventListener("focusout", function () {
+      clearTimeout(asideTimer);
+      asideTimer = setTimeout(function () { document.body.classList.remove("foc-companion-aside"); }, 220);
+    });
+  }
+
   function mount() {
     if (document.getElementById("fo-companion-root")) return;
     state.corner = readCorner();
+    state.noteSeen = readNoteSeen();
+    loadSession();
     var root = document.createElement("div");
     root.id = "fo-companion-root";
     document.body.appendChild(root);
@@ -1208,14 +1508,18 @@
     }, { passive: true });
     window.addEventListener("resize", function () {
       measureHeader();
-      render(false);
+      /* Rebuild only when crossing between the phone and desktop layouts. A keyboard or address bar sliding in is not a reason to. */
+      if (paintedDesktop !== isDesktop()) render(false);
+      else syncMobileChrome();
     });
+    bindPageEvents(root);
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", syncMobileChrome);
       window.visualViewport.addEventListener("scroll", syncMobileChrome);
     }
     updateHomeScroll();
     syncMobileChrome();
+    resumePending();
 
     window.FOCompanion = {
       open: function () {
@@ -1223,7 +1527,7 @@
         state.open = true;
         render(false);
       },
-      close: function () { state.open = false; render(false); },
+      close: closeBox,
       ask: function (q) {
         try { sessionStorage.removeItem(HIDDEN_KEY); } catch (e) {}
         state.open = true;
@@ -1243,19 +1547,54 @@
     document.head.appendChild(link);
   }
 
+  function whenStyled(fn) {
+    var link = document.getElementById("fo-companion-css");
+    var ran = false;
+    function go() { if (!ran) { ran = true; fn(); } }
+    var ready = false;
+    try { ready = !link || !!link.sheet; } catch (e) { ready = true; }
+    if (ready) { go(); return; }
+    link.addEventListener("load", go);
+    link.addEventListener("error", go);
+    setTimeout(go, 1500);
+  }
+
+  function useManifest(data) {
+    manifest = data;
+    if (isExcluded(pagePath)) return;
+    page = manifest.pages[pagePath];
+    if (!page) return;
+    loadCss();
+    whenStyled(function () {
+      if (!document.getElementById("fo-companion-root")) mount();
+    });
+  }
+
   function start() {
     pagePath = currentFile();
     var url = assetBase() + "assets/fo-companion-manifest.json";
+    /* Pages after the first start from this tab's copy, so an open box is back at once. The file itself is still checked every time. */
+    var cached = null;
+    try { cached = sessionStorage.getItem(MANIFEST_KEY); } catch (e) {}
+    if (cached) {
+      try { useManifest(JSON.parse(cached)); } catch (e) { cached = null; }
+    }
     fetch(url, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("manifest");
-      return r.json();
-    }).then(function (data) {
+      return r.text();
+    }).then(function (text) {
+      if (text === cached) return;
+      var data = JSON.parse(text);
+      try { sessionStorage.setItem(MANIFEST_KEY, text); } catch (e) {}
+      if (!document.getElementById("fo-companion-root")) { useManifest(data); return; }
       manifest = data;
-      if (isExcluded(pagePath)) return;
+      if (isExcluded(pagePath)) {
+        document.getElementById("fo-companion-root").remove();
+        document.body.classList.remove("foc-companion-mounted", "foc-companion-open", "foc-companion-answer");
+        return;
+      }
       page = manifest.pages[pagePath];
-      if (!page) return;
-      loadCss();
-      mount();
+      render(false);
     }).catch(function () {
       /* Quiet fail: never break the host page if the companion assets are missing. */
     });
