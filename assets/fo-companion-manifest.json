@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "endpoint": "https://cuzuzzbezswvejnoskum.supabase.co/functions/v1/fo-web-companion",
   "timeoutMs": 3500,
   "assetBase": "",
@@ -110,6 +110,12 @@
       "title": "Rewards Desk for Small Business Card Spend",
       "contextPill": "Reading · Homepage",
       "whisper": "Curious what your spend unlocks? Ask First Officer",
+      "whispers": [
+        "Curious what your spend unlocks?",
+        "Biggest bills earning the least?",
+        "Want a 20-second spend estimate?",
+        "Wondering if the desk is worth it?"
+      ],
       "opener": "Ask me anything about your business spend, points, or where to start.",
       "sections": {
         "top": {
@@ -213,6 +219,12 @@
       "title": "The Rewards Desk: Earn, Burn, Return, Learn",
       "contextPill": "Reading · How the Desk Works",
       "whisper": "Wondering what the Desk actually does? Ask First Officer",
+      "whispers": [
+        "Wondering what the Desk actually does?",
+        "Earn, Burn, Return, and Learn?",
+        "Want spend matched to the right card?",
+        "Curious how a human desk runs this?"
+      ],
       "opener": "Curious how a human rewards desk runs Earn, Burn, Return, and Learn for you?",
       "questions": [
         {
@@ -282,6 +294,12 @@
       "title": "Rewards Desk Pricing: $550 a Month, Flat",
       "contextPill": "Reading · Pricing ($550/mo)",
       "whisper": "Weighing the $550/mo fee? Ask First Officer",
+      "whispers": [
+        "Weighing the $550/mo fee?",
+        "When does the desk clear its fee?",
+        "What does the optional $500 cover?",
+        "Want the Found Money Call first?"
+      ],
       "opener": "Weighing the $550/mo flat fee? Ask me anything straight up.",
       "questions": [
         {
@@ -351,6 +369,12 @@
       "title": "Found Money Calculator for Business Card Spend",
       "contextPill": "Reading · Spend Calculator",
       "whisper": "Stuck on an input? Ask First Officer",
+      "whispers": [
+        "Stuck on an input?",
+        "Want to see missed upside in 20 seconds?",
+        "Not sure which monthly spend to enter?",
+        "Curious what this estimate actually means?"
+      ],
       "opener": "Stuck on an input? Ask me what counts as card spend or how we value points.",
       "questions": [
         {
@@ -420,6 +444,12 @@
       "title": "Free Found Money Call: 20-Minute Rewards Review",
       "contextPill": "Reading · Book Found Money Call",
       "whisper": "Wondering what to bring to the call? Ask First Officer",
+      "whispers": [
+        "Wondering what to bring to the call?",
+        "Is the Found Money Call really free?",
+        "What happens in those 20 minutes?",
+        "Should a partner join the call?"
+      ],
       "opener": "Thinking about booking the 20-minute call? Ask what to bring or how it works.",
       "questions": [
         {
@@ -489,6 +519,12 @@
       "title": "Why First Officer: A Rewards Desk on Your Side",
       "contextPill": "Reading · About First Officer",
       "whisper": "Curious who is behind First Officer? Ask us",
+      "whispers": [
+        "Curious who is behind First Officer?",
+        "Want to know how the desk works with you?",
+        "Looking for the people on the other side?",
+        "Questions about UpNonStop?"
+      ],
       "opener": "Every airline and bank has a team optimizing against you. Ask how we level the field.",
       "questions": [
         {
@@ -558,6 +594,12 @@
       "title": "Enterprise Rewards Desk: Every Team, Every Card",
       "contextPill": "Reading · Enterprise Desk",
       "whisper": "Running multiple entities or cards? Ask First Officer",
+      "whispers": [
+        "Running multiple entities or cards?",
+        "Need one desk across teams?",
+        "Want spend caps coordinated in one place?",
+        "Curious how Enterprise is set up?"
+      ],
       "opener": "Managing multiple entities, employee cards, or $250K+/mo in spend? Ask how we structure it.",
       "questions": [
         {
@@ -627,6 +669,12 @@
       "title": "Business Card Rewards by Industry",
       "contextPill": "Reading · Industry Playbooks",
       "whisper": "Looking for your trade's codes? Ask First Officer",
+      "whispers": [
+        "Looking for your trade's codes?",
+        "Want the playbook for your industry?",
+        "Not sure which merchant codes you hit?",
+        "Browse a trade, then ask the desk"
+      ],
       "opener": "Same four pillars, your trade's own codes. Ask which playbook matches your spend.",
       "questions": [
         {
@@ -696,6 +744,12 @@
       "title": "Read-Only Access: What We See and Never Touch",
       "contextPill": "Reading · Trust and Read-Only Access",
       "whisper": "Questions on security or read-only access? Ask us",
+      "whispers": [
+        "Questions on security or read-only access?",
+        "What can the desk actually see?",
+        "Do you ever move points without a yes?",
+        "Want the access policy in plain words?"
+      ],
       "opener": "Checking how we handle your data? Ask anything about read-only access.",
       "questions": [
         {
@@ -765,6 +819,12 @@
       "title": "Day one",
       "contextPill": "Reading · Day One Onboarding",
       "whisper": "Wondering what happens after you join? Ask us",
+      "whispers": [
+        "Wondering what happens after you join?",
+        "What does the first week look like?",
+        "How fast does the desk start watching?",
+        "Curious what you send on day one?"
+      ],
       "opener": "Curious what your first week with First Officer actually looks like?",
       "questions": [
         {
@@ -834,6 +894,12 @@
       "title": "Free Card Rewards Guides for Business Owners",
       "contextPill": "Reading · Free From the Desk",
       "whisper": "Browsing the free guides? Ask First Officer",
+      "whispers": [
+        "Browsing the free guides?",
+        "Want a guide matched to your spend?",
+        "Not sure which freebie to open first?",
+        "Questions after a download?"
+      ],
       "opener": "Everything the desk would tell you over coffee. Ask which free tool to open first.",
       "questions": [
         {
@@ -903,6 +969,12 @@
       "title": "Learn: Two minutes a week",
       "contextPill": "Reading · Weekly Lessons",
       "whisper": "Curious what Learn actually sends? Ask First Officer",
+      "whispers": [
+        "Curious what Learn actually sends?",
+        "Want a short lesson with every move?",
+        "How do the monthly notes work?",
+        "Questions on a lesson you just read?"
+      ],
       "opener": "Two minutes a week, from your own data. Ask what a lesson actually covers.",
       "questions": [
         {
@@ -972,6 +1044,12 @@
       "title": "Your Rewards Desk on WhatsApp, App Coming Soon",
       "contextPill": "Reading · The App",
       "whisper": "Wondering where the desk lives today? Ask First Officer",
+      "whispers": [
+        "Wondering where the desk lives today?",
+        "Is the desk in the app or in text?",
+        "What can you do from the phone?",
+        "Curious how answers reach you?"
+      ],
       "opener": "The app is coming soon. Today every desk lives in one WhatsApp thread. Ask how that works.",
       "questions": [
         {
@@ -1041,6 +1119,12 @@
       "title": "The Intelligence Report: Weekly Rewards Briefing",
       "contextPill": "Reading · Intelligence Report",
       "whisper": "Reading this week's briefing? Ask First Officer",
+      "whispers": [
+        "Reading this week's briefing?",
+        "Want the desk view on this note?",
+        "Curious what changed in the programs?",
+        "Questions on this intelligence report?"
+      ],
       "opener": "Every Saturday, the week, read for you. Ask which transfer bonus or repricing is worth acting on.",
       "questions": [
         {
@@ -1110,6 +1194,12 @@
       "title": "How the Rewards Game Works: Eight Field Notes",
       "contextPill": "Reading · Field Notes",
       "whisper": "Reading how the game works? Ask First Officer",
+      "whispers": [
+        "Reading how the game works?",
+        "Want a note unpacked for your spend?",
+        "Which Field Note should you read next?",
+        "Questions on loyalty rules?"
+      ],
       "opener": "Eight notes, two minutes each. Ask which one matches the question you have today.",
       "questions": [
         {
@@ -1179,6 +1269,12 @@
       "title": "What a point is worth",
       "contextPill": "Reading · What a Point Is Worth",
       "whisper": "Wondering what a point is actually worth? Ask us",
+      "whispers": [
+        "Wondering what a point is actually worth?",
+        "Cash back versus a real trip?",
+        "Why does the same point have many prices?",
+        "Want this math on your own spend?"
+      ],
       "opener": "A point is not a point. Ask how cash back, portals, and transfers actually compare.",
       "questions": [
         {
@@ -1248,6 +1344,12 @@
       "title": "The floor most people settle for",
       "contextPill": "Reading · Cashback Trap",
       "whisper": "Reading the 2% cashback note? Ask First Officer",
+      "whispers": [
+        "Reading the 2% cashback note?",
+        "When does a 2% card actually win?",
+        "Is cash back leaving value behind?",
+        "Want this compared with your bills?"
+      ],
       "opener": "On a 2% cash-back card today? Ask what you are actually trading away.",
       "questions": [
         {
@@ -1317,6 +1419,12 @@
       "title": "Why it is this hard",
       "contextPill": "Reading · Why It Is This Hard",
       "whisper": "Lost in award charts and codes? Ask First Officer",
+      "whispers": [
+        "Lost in award charts and codes?",
+        "Too many programs to watch alone?",
+        "Want someone else to track the fine print?",
+        "Questions on a rule that just changed?"
+      ],
       "opener": "The rules are complex on purpose. Ask which layer is costing you the most.",
       "questions": [
         {
@@ -1386,6 +1494,12 @@
       "title": "When it has to happen",
       "contextPill": "Reading · Timing",
       "whisper": "Watching a transfer window? Ask First Officer",
+      "whispers": [
+        "Watching a transfer window?",
+        "When should points actually move?",
+        "Waiting on award space?",
+        "Curious how the desk times a booking?"
+      ],
       "opener": "The right answer at the wrong time is the wrong answer. Ask which clock matters this week.",
       "questions": [
         {
@@ -1455,6 +1569,12 @@
       "title": "What quietly disappears",
       "contextPill": "Reading · Point Expiration",
       "whisper": "Worried points are expiring or losing value? Ask us",
+      "whispers": [
+        "Worried points are expiring?",
+        "What keeps a balance alive?",
+        "Do unused points lose value while they sit?",
+        "Want a check on your own clocks?"
+      ],
       "opener": "Sitting on a pile of points? Ask which ones quietly expire or devalue first.",
       "questions": [
         {
@@ -1524,6 +1644,12 @@
       "title": "Who the programs serve",
       "contextPill": "Reading · Who Programs Serve",
       "whisper": "Wondering who loyalty programs serve? Ask First Officer",
+      "whispers": [
+        "Wondering who loyalty programs serve?",
+        "Why do the rules keep moving?",
+        "Want a desk that watches the programs?",
+        "Questions on a program you use?"
+      ],
       "opener": "Loyalty programs are not loyal to you. Ask how the desk sits on your side of that.",
       "questions": [
         {
@@ -1593,6 +1719,12 @@
       "title": "What actually works",
       "contextPill": "Reading · What Actually Works",
       "whisper": "Dashboards waiting vs. a desk reaching out? Ask us",
+      "whispers": [
+        "Dashboards waiting, or a desk reaching out?",
+        "Want alerts before a window closes?",
+        "Tired of checking portals yourself?",
+        "Curious what proactive actually means?"
+      ],
       "opener": "A dashboard waits for you. A desk reaches out. Ask what that looks like in a normal week.",
       "questions": [
         {
@@ -1662,6 +1794,12 @@
       "title": "Credit Card Rewards for Marketing Agencies",
       "contextPill": "Reading · Marketing Agencies",
       "whisper": "Client ad spend. Software. Travel. Ask First Officer",
+      "whispers": [
+        "Client ad spend. Software. Travel.",
+        "Do agency bills earn on the right card?",
+        "Media buys and contractor invoices?",
+        "Want this playbook on your retainers?"
+      ],
       "opener": "Putting Meta, Google, and SaaS spend on cards? Ask how to route them.",
       "questions": [
         {
@@ -1731,6 +1869,12 @@
       "title": "Credit Card Rewards for Auto Repair",
       "contextPill": "Reading · Auto Repair",
       "whisper": "Parts runs. Shop supplies. Ask First Officer",
+      "whispers": [
+        "Parts runs. Shop supplies.",
+        "Do parts houses code for bonus earn?",
+        "Fleet fuel and shop invoices?",
+        "Want the desk on your repair spend?"
+      ],
       "opener": "Parts counters and shop supplies every week? Ask how to route them.",
       "questions": [
         {
@@ -1800,6 +1944,12 @@
       "title": "Credit Card Rewards for Cleaning Companies",
       "contextPill": "Reading · Cleaning Companies",
       "whisper": "Supply runs and crew fuel. Ask First Officer",
+      "whispers": [
+        "Supply runs and crew fuel.",
+        "Do cleaning suppliers earn more on 2x?",
+        "Crew cards and van fuel mixed together?",
+        "Want this mapped to your routes?"
+      ],
       "opener": "Supply runs and crew fuel every week? Ask how to route them.",
       "questions": [
         {
@@ -1869,6 +2019,12 @@
       "title": "Credit Card Rewards for Consulting Firms",
       "contextPill": "Reading · Consulting Firms",
       "whisper": "Client travel and software. Ask First Officer",
+      "whispers": [
+        "Client travel and software.",
+        "Do flights and hotels sit on the right card?",
+        "SaaS bills stacking every month?",
+        "Want a desk on partner travel?"
+      ],
       "opener": "Client travel, software, and research spend? Ask how to route them.",
       "questions": [
         {
@@ -1938,6 +2094,12 @@
       "title": "Credit Card Rewards for Contractors",
       "contextPill": "Reading · Contractors",
       "whisper": "Material runs and fleet fuel. Ask First Officer",
+      "whispers": [
+        "Material runs and fleet fuel.",
+        "Do supply houses earn the least today?",
+        "Equipment rental and jobsite fuel?",
+        "Want this playbook on your bids?"
+      ],
       "opener": "Running big supply-house invoices? Ask how to route them.",
       "questions": [
         {
@@ -2007,6 +2169,12 @@
       "title": "Credit Card Rewards for CPA and Accounting",
       "contextPill": "Reading · CPA and Accounting",
       "whisper": "Tax software. Filing fees. Ask First Officer",
+      "whispers": [
+        "Tax software. Filing fees.",
+        "Do seasonal software bills earn enough?",
+        "Client travel during filing season?",
+        "Want the desk on firm spend?"
+      ],
       "opener": "Paying tax software, insurance, and filing-season spend? Ask how to route them.",
       "questions": [
         {
@@ -2076,6 +2244,12 @@
       "title": "Credit Card Rewards for Dental Practices",
       "contextPill": "Reading · Dental Practices",
       "whisper": "Supply bills. Lab fees. Ask First Officer",
+      "whispers": [
+        "Supply bills. Lab fees.",
+        "Do dental labs code for bonus categories?",
+        "Two offices, one desk?",
+        "Card fees on lab invoices?"
+      ],
       "opener": "Paying Henry Schein, Patterson, and dental labs every month? Ask how to route them.",
       "questions": [
         {
@@ -2145,6 +2319,12 @@
       "title": "Credit Card Rewards for E-Commerce",
       "contextPill": "Reading · E-Commerce",
       "whisper": "Every ad, every package. Ask First Officer",
+      "whispers": [
+        "Every ad, every package.",
+        "Do ad platforms and shipping earn well?",
+        "Inventory buys on the wrong card?",
+        "Want this mapped to your store spend?"
+      ],
       "opener": "Scaling Meta ads, shipping, and inventory? Ask how to route them.",
       "questions": [
         {
@@ -2214,6 +2394,12 @@
       "title": "Credit Card Rewards for Gyms and Fitness",
       "contextPill": "Reading · Gyms and Fitness",
       "whisper": "Equipment. Software. Marketing. Ask First Officer",
+      "whispers": [
+        "Equipment. Software. Marketing.",
+        "Do gym software and ads earn enough?",
+        "Equipment invoices on a 1x card?",
+        "Want the desk on studio spend?"
+      ],
       "opener": "Equipment, software, and member ads on cards? Ask how to route them.",
       "questions": [
         {
@@ -2283,6 +2469,12 @@
       "title": "Credit Card Rewards for HVAC",
       "contextPill": "Reading · HVAC",
       "whisper": "Parts orders. Fleet fuel. Equipment. Ask First Officer",
+      "whispers": [
+        "Parts orders. Fleet fuel. Equipment.",
+        "Do HVAC suppliers earn the least today?",
+        "Seasonal parts spikes on one card?",
+        "Want this playbook on your trucks?"
+      ],
       "opener": "Parts orders, fleet fuel, and equipment on 1x? Ask how to route them.",
       "questions": [
         {
@@ -2352,6 +2544,12 @@
       "title": "Credit Card Rewards for IT Services",
       "contextPill": "Reading · IT Services",
       "whisper": "Cloud, licenses, hardware. Ask First Officer",
+      "whispers": [
+        "Cloud, licenses, hardware.",
+        "Do cloud bills earn on the right card?",
+        "Hardware buys mixed with retainers?",
+        "Want a desk on recurring IT spend?"
+      ],
       "opener": "Cloud, licenses, and hardware every month? Ask how to route them.",
       "questions": [
         {
@@ -2421,6 +2619,12 @@
       "title": "Credit Card Rewards for Landscaping",
       "contextPill": "Reading · Landscaping",
       "whisper": "Nursery stock. Diesel. Equipment. Ask First Officer",
+      "whispers": [
+        "Nursery stock. Diesel. Equipment.",
+        "Do nursery invoices earn the least?",
+        "Seasonal fuel and crew cards?",
+        "Want this mapped to your routes?"
+      ],
       "opener": "Nursery stock, diesel, and equipment every season? Ask how to route them.",
       "questions": [
         {
@@ -2490,6 +2694,12 @@
       "title": "Credit Card Rewards for Law Firms",
       "contextPill": "Reading · Law Firms",
       "whisper": "Research. Filing fees. Travel. Ask First Officer",
+      "whispers": [
+        "Research. Filing fees. Travel.",
+        "Do research tools earn enough?",
+        "Filing fees and client travel mixed?",
+        "Want the desk on firm spend?"
+      ],
       "opener": "Research tools, filing fees, and travel unrouted? Ask how to route them.",
       "questions": [
         {
@@ -2559,6 +2769,12 @@
       "title": "Credit Card Rewards for Medical Practices",
       "contextPill": "Reading · Medical Practices",
       "whisper": "Supply invoices. Lab fees. Ask First Officer",
+      "whispers": [
+        "Supply invoices. Lab fees.",
+        "Do medical suppliers code for bonus earn?",
+        "Lab bills with a card surcharge?",
+        "Want this playbook on clinic spend?"
+      ],
       "opener": "Supply invoices and lab fees earning the least? Ask how to route them.",
       "questions": [
         {
@@ -2628,6 +2844,12 @@
       "title": "Credit Card Rewards for Property Management",
       "contextPill": "Reading · Property Management",
       "whisper": "Every repair, every turnover. Ask First Officer",
+      "whispers": [
+        "Every repair, every turnover.",
+        "Do vendor repairs earn the least today?",
+        "Turnover costs across many units?",
+        "Want one desk across the portfolio?"
+      ],
       "opener": "Repairs, turns, and vendor invoices every month? Ask how to route them.",
       "questions": [
         {
@@ -2697,6 +2919,12 @@
       "title": "Credit Card Rewards for Real Estate",
       "contextPill": "Reading · Real Estate",
       "whisper": "Listing ads, staging, travel. Ask First Officer",
+      "whispers": [
+        "Listing ads, staging, travel.",
+        "Do listing ads earn on the right card?",
+        "Staging and showing travel mixed?",
+        "Want this mapped to your pipeline?"
+      ],
       "opener": "Listing ads, staging, and travel on the wrong card? Ask how to route them.",
       "questions": [
         {
@@ -2766,6 +2994,12 @@
       "title": "Credit Card Rewards for Restaurants",
       "contextPill": "Reading · Restaurants",
       "whisper": "Food distributor orders. Ask First Officer",
+      "whispers": [
+        "Food distributor orders.",
+        "Do distributor invoices earn enough?",
+        "Card fees from food suppliers?",
+        "Want the desk on kitchen spend?"
+      ],
       "opener": "Food distributor orders earning zero bonus? Ask how to route them.",
       "questions": [
         {
@@ -2835,6 +3069,12 @@
       "title": "Credit Card Rewards for Salons",
       "contextPill": "Reading · Salons",
       "whisper": "Product orders. Booking software. Ask First Officer",
+      "whispers": [
+        "Product orders. Booking software.",
+        "Do product houses earn the least?",
+        "Booth rent and software on one card?",
+        "Want this playbook on salon spend?"
+      ],
       "opener": "Product orders and booking software earning the minimum? Ask how to route them.",
       "questions": [
         {
@@ -2904,6 +3144,12 @@
       "title": "Credit Card Rewards for Trucking",
       "contextPill": "Reading · Trucking",
       "whisper": "Diesel is your biggest line. Ask First Officer",
+      "whispers": [
+        "Diesel is your biggest line.",
+        "Does fleet fuel earn the most it can?",
+        "DEF, repairs, and permits mixed in?",
+        "Want a desk on every truck's spend?"
+      ],
       "opener": "Diesel as the biggest line on the books? Ask how to route them.",
       "questions": [
         {
@@ -2973,6 +3219,12 @@
       "title": "Credit Card Rewards for Veterinary",
       "contextPill": "Reading · Veterinary",
       "whisper": "Distributor orders. Labs. Imaging. Ask First Officer",
+      "whispers": [
+        "Distributor orders. Labs. Imaging.",
+        "Do vet distributors code for bonus earn?",
+        "Lab and imaging invoices with fees?",
+        "Want this mapped to clinic spend?"
+      ],
       "opener": "Distributor orders, labs, and imaging earning the minimum? Ask how to route them.",
       "questions": [
         {
