@@ -27,6 +27,7 @@
   var page = null;
   var pagePath = "";
   var CORNER_KEY = "fo-companion-corner";
+  var HIDDEN_KEY = "fo-companion-icon";
   var CORNERS = { br: 1, bl: 1, tr: 1, tl: 1 };
   var DRAG_THRESHOLD = 6;
   var state = {
@@ -47,7 +48,11 @@
     startX: 0,
     startY: 0,
     origLeft: 0,
-    origTop: 0
+    origTop: 0,
+    grabDX: 0,
+    grabDY: 0,
+    dockDX: 0,
+    dockDY: 0
   };
   var whisperCtl = {
     timer: null,
@@ -122,12 +127,15 @@
 
   function launcherHtml() {
     return (
-      '<button type="button" class="foc-launcher" data-foc-open aria-label="Open First Officer Companion">' +
-        '<span class="foc-ring-track"></span>' +
-        '<span class="foc-ring-spin"></span>' +
-        '<span class="foc-av-circle"><img src="' + esc(avatarSrc()) + '" alt="First Officer" width="44" height="44"></span>' +
-        '<span class="foc-typing-cap" aria-hidden="true"><span></span><span></span><span></span></span>' +
-      "</button>"
+      '<div class="foc-launcher-wrap">' +
+        '<button type="button" class="foc-launcher" data-foc-open aria-label="Open First Officer Companion">' +
+          '<span class="foc-ring-track"></span>' +
+          '<span class="foc-ring-spin"></span>' +
+          '<span class="foc-av-circle"><img src="' + esc(avatarSrc()) + '" alt="First Officer" width="44" height="44" draggable="false"></span>' +
+          '<span class="foc-typing-cap" aria-hidden="true"><span></span><span></span><span></span></span>' +
+        "</button>" +
+        '<button type="button" class="foc-launcher-dismiss" data-foc-launcher-dismiss aria-label="Hide companion">×</button>' +
+      "</div>"
     );
   }
 
@@ -143,6 +151,14 @@
   function markWhispersOff() {
     whisperCtl.dismissed = true;
     try { sessionStorage.setItem("fo-companion-whispers", "off"); } catch (e) {}
+  }
+
+  function launcherHidden() {
+    try { return sessionStorage.getItem(HIDDEN_KEY) === "off"; } catch (e) { return false; }
+  }
+
+  function markLauncherHidden() {
+    try { sessionStorage.setItem(HIDDEN_KEY, "off"); } catch (e) {}
   }
 
   function shuffleList(list) {
@@ -206,7 +222,7 @@
   }
 
   function runWhisperCycle() {
-    if (!isDesktop() || state.open || whisperCtl.dismissed || whispersDismissed()) {
+    if (state.open || launcherHidden() || whisperCtl.dismissed || whispersDismissed()) {
       stopWhisperLoop();
       setWhisperVisible(false);
       return;
@@ -239,7 +255,7 @@
     whisperCtl.idx = 0;
     whisperCtl.holdMs = 4500 + Math.round(Math.random() * 1000);
     whisperCtl.gapMs = 2500 + Math.round(Math.random() * 500);
-    if (!isDesktop() || state.open || whisperCtl.dismissed) {
+    if (state.open || launcherHidden() || whisperCtl.dismissed) {
       setWhisperVisible(false);
       return;
     }
@@ -265,13 +281,26 @@
     return isNaN(n) ? 120 : n;
   }
 
+  function edgePad() {
+    return isMobile() ? 12 : 16;
+  }
+
+  function bottomPad() {
+    var pad = edgePad();
+    if (!isMobile()) return pad;
+    var raw = getComputedStyle(document.documentElement).getPropertyValue("--foc-mcta-h");
+    var cta = parseFloat(raw);
+    if (!isNaN(cta) && cta > 8) return Math.max(pad, cta + 12);
+    return Math.max(pad, 58);
+  }
+
   function cornerPoint(corner) {
-    var pad = 16;
-    var size = 44;
+    var pad = edgePad();
+    var size = 48;
     var top = headerOffset() + 12;
     var right = window.innerWidth - pad - size / 2;
     var left = pad + size / 2;
-    var bottom = window.innerHeight - pad - size / 2;
+    var bottom = window.innerHeight - bottomPad() - size / 2;
     if (corner === "bl") return { x: left, y: bottom };
     if (corner === "tr") return { x: right, y: top + size / 2 };
     if (corner === "tl") return { x: left, y: top + size / 2 };
@@ -293,13 +322,19 @@
   }
 
   function applyDockCorner(dock) {
-    if (!dock || !isDesktop()) return;
+    if (!dock) return;
     dock.setAttribute("data-foc-corner", state.corner || "br");
     dock.classList.remove("is-dragging");
     dock.style.left = "";
     dock.style.top = "";
     dock.style.right = "";
     dock.style.bottom = "";
+    var whisperWrap = dock.querySelector(".foc-whisper-wrap");
+    if (whisperWrap) whisperWrap.style.display = "";
+  }
+
+  function activeDock() {
+    return document.querySelector("[data-foc-dock], [data-foc-mob-dock]");
   }
 
   function resetTopics() {
@@ -320,7 +355,7 @@
           '<span class="foc-whisper-text">' + esc(currentWhisperText()) + "</span>" +
           '<span class="foc-whisper-tail" aria-hidden="true"></span>' +
         "</button>" +
-        '<button type="button" class="foc-whisper-dismiss" data-foc-whisper-dismiss aria-label="Hide these prompts">×</button>' +
+        '<button type="button" class="foc-whisper-dismiss" data-foc-whisper-dismiss aria-label="Close prompt">×</button>' +
       "</div>"
     );
   }
@@ -692,6 +727,12 @@
   function renderDesktop(scrollBottom) {
     var root = document.getElementById("fo-companion-root");
     if (!root) return;
+    document.body.classList.toggle("foc-companion-hidden", launcherHidden());
+    if (launcherHidden()) {
+      root.innerHTML = "";
+      stopWhisperLoop();
+      return;
+    }
     var ctx = activeContext();
     var dock;
     if (!state.open) {
@@ -780,11 +821,18 @@
   function renderMobile() {
     var root = document.getElementById("fo-companion-root");
     if (!root) return;
+    document.body.classList.toggle("foc-companion-hidden", launcherHidden());
+    if (launcherHidden()) {
+      root.innerHTML = "";
+      stopWhisperLoop();
+      syncMobileChrome();
+      return;
+    }
     var ctx = activeContext();
     var active = state.turns.length ? state.turns[state.turns.length - 1] : null;
     var inner;
     if (!state.open) {
-      inner = launcherHtml();
+      inner = '<div class="foc-min-row">' + whisperHtml() + launcherHtml() + "</div>";
     } else {
       var bodyHtml;
       if (!active) {
@@ -819,8 +867,11 @@
           "</div>" +
         "</section>";
     }
-    root.innerHTML = '<div class="foc-mob-dock" data-foc-mob-dock>' + inner + "</div>";
+    root.innerHTML = '<div class="foc-mob-dock' + (state.open ? " is-open" : " is-min") + '" data-foc-mob-dock data-foc-corner="' + esc(state.corner || "br") + '">' + inner + "</div>";
     bind(root);
+    applyDockCorner(root.querySelector("[data-foc-mob-dock]"));
+    if (!state.open) startWhisperLoop();
+    else stopWhisperLoop();
     syncMobileChrome();
   }
 
@@ -879,7 +930,7 @@
   function bind(root) {
     root.querySelectorAll("[data-foc-open]").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
-        if (e.target && e.target.closest && e.target.closest("[data-foc-whisper-dismiss]")) return;
+        if (e.target && e.target.closest && (e.target.closest("[data-foc-whisper-dismiss]") || e.target.closest("[data-foc-launcher-dismiss]"))) return;
         if (dragCtl.suppressClick) {
           dragCtl.suppressClick = false;
           e.preventDefault();
@@ -893,7 +944,7 @@
       });
     });
     var launcher = root.querySelector(".foc-launcher");
-    if (launcher && isDesktop()) bindLauncherDrag(launcher);
+    if (launcher) bindLauncherDrag(launcher);
     var whisper = root.querySelector("[data-foc-whisper]");
     if (whisper) {
       whisper.addEventListener("mouseenter", function () { whisperCtl.hovering = true; });
@@ -903,11 +954,28 @@
     }
     var dismiss = root.querySelector("[data-foc-whisper-dismiss]");
     if (dismiss) {
+      dismiss.addEventListener("pointerdown", function (e) {
+        e.stopPropagation();
+      });
       dismiss.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
         markWhispersOff();
         stopWhisperLoop();
+        render(false);
+      });
+    }
+    var iconDismiss = root.querySelector("[data-foc-launcher-dismiss]");
+    if (iconDismiss) {
+      iconDismiss.addEventListener("pointerdown", function (e) {
+        e.stopPropagation();
+      });
+      iconDismiss.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        markLauncherHidden();
+        stopWhisperLoop();
+        state.open = false;
         render(false);
       });
     }
@@ -989,7 +1057,7 @@
       state.scrollCtx = current === "top" ? null : next;
       var badge = document.querySelector("[data-foc-ctx] span:last-child");
       if (badge) badge.textContent = state.scrollCtx ? state.scrollCtx.pill : page.contextPill;
-      if (!state.open && isDesktop()) {
+      if (!state.open) {
         whisperCtl.order = shuffleList(whisperPool());
         whisperCtl.idx = 0;
       }
@@ -1049,41 +1117,40 @@
   }
 
   function bindLauncherDrag(launcher) {
-    launcher.addEventListener("pointerdown", function (e) {
-      if (!isDesktop() || e.button) return;
-      var dock = document.querySelector("[data-foc-dock]");
-      if (!dock) return;
-      var rect = dock.getBoundingClientRect();
-      dragCtl.active = true;
-      dragCtl.moved = false;
-      dragCtl.pointerId = e.pointerId;
-      dragCtl.startX = e.clientX;
-      dragCtl.startY = e.clientY;
-      dragCtl.origLeft = rect.left;
-      dragCtl.origTop = rect.top;
-      try { launcher.setPointerCapture(e.pointerId); } catch (err) {}
-    });
-    launcher.addEventListener("pointermove", function (e) {
+    function onPointerMove(e) {
       if (!dragCtl.active || e.pointerId !== dragCtl.pointerId) return;
       var dx = e.clientX - dragCtl.startX;
       var dy = e.clientY - dragCtl.startY;
       if (!dragCtl.moved && (dx * dx + dy * dy) < DRAG_THRESHOLD * DRAG_THRESHOLD) return;
-      dragCtl.moved = true;
-      var dock = document.querySelector("[data-foc-dock]");
+      var dock = activeDock();
       if (!dock) return;
-      stopWhisperLoop();
-      setWhisperVisible(false);
+      if (!dragCtl.moved) {
+        dragCtl.moved = true;
+        stopWhisperLoop();
+        setWhisperVisible(false);
+        var whisperWrap = dock.querySelector(".foc-whisper-wrap");
+        if (whisperWrap) whisperWrap.style.display = "none";
+        var wrap = launcher.closest(".foc-launcher-wrap") || launcher;
+        var wrapRect = wrap.getBoundingClientRect();
+        var dockRect = dock.getBoundingClientRect();
+        dragCtl.grabDX = e.clientX - wrapRect.left;
+        dragCtl.grabDY = e.clientY - wrapRect.top;
+        dragCtl.dockDX = wrapRect.left - dockRect.left;
+        dragCtl.dockDY = wrapRect.top - dockRect.top;
+      }
       dock.classList.add("is-dragging");
       document.body.classList.add("foc-launcher-dragging");
-      var nextLeft = dragCtl.origLeft + dx;
-      var nextTop = dragCtl.origTop + dy;
-      var maxLeft = Math.max(8, window.innerWidth - dock.offsetWidth - 8);
-      var maxTop = Math.max(8, window.innerHeight - dock.offsetHeight - 8);
-      dock.style.left = Math.min(maxLeft, Math.max(8, nextLeft)) + "px";
-      dock.style.top = Math.min(maxTop, Math.max(8, nextTop)) + "px";
+      var nextLeft = e.clientX - dragCtl.grabDX - dragCtl.dockDX;
+      var nextTop = e.clientY - dragCtl.grabDY - dragCtl.dockDY;
+      var minTop = Math.max(8, headerOffset());
+      var minLeft = 8;
+      var maxLeft = Math.max(minLeft, window.innerWidth - dock.offsetWidth - 8);
+      var maxTop = Math.max(minTop, window.innerHeight - dock.offsetHeight - 8);
+      dock.style.left = Math.min(maxLeft, Math.max(minLeft, nextLeft)) + "px";
+      dock.style.top = Math.min(maxTop, Math.max(minTop, nextTop)) + "px";
       dock.style.right = "auto";
       dock.style.bottom = "auto";
-    });
+    }
     function endDrag(e) {
       if (!dragCtl.active || (e && e.pointerId !== dragCtl.pointerId)) return;
       var moved = dragCtl.moved;
@@ -1091,7 +1158,10 @@
       dragCtl.moved = false;
       dragCtl.pointerId = null;
       document.body.classList.remove("foc-launcher-dragging");
-      var dock = document.querySelector("[data-foc-dock]");
+      document.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("pointerup", endDrag);
+      document.removeEventListener("pointercancel", endDrag);
+      var dock = activeDock();
       if (!dock) return;
       if (!moved) {
         applyDockCorner(dock);
@@ -1103,8 +1173,22 @@
       applyDockCorner(dock);
       startWhisperLoop();
     }
-    launcher.addEventListener("pointerup", endDrag);
-    launcher.addEventListener("pointercancel", endDrag);
+    launcher.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      if (e.target && e.target.closest && e.target.closest("[data-foc-launcher-dismiss]")) return;
+      var dock = activeDock();
+      if (!dock || state.open) return;
+      e.preventDefault();
+      dragCtl.active = true;
+      dragCtl.moved = false;
+      dragCtl.pointerId = e.pointerId;
+      dragCtl.startX = e.clientX;
+      dragCtl.startY = e.clientY;
+      try { launcher.setPointerCapture(e.pointerId); } catch (err) {}
+      document.addEventListener("pointermove", onPointerMove);
+      document.addEventListener("pointerup", endDrag);
+      document.addEventListener("pointercancel", endDrag);
+    });
   }
 
   function mount() {
@@ -1134,9 +1218,17 @@
     syncMobileChrome();
 
     window.FOCompanion = {
-      open: function () { state.open = true; render(false); },
+      open: function () {
+        try { sessionStorage.removeItem(HIDDEN_KEY); } catch (e) {}
+        state.open = true;
+        render(false);
+      },
       close: function () { state.open = false; render(false); },
-      ask: function (q) { state.open = true; handleQuestion(q, false); },
+      ask: function (q) {
+        try { sessionStorage.removeItem(HIDDEN_KEY); } catch (e) {}
+        state.open = true;
+        handleQuestion(q, false);
+      },
       localAnswer: localAnswer,
       page: function () { return pagePath; }
     };
