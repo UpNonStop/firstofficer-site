@@ -49,8 +49,8 @@
 
 .foc-dock {
   position: fixed;
-  right: max(28px, env(safe-area-inset-right, 0px));
-  bottom: 24px;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
   z-index: 280;
   display: flex;
   flex-direction: column;
@@ -60,10 +60,6 @@
 }
 
 .foc-dock > * { pointer-events: auto; }
-
-body.foc-home .foc-dock {
-  right: max(168px, env(safe-area-inset-right, 0px));
-}
 
 .foc-panel {
   width: 396px;
@@ -520,39 +516,109 @@ body.foc-home .foc-dock {
 
 .foc-min-row {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.foc-whisper-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 380ms ease, transform 380ms ease;
+}
+
+.foc-whisper-wrap.is-in {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .foc-whisper {
   appearance: none;
-  border: 0;
-  background: var(--foc-white);
+  position: relative;
+  border: 1px solid rgba(27, 34, 64, 0.08);
+  background: #FFFFFF;
   color: var(--foc-ink);
+  font-family: var(--foc-font);
   font-size: 13px;
   font-weight: 600;
-  padding: 10px 15px;
-  border-radius: 999px;
-  box-shadow: var(--foc-shadow-sm);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  padding: 10px 14px 10px 14px;
+  border-radius: 16px 16px 6px 16px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 8px 22px -10px rgba(27, 34, 64, 0.18),
+    0 2px 8px rgba(27, 34, 64, 0.06);
   display: inline-flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  max-width: min(320px, calc(100vw - 120px));
+  max-width: min(292px, calc(100vw - 108px));
+  transition: box-shadow 160ms ease;
 }
 
-.foc-whisper span:last-child {
+.foc-whisper:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 12px 28px -10px rgba(27, 34, 64, 0.22),
+    0 2px 8px rgba(27, 34, 64, 0.08);
+}
+
+.foc-whisper-text {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
 }
 
-.foc-whisper-dot {
-  width: 7px;
-  height: 7px;
+.foc-whisper-tail {
+  position: absolute;
+  right: -5px;
+  bottom: 12px;
+  width: 10px;
+  height: 10px;
+  background: #FFFFFF;
+  border-right: 1px solid rgba(27, 34, 64, 0.08);
+  border-bottom: 1px solid rgba(27, 34, 64, 0.08);
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
+
+.foc-whisper-dismiss {
+  appearance: none;
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: var(--foc-pink);
-  flex-shrink: 0;
+  border: 1px solid rgba(27, 34, 64, 0.10);
+  background: #FFFFFF;
+  color: var(--foc-slate);
+  font-size: 12px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.92);
+  box-shadow: 0 2px 8px rgba(27, 34, 64, 0.10);
+  transition: opacity 140ms ease, transform 140ms ease, color 140ms ease;
+}
+
+.foc-whisper-wrap:hover .foc-whisper-dismiss,
+.foc-whisper-wrap:focus-within .foc-whisper-dismiss {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.foc-whisper-dismiss:hover {
+  color: var(--foc-ink);
 }
 
 .foc-launcher {
@@ -567,23 +633,32 @@ body.foc-home .foc-dock {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.foc-launcher:focus-visible,
+.foc-whisper:focus-visible,
+.foc-whisper-dismiss:focus-visible {
+  outline: 2px solid var(--foc-pink);
+  outline-offset: 3px;
 }
 
 .foc-ring-track {
   position: absolute;
-  inset: 2px;
+  inset: -4px;
   border-radius: 50%;
-  border: 1.5px solid rgba(250, 24, 150, 0.16);
+  border: 2px solid rgba(253, 214, 232, 0.95);
+  box-shadow: 0 0 0 1px rgba(250, 24, 150, 0.12);
   pointer-events: none;
 }
 
 .foc-ring-spin {
   position: absolute;
-  inset: 2px;
+  inset: -4px;
   border-radius: 50%;
-  border: 1.5px solid transparent;
+  border: 2px solid transparent;
   border-top-color: var(--foc-pink);
-  border-right-color: rgba(250, 24, 150, 0.45);
+  border-right-color: rgba(250, 24, 150, 0.42);
   animation: foc-spin 3.8s linear infinite;
   pointer-events: none;
 }
@@ -591,43 +666,45 @@ body.foc-home .foc-dock {
 @keyframes foc-spin { to { transform: rotate(360deg); } }
 
 .foc-av-circle {
-  width: 40px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   background: #FA1896;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(250, 24, 150, 0.34);
+  box-shadow: 0 8px 20px rgba(250, 24, 150, 0.32);
   display: block;
 }
 
 .foc-typing-cap {
   position: absolute;
-  top: 2px;
-  right: 0;
-  background: var(--foc-white);
+  top: -5px;
+  right: -7px;
+  background: #FFFFFF;
   border-radius: 999px;
-  padding: 3px 5px;
+  padding: 4px 6px;
   display: inline-flex;
   align-items: center;
-  gap: 2.5px;
-  box-shadow: 0 2px 8px rgba(27, 34, 64, 0.18), 0 0 0 1px rgba(27, 34, 64, 0.06);
+  gap: 3px;
+  border: 1px solid rgba(27, 34, 64, 0.08);
+  box-shadow: 0 3px 10px rgba(27, 34, 64, 0.14);
   pointer-events: none;
+  z-index: 2;
 }
 
 .foc-typing-cap span {
-  width: 3.5px;
-  height: 3.5px;
+  width: 4.5px;
+  height: 4.5px;
   border-radius: 50%;
-  background: var(--foc-pink);
-  animation: foc-dot 1.4s ease-in-out infinite;
+  background: #FA1896;
+  animation: foc-dot 1.15s ease-in-out infinite;
 }
 
-.foc-typing-cap span:nth-child(2) { animation-delay: 0.2s; }
-.foc-typing-cap span:nth-child(3) { animation-delay: 0.4s; }
+.foc-typing-cap span:nth-child(2) { animation-delay: 0.16s; }
+.foc-typing-cap span:nth-child(3) { animation-delay: 0.32s; }
 
 @keyframes foc-dot {
-  0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
-  40% { opacity: 1; transform: translateY(-1.5px); }
+  0%, 70%, 100% { opacity: 0.32; transform: translateY(0); }
+  35% { opacity: 1; transform: translateY(-2.5px); }
 }
 
 .foc-status {
@@ -788,4 +865,6 @@ body.foc-mcta-on .foc-mob-dock {
   .foc-mob-dot,
   .foc-panel,
   .foc-mob-card { animation: none !important; }
+  .foc-whisper,
+  .foc-whisper-wrap { transition: none; }
 }

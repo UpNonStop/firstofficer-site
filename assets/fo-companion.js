@@ -30,6 +30,15 @@
     scrollCtx: null,
     section: ""
   };
+  var whisperCtl = {
+    timer: null,
+    hovering: false,
+    dismissed: false,
+    order: [],
+    idx: 0,
+    holdMs: 5000,
+    gapMs: 2800
+  };
 
   function assetBase() {
     var scripts = document.querySelectorAll('script[src*="fo-companion.js"]');
@@ -97,7 +106,7 @@
       '<button type="button" class="foc-launcher" data-foc-open aria-label="Open First Officer Companion">' +
         '<span class="foc-ring-track"></span>' +
         '<span class="foc-ring-spin"></span>' +
-        '<span class="foc-av-circle"><img src="' + esc(avatarSrc()) + '" alt="First Officer" width="40" height="40"></span>' +
+        '<span class="foc-av-circle"><img src="' + esc(avatarSrc()) + '" alt="First Officer" width="56" height="56"></span>' +
         '<span class="foc-typing-cap" aria-hidden="true"><span></span><span></span><span></span></span>' +
       "</button>"
     );
@@ -106,6 +115,129 @@
   function activeContext() {
     if (page && page.id === "home" && state.scrollCtx) return state.scrollCtx;
     return { pill: page.contextPill, whisper: page.whisper };
+  }
+
+  function whispersDismissed() {
+    try { return sessionStorage.getItem("fo-companion-whispers") === "off"; } catch (e) { return false; }
+  }
+
+  function markWhispersOff() {
+    whisperCtl.dismissed = true;
+    try { sessionStorage.setItem("fo-companion-whispers", "off"); } catch (e) {}
+  }
+
+  function shuffleList(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  function whisperPool() {
+    var seen = {};
+    var out = [];
+    function add(line) {
+      var text = String(line || "").replace(/[→←]/g, "").replace(/\s+/g, " ").trim();
+      if (!text || seen[text]) return;
+      seen[text] = true;
+      out.push(text);
+    }
+    (page && page.whispers ? page.whispers : []).forEach(add);
+    if (page && page.whisper) add(page.whisper);
+    var ctx = page ? activeContext() : null;
+    if (ctx && ctx.whisper) add(ctx.whisper);
+    return out.slice(0, 6);
+  }
+
+  function currentWhisperText() {
+    if (!whisperCtl.order.length) whisperCtl.order = shuffleList(whisperPool());
+    if (!whisperCtl.order.length) return (page && page.whisper) || "Ask First Officer";
+    return whisperCtl.order[whisperCtl.idx % whisperCtl.order.length];
+  }
+
+  function stopWhisperLoop() {
+    if (whisperCtl.timer) {
+      clearTimeout(whisperCtl.timer);
+      whisperCtl.timer = null;
+    }
+  }
+
+  function setWhisperVisible(on) {
+    var bubble = document.querySelector(".foc-whisper");
+    var wrap = document.querySelector(".foc-whisper-wrap");
+    if (!bubble) return;
+    bubble.classList.toggle("is-in", !!on);
+    if (wrap) wrap.classList.toggle("is-in", !!on);
+    bubble.setAttribute("aria-hidden", on ? "false" : "true");
+    if (wrap) wrap.setAttribute("aria-hidden", on ? "false" : "true");
+  }
+
+  function paintWhisperText() {
+    var el = document.querySelector(".foc-whisper-text");
+    if (el) el.textContent = currentWhisperText();
+  }
+
+  function scheduleWhisper(fn, ms) {
+    stopWhisperLoop();
+    whisperCtl.timer = setTimeout(fn, ms);
+  }
+
+  function runWhisperCycle() {
+    if (!isDesktop() || state.open || whisperCtl.dismissed || whispersDismissed()) {
+      stopWhisperLoop();
+      setWhisperVisible(false);
+      return;
+    }
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    paintWhisperText();
+    setWhisperVisible(true);
+    scheduleWhisper(function fadeOut() {
+      if (whisperCtl.hovering) {
+        scheduleWhisper(fadeOut, 400);
+        return;
+      }
+      setWhisperVisible(false);
+      scheduleWhisper(function nextIn() {
+        whisperCtl.idx += 1;
+        if (whisperCtl.idx >= whisperCtl.order.length) {
+          whisperCtl.order = shuffleList(whisperPool());
+          whisperCtl.idx = 0;
+        }
+        runWhisperCycle();
+      }, reduce ? 400 : whisperCtl.gapMs);
+    }, reduce ? 5200 : whisperCtl.holdMs);
+  }
+
+  function startWhisperLoop() {
+    stopWhisperLoop();
+    whisperCtl.dismissed = whispersDismissed();
+    whisperCtl.hovering = false;
+    whisperCtl.order = shuffleList(whisperPool());
+    whisperCtl.idx = 0;
+    whisperCtl.holdMs = 4500 + Math.round(Math.random() * 1000);
+    whisperCtl.gapMs = 2500 + Math.round(Math.random() * 500);
+    if (!isDesktop() || state.open || whisperCtl.dismissed) {
+      setWhisperVisible(false);
+      return;
+    }
+    scheduleWhisper(runWhisperCycle, 700);
+  }
+
+  function whisperHtml() {
+    if (whisperCtl.dismissed || whispersDismissed()) return "";
+    return (
+      '<div class="foc-whisper-wrap" data-foc-whisper>' +
+        '<button type="button" class="foc-whisper" data-foc-open aria-label="Open First Officer Companion">' +
+          '<span class="foc-whisper-text">' + esc(currentWhisperText()) + "</span>" +
+          '<span class="foc-whisper-tail" aria-hidden="true"></span>' +
+        "</button>" +
+        '<button type="button" class="foc-whisper-dismiss" data-foc-whisper-dismiss aria-label="Hide these prompts">×</button>' +
+      "</div>"
+    );
   }
 
   function linkOf(item) {
@@ -444,10 +576,7 @@
       dock =
         '<div class="foc-dock" data-foc-dock>' +
           '<div class="foc-min-row">' +
-            '<button type="button" class="foc-whisper" data-foc-open>' +
-              '<span class="foc-whisper-dot"></span>' +
-              "<span>" + esc(ctx.whisper) + "</span>" +
-            "</button>" +
+            whisperHtml() +
             launcherHtml() +
           "</div>" +
         "</div>";
@@ -512,7 +641,8 @@
     }
     root.innerHTML = dock;
     bind(root);
-    syncHomeRail();
+    if (!state.open) startWhisperLoop();
+    else stopWhisperLoop();
     if (scrollBottom) {
       var b = root.querySelector("[data-foc-body]");
       if (b) b.scrollTop = b.scrollHeight;
@@ -616,13 +746,32 @@
 
   function bind(root) {
     root.querySelectorAll("[data-foc-open]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
+        if (e.target && e.target.closest && e.target.closest("[data-foc-whisper-dismiss]")) return;
         state.open = true;
+        stopWhisperLoop();
         render(false);
         var inp = document.querySelector("[data-foc-input]");
         if (inp && isDesktop()) setTimeout(function () { inp.focus(); }, 40);
       });
     });
+    var whisper = root.querySelector("[data-foc-whisper]");
+    if (whisper) {
+      whisper.addEventListener("mouseenter", function () { whisperCtl.hovering = true; });
+      whisper.addEventListener("mouseleave", function () { whisperCtl.hovering = false; });
+      whisper.addEventListener("focusin", function () { whisperCtl.hovering = true; });
+      whisper.addEventListener("focusout", function () { whisperCtl.hovering = false; });
+    }
+    var dismiss = root.querySelector("[data-foc-whisper-dismiss]");
+    if (dismiss) {
+      dismiss.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        markWhispersOff();
+        stopWhisperLoop();
+        render(false);
+      });
+    }
     var closeBtn = root.querySelector("[data-foc-close]");
     if (closeBtn) closeBtn.addEventListener("click", function () {
       state.open = false;
@@ -690,24 +839,11 @@
       state.scrollCtx = current === "top" ? null : next;
       var badge = document.querySelector("[data-foc-ctx] span:last-child");
       if (badge) badge.textContent = state.scrollCtx ? state.scrollCtx.pill : page.contextPill;
-      var wh = document.querySelector(".foc-whisper span:last-child");
-      if (wh) wh.textContent = state.scrollCtx ? state.scrollCtx.whisper : page.whisper;
+      if (!state.open && isDesktop()) {
+        whisperCtl.order = shuffleList(whisperPool());
+        whisperCtl.idx = 0;
+      }
     }
-  }
-
-  function syncHomeRail() {
-    if (!isDesktop() || !document.body.classList.contains("foc-home")) return;
-    var dock = document.querySelector(".foc-dock");
-    if (!dock) return;
-    var railLeft = Infinity;
-    document.querySelectorAll(".ln-node").forEach(function (node) {
-      var r = node.getBoundingClientRect();
-      if (r.width < 8 || r.bottom < 0 || r.top > window.innerHeight) return;
-      if (r.left > window.innerWidth * 0.68) railLeft = Math.min(railLeft, r.left);
-    });
-    var inset = 168;
-    if (railLeft < Infinity) inset = Math.max(168, Math.round(window.innerWidth - railLeft + 18));
-    dock.style.right = inset + "px";
   }
 
   function measureHeader() {
@@ -773,13 +909,11 @@
     window.addEventListener("scroll", function () {
       updateHomeScroll();
       syncMobileChrome();
-      syncHomeRail();
       measureHeader();
     }, { passive: true });
     window.addEventListener("resize", function () {
       measureHeader();
       render(false);
-      syncHomeRail();
     });
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", syncMobileChrome);
@@ -787,7 +921,6 @@
     }
     updateHomeScroll();
     syncMobileChrome();
-    syncHomeRail();
 
     window.FOCompanion = {
       open: function () { state.open = true; render(false); },
