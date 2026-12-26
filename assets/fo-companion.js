@@ -8,6 +8,8 @@
   var COMPANION_ALLOW_BANK_NAMES = false;
   var HYATT_TRANSFER_NOTE = "Some bank points move to World of Hyatt. The rate can depend on the card, so check it before you move anything.";
   var DISCLOSURE = "Answers are automated. Typed questions are sent to be answered.";
+  var COMPLIANCE_COPY = "This companion and First Officer answers are for educational purposes only. First Officer is an independent UpNonStop LLC desk, not financial, credit, tax, or legal advice. We are not affiliated with or endorsed by any bank, airline, or hotel program. Figures are estimates. Program rules and award space change without notice, with no guaranteed approvals, returns, or seats. Do not share card numbers, passwords, or personal account details. Typed questions are sent to be answered.";
+  var COMPLIANCE_COPY_MOBILE = "Educational only. Independent UpNonStop LLC desk. Not financial, credit, tax, or legal advice. Not affiliated with or endorsed by any bank, airline, or hotel program. Figures are estimates. Rules and award space change without notice. No guaranteed approvals, returns, or seats. Do not share card numbers, passwords, or account details. Typed questions are sent to be answered.";
 
   var ICONS = {
     calc: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>',
@@ -23,12 +25,27 @@
   var manifest = null;
   var page = null;
   var pagePath = "";
+  var CORNER_KEY = "fo-companion-corner";
+  var CORNERS = { br: 1, bl: 1, tr: 1, tl: 1 };
+  var DRAG_THRESHOLD = 6;
   var state = {
     open: false,
     turns: [],
     busy: false,
     scrollCtx: null,
-    section: ""
+    section: "",
+    askSeq: 0,
+    corner: "br"
+  };
+  var dragCtl = {
+    active: false,
+    moved: false,
+    suppressClick: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    origLeft: 0,
+    origTop: 0
   };
   var whisperCtl = {
     timer: null,
@@ -106,7 +123,7 @@
       '<button type="button" class="foc-launcher" data-foc-open aria-label="Open First Officer Companion">' +
         '<span class="foc-ring-track"></span>' +
         '<span class="foc-ring-spin"></span>' +
-        '<span class="foc-av-circle"><img src="' + esc(avatarSrc()) + '" alt="First Officer" width="56" height="56"></span>' +
+        '<span class="foc-av-circle"><img src="' + esc(avatarSrc()) + '" alt="First Officer" width="64" height="64"></span>' +
         '<span class="foc-typing-cap" aria-hidden="true"><span></span><span></span><span></span></span>' +
       "</button>"
     );
@@ -225,6 +242,72 @@
       return;
     }
     scheduleWhisper(runWhisperCycle, 700);
+  }
+
+  function readCorner() {
+    try {
+      var saved = localStorage.getItem(CORNER_KEY);
+      if (saved && CORNERS[saved]) return saved;
+    } catch (e) {}
+    return "br";
+  }
+
+  function saveCorner(corner) {
+    state.corner = CORNERS[corner] ? corner : "br";
+    try { localStorage.setItem(CORNER_KEY, state.corner); } catch (e) {}
+  }
+
+  function headerOffset() {
+    var raw = getComputedStyle(document.documentElement).getPropertyValue("--foc-header");
+    var n = parseFloat(raw);
+    return isNaN(n) ? 120 : n;
+  }
+
+  function cornerPoint(corner) {
+    var pad = 16;
+    var size = 44;
+    var top = headerOffset() + 12;
+    var right = window.innerWidth - pad - size / 2;
+    var left = pad + size / 2;
+    var bottom = window.innerHeight - pad - size / 2;
+    if (corner === "bl") return { x: left, y: bottom };
+    if (corner === "tr") return { x: right, y: top + size / 2 };
+    if (corner === "tl") return { x: left, y: top + size / 2 };
+    return { x: right, y: bottom };
+  }
+
+  function nearestCorner(cx, cy) {
+    var best = "br";
+    var bestD = Infinity;
+    ["br", "bl", "tr", "tl"].forEach(function (corner) {
+      var p = cornerPoint(corner);
+      var d = (p.x - cx) * (p.x - cx) + (p.y - cy) * (p.y - cy);
+      if (d < bestD) {
+        bestD = d;
+        best = corner;
+      }
+    });
+    return best;
+  }
+
+  function applyDockCorner(dock) {
+    if (!dock || !isDesktop()) return;
+    dock.setAttribute("data-foc-corner", state.corner || "br");
+    dock.classList.remove("is-dragging");
+    dock.style.left = "";
+    dock.style.top = "";
+    dock.style.right = "";
+    dock.style.bottom = "";
+  }
+
+  function resetTopics() {
+    state.askSeq += 1;
+    state.turns = [];
+    state.busy = false;
+    state.open = true;
+    render(false);
+    var body = document.querySelector("[data-foc-body], .foc-mob-body");
+    if (body) body.scrollTop = 0;
   }
 
   function whisperHtml() {
@@ -525,6 +608,19 @@
     });
   }
 
+  function complianceHref() {
+    return assetBase() + "disclaimer.html";
+  }
+
+  function complianceNoticeHtml(mobile) {
+    var copy = mobile ? COMPLIANCE_COPY_MOBILE : COMPLIANCE_COPY;
+    return (
+      '<aside class="foc-compliance' + (mobile ? " foc-mob-compliance" : "") + '" data-foc-compliance role="note">' +
+        "<p>" + esc(copy) + ' <a href="' + esc(complianceHref()) + '">Important information</a></p>' +
+      "</aside>"
+    );
+  }
+
   function promptButtons(mobile) {
     return (page.questions || []).map(function (item) {
       var label = mobile ? (item.shortQ || item.q) : item.q;
@@ -574,7 +670,7 @@
     var dock;
     if (!state.open) {
       dock =
-        '<div class="foc-dock" data-foc-dock>' +
+        '<div class="foc-dock" data-foc-dock data-foc-corner="' + esc(state.corner || "br") + '">' +
           '<div class="foc-min-row">' +
             whisperHtml() +
             launcherHtml() +
@@ -584,6 +680,7 @@
       var bodyHtml;
       if (!state.turns.length) {
         bodyHtml =
+          complianceNoticeHtml(false) +
           '<p class="foc-opener">' + esc(page.opener) + "</p>" +
           '<div class="foc-section-label">Popular on this page</div>' +
           '<div class="foc-prompts">' + promptButtons(false) + "</div>";
@@ -608,12 +705,12 @@
             "</button>"
           );
         }).join("");
-        bodyHtml = turnsHtml +
+        bodyHtml = complianceNoticeHtml(false) + turnsHtml +
           (state.busy ? '<p class="foc-status">Checking the desk…</p>' : "") +
           '<div class="foc-more"><div class="foc-section-label" style="margin:0 0 2px;">Keep exploring</div>' + moreHtml + "</div>";
       }
       dock =
-        '<div class="foc-dock" data-foc-dock>' +
+        '<div class="foc-dock" data-foc-dock data-foc-corner="' + esc(state.corner || "br") + '">' +
           '<section class="foc-panel" data-advisor-surface aria-label="First Officer Companion">' +
             '<header class="foc-head">' +
               '<div class="foc-head-id">' +
@@ -641,11 +738,16 @@
     }
     root.innerHTML = dock;
     bind(root);
+    applyDockCorner(root.querySelector("[data-foc-dock]"));
     if (!state.open) startWhisperLoop();
     else stopWhisperLoop();
     if (scrollBottom) {
       var b = root.querySelector("[data-foc-body]");
-      if (b) b.scrollTop = b.scrollHeight;
+      if (b) {
+        /* Keep the opening compliance notice in view on the first answer. */
+        if (state.turns.length <= 1) b.scrollTop = 0;
+        else b.scrollTop = b.scrollHeight;
+      }
     }
   }
 
@@ -660,9 +762,10 @@
     } else {
       var bodyHtml;
       if (!active) {
-        bodyHtml = '<div class="foc-mob-prompts">' + promptButtons(true) + "</div>";
+        bodyHtml = complianceNoticeHtml(true) + '<div class="foc-mob-prompts">' + promptButtons(true) + "</div>";
       } else {
         bodyHtml =
+          complianceNoticeHtml(true) +
           '<p class="foc-mob-answer">' + sanitizeAnswer(active.shortAnswer || active.answer) + "</p>" +
           linkCard(active, true) +
           (state.busy ? '<p class="foc-status">Checking the desk…</p>' : "");
@@ -738,8 +841,11 @@
     }
     state.busy = true;
     state.open = true;
+    state.askSeq += 1;
+    var seq = state.askSeq;
     render(true);
     askLive(q).then(function (result) {
+      if (seq !== state.askSeq) return;
       pushTurn(result, true);
     });
   }
@@ -748,6 +854,11 @@
     root.querySelectorAll("[data-foc-open]").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
         if (e.target && e.target.closest && e.target.closest("[data-foc-whisper-dismiss]")) return;
+        if (dragCtl.suppressClick) {
+          dragCtl.suppressClick = false;
+          e.preventDefault();
+          return;
+        }
         state.open = true;
         stopWhisperLoop();
         render(false);
@@ -755,6 +866,8 @@
         if (inp && isDesktop()) setTimeout(function () { inp.focus(); }, 40);
       });
     });
+    var launcher = root.querySelector(".foc-launcher");
+    if (launcher && isDesktop()) bindLauncherDrag(launcher);
     var whisper = root.querySelector("[data-foc-whisper]");
     if (whisper) {
       whisper.addEventListener("mouseenter", function () { whisperCtl.hovering = true; });
@@ -778,10 +891,10 @@
       render(false);
     });
     var topics = root.querySelector("[data-foc-topics]");
-    if (topics) topics.addEventListener("click", function () {
-      state.turns = [];
-      state.busy = false;
-      render(false);
+    if (topics) topics.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      resetTopics();
     });
     var back = root.querySelector("[data-foc-back]");
     if (back) back.addEventListener("click", function () {
@@ -885,6 +998,7 @@
     }
     document.body.classList.toggle("foc-mcta-on", shown);
     document.body.classList.toggle("foc-companion-open", !!state.open && isMobile());
+    document.body.classList.toggle("foc-companion-answer", !!state.open && isMobile() && state.turns.length > 0);
     if (shown) {
       document.documentElement.style.setProperty("--foc-mcta-h", Math.max(64, ctaH) + "px");
     } else {
@@ -897,8 +1011,68 @@
     else dock.style.bottom = "";
   }
 
+  function bindLauncherDrag(launcher) {
+    launcher.addEventListener("pointerdown", function (e) {
+      if (!isDesktop() || e.button) return;
+      var dock = document.querySelector("[data-foc-dock]");
+      if (!dock) return;
+      var rect = dock.getBoundingClientRect();
+      dragCtl.active = true;
+      dragCtl.moved = false;
+      dragCtl.pointerId = e.pointerId;
+      dragCtl.startX = e.clientX;
+      dragCtl.startY = e.clientY;
+      dragCtl.origLeft = rect.left;
+      dragCtl.origTop = rect.top;
+      try { launcher.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    launcher.addEventListener("pointermove", function (e) {
+      if (!dragCtl.active || e.pointerId !== dragCtl.pointerId) return;
+      var dx = e.clientX - dragCtl.startX;
+      var dy = e.clientY - dragCtl.startY;
+      if (!dragCtl.moved && (dx * dx + dy * dy) < DRAG_THRESHOLD * DRAG_THRESHOLD) return;
+      dragCtl.moved = true;
+      var dock = document.querySelector("[data-foc-dock]");
+      if (!dock) return;
+      stopWhisperLoop();
+      setWhisperVisible(false);
+      dock.classList.add("is-dragging");
+      document.body.classList.add("foc-launcher-dragging");
+      var nextLeft = dragCtl.origLeft + dx;
+      var nextTop = dragCtl.origTop + dy;
+      var maxLeft = Math.max(8, window.innerWidth - dock.offsetWidth - 8);
+      var maxTop = Math.max(8, window.innerHeight - dock.offsetHeight - 8);
+      dock.style.left = Math.min(maxLeft, Math.max(8, nextLeft)) + "px";
+      dock.style.top = Math.min(maxTop, Math.max(8, nextTop)) + "px";
+      dock.style.right = "auto";
+      dock.style.bottom = "auto";
+    });
+    function endDrag(e) {
+      if (!dragCtl.active || (e && e.pointerId !== dragCtl.pointerId)) return;
+      var moved = dragCtl.moved;
+      dragCtl.active = false;
+      dragCtl.moved = false;
+      dragCtl.pointerId = null;
+      document.body.classList.remove("foc-launcher-dragging");
+      var dock = document.querySelector("[data-foc-dock]");
+      if (!dock) return;
+      if (!moved) {
+        applyDockCorner(dock);
+        return;
+      }
+      dragCtl.suppressClick = true;
+      var launcherBox = launcher.getBoundingClientRect();
+      saveCorner(nearestCorner(launcherBox.left + launcherBox.width / 2, launcherBox.top + launcherBox.height / 2));
+      applyDockCorner(dock);
+      startWhisperLoop();
+    }
+    launcher.addEventListener("pointerup", endDrag);
+    launcher.addEventListener("pointercancel", endDrag);
+  }
+
   function mount() {
     if (document.getElementById("fo-companion-root")) return;
+    state.corner = readCorner();
     var root = document.createElement("div");
     root.id = "fo-companion-root";
     document.body.appendChild(root);
