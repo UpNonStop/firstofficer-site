@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "about": "Program news for the ticker, one line per program per day, kept 21 days. A line whose end date is still ahead stays until that date. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
   "10": {
