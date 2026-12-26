@@ -291,8 +291,31 @@
     });
   }
 
+  var PHOTO_POOL = ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24'];
+
+  function assignPhotos(list) {
+    var cols = window.innerWidth >= 1100 ? 3 : window.innerWidth >= 760 ? 2 : 1;
+    var used = [];
+    return list.map(function (e, i) {
+      var pick = e.photo || PHOTO_POOL[i % PHOTO_POOL.length];
+      var left = i % cols !== 0 ? used[i - 1] : '';
+      var above = i >= cols ? used[i - cols] : '';
+      if (pick === left || pick === above) {
+        for (var n = 0; n < PHOTO_POOL.length; n++) {
+          var cand = PHOTO_POOL[(i + n) % PHOTO_POOL.length];
+          if (cand !== left && cand !== above) { pick = cand; break; }
+        }
+      }
+      used[i] = pick;
+      var copy = {};
+      for (var k in e) copy[k] = e[k];
+      copy.photo = pick;
+      return copy;
+    });
+  }
+
   function cardHtml(e) {
-    var img = e.photo ? '<img class="rd-card-photo" src="' + photoUrl(e.photo) + '" alt="' + esc(e.dest) + ', sunlit destination photograph" width="640" height="360" loading="lazy" decoding="async">' : '';
+    var img = e.photo ? '<img class="rd-card-photo" src="' + photoUrl(e.photo) + '" alt="Sunlit destination photograph" width="640" height="360" loading="lazy" decoding="async">' : '';
     var stub = e.cabin.split(',')[0];
     return '<button type="button" class="rd-card" data-id="' + esc(e.id) + '">' +
       '<span class="rd-card-l">' + img +
@@ -311,7 +334,7 @@
     var empty = $('#rd-empty');
     if (count) count.textContent = list.length + ' of ' + DATA.quarterlyTotal + ' receipts, est.';
     if (!grid) return;
-    var slice = list.slice(0, state.shown);
+    var slice = assignPhotos(list.slice(0, state.shown));
     grid.innerHTML = slice.map(cardHtml).join('');
     if (empty) empty.hidden = list.length > 0;
     if (more) more.hidden = state.shown >= list.length;
