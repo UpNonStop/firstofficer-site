@@ -8,8 +8,9 @@
   var COMPANION_ALLOW_BANK_NAMES = false;
   var HYATT_TRANSFER_NOTE = "Some bank points move to World of Hyatt. The rate can depend on the card, so check it before you move anything.";
   var DISCLOSURE = "Answers are automated. Typed questions are sent to be answered.";
-  var COMPLIANCE_COPY = "This companion and First Officer answers are for educational purposes only. First Officer is an independent UpNonStop LLC desk, not financial, credit, tax, or legal advice. We are not affiliated with or endorsed by any bank, airline, or hotel program. Figures are estimates. Program rules and award space change without notice, with no guaranteed approvals, returns, or seats. Do not share card numbers, passwords, or personal account details. Typed questions are sent to be answered.";
-  var COMPLIANCE_COPY_MOBILE = "Educational only. Independent UpNonStop LLC desk. Not financial, credit, tax, or legal advice. Not affiliated with or endorsed by any bank, airline, or hotel program. Figures are estimates. Rules and award space change without notice. No guaranteed approvals, returns, or seats. Do not share card numbers, passwords, or account details. Typed questions are sent to be answered.";
+  var COMPLIANCE_COPY = "Before we start, a quick note: I'm an automated educational tool from First Officer by UpNonStop, not financial, credit, tax, or legal advice, and independent of any bank, airline, or hotel program. Figures are estimates, rules and award space can change with no guarantees, and please keep card numbers, passwords, and personal account details out of chat.";
+  var COMPLIANCE_COPY_MOBILE = "Before we start: I'm an automated educational tool from First Officer, not financial, credit, tax, or legal advice, independent of banks, airlines, and hotels, with no guarantees.";
+  var COMPLIANCE_COPY_MOBILE_MORE = "Figures are estimates, rules and award space can shift, and please keep card numbers, passwords, and account details out of chat.";
 
   var ICONS = {
     calc: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>',
@@ -35,7 +36,8 @@
     scrollCtx: null,
     section: "",
     askSeq: 0,
-    corner: "br"
+    corner: "br",
+    complianceOpen: false
   };
   var dragCtl = {
     active: false,
@@ -123,7 +125,7 @@
       '<button type="button" class="foc-launcher" data-foc-open aria-label="Open First Officer Companion">' +
         '<span class="foc-ring-track"></span>' +
         '<span class="foc-ring-spin"></span>' +
-        '<span class="foc-av-circle"><img src="' + esc(avatarSrc()) + '" alt="First Officer" width="64" height="64"></span>' +
+        '<span class="foc-av-circle"><img src="' + esc(avatarSrc()) + '" alt="First Officer" width="44" height="44"></span>' +
         '<span class="foc-typing-cap" aria-hidden="true"><span></span><span></span><span></span></span>' +
       "</button>"
     );
@@ -612,11 +614,35 @@
     return assetBase() + "disclaimer.html";
   }
 
+  function complianceIconHtml() {
+    return '<span class="foc-compliance-ico" aria-hidden="true">' + ICONS.shield + "</span>";
+  }
+
   function complianceNoticeHtml(mobile) {
-    var copy = mobile ? COMPLIANCE_COPY_MOBILE : COMPLIANCE_COPY;
+    var href = esc(complianceHref());
+    if (mobile) {
+      var open = !!state.complianceOpen;
+      return (
+        '<aside class="foc-compliance foc-mob-compliance' + (open ? " is-open" : "") + '" data-foc-compliance role="note">' +
+          '<div class="foc-compliance-copy">' +
+            "<p>" + esc(COMPLIANCE_COPY_MOBILE) +
+              ' <button type="button" class="foc-compliance-more" data-foc-compliance-more aria-expanded="' + (open ? "true" : "false") + '">' +
+                (open ? "Less" : "Details") +
+              "</button>" +
+            "</p>" +
+            '<div class="foc-mob-compliance-rest">' +
+              "<p>" + esc(COMPLIANCE_COPY_MOBILE_MORE) + ' <a href="' + href + '">Important information</a></p>' +
+            "</div>" +
+          "</div>" +
+        "</aside>"
+      );
+    }
     return (
-      '<aside class="foc-compliance' + (mobile ? " foc-mob-compliance" : "") + '" data-foc-compliance role="note">' +
-        "<p>" + esc(copy) + ' <a href="' + esc(complianceHref()) + '">Important information</a></p>' +
+      '<aside class="foc-compliance" data-foc-compliance role="note">' +
+        complianceIconHtml() +
+        '<div class="foc-compliance-copy">' +
+          "<p>" + esc(COMPLIANCE_COPY) + ' <a href="' + href + '">Important information</a></p>' +
+        "</div>" +
       "</aside>"
     );
   }
@@ -930,6 +956,17 @@
         if (!val) return;
         if (inp) inp.value = "";
         handleQuestion(val, false);
+      });
+    }
+    var more = root.querySelector("[data-foc-compliance-more]");
+    if (more) {
+      more.addEventListener("click", function (e) {
+        e.preventDefault();
+        state.complianceOpen = !state.complianceOpen;
+        var note = root.querySelector("[data-foc-compliance]");
+        if (note) note.classList.toggle("is-open", state.complianceOpen);
+        more.setAttribute("aria-expanded", state.complianceOpen ? "true" : "false");
+        more.textContent = state.complianceOpen ? "Less" : "Details";
       });
     }
   }
