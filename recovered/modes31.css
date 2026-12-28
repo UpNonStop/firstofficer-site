@@ -291,7 +291,7 @@
 .modes .cs .by i,.modes .cs .nmb .ok{background:var(--pink);color:#fff}
 .modes .cs .goal .tr i{background:var(--pink)}
 .modes .celnav button{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(20,18,22,.16)}
-.modes .celnav button.on{background:var(--pink);color:#fff;box-shadow:none}
+.modes .celnav button.on{background:#B80F68;color:#fff;box-shadow:none}
 
 @media (max-width:760px){
  .mout{font-size:14.5px;margin:0 0 8px}
@@ -587,7 +587,7 @@ html{scroll-padding-top:16px}
  #top .mdesk{grid-row:8}
 }
 /* "from" and "to" between a today value and a desk value: smaller and dimmer, so the two values stand out */
-i.fo-ft.fo-ft.fo-ft{font-style:normal;font-size:.86em;font-weight:inherit;line-height:inherit;color:inherit;letter-spacing:inherit;opacity:.7}.tmf>b i.fo-ft.fo-ft.fo-ft,.pgx b i.fo-ft.fo-ft.fo-ft,[data-leo] i.fo-ft.fo-ft.fo-ft{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:max(12px,.3em);letter-spacing:0;opacity:.62}
+i.fo-ft.fo-ft.fo-ft{font-style:normal;font-size:.86em;font-weight:inherit;line-height:inherit;color:#107B49;letter-spacing:inherit;opacity:1}.tmf>b i.fo-ft.fo-ft.fo-ft,.pgx b i.fo-ft.fo-ft.fo-ft,[data-leo] i.fo-ft.fo-ft.fo-ft{font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:max(12px,.3em);letter-spacing:0;color:#107B49;opacity:1}
 /* "from X to Y" where the Nov 10 arrow removal left two numbers side by side (Ohad, Nov 11): the home "What the desk finds" block, every example, and Product's ten owner cards. The numbers keep their colors; "from" and "to" are small gray words. */
 .wnum i.wft{font-style:normal;font-size:14px;font-weight:600;letter-spacing:0;color:#6E6876}
 /* owner cards: three columns, three rows, so "from 1.2x", "to" and "3x" share one baseline even when a label wraps */

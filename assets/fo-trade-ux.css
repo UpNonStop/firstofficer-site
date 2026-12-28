@@ -54,7 +54,7 @@ body.pgi .tt{position:relative;display:flex;flex-direction:column;border-radius:
 body.pgi .tt .ttn{display:flex;align-items:center;gap:7px;font:700 14.5px/1.2 'DM Sans',system-ui,sans-serif;color:#141216}
 body.pgi .tt .ttn i{flex:none;font-size:17px;line-height:1;font-style:normal}
 body.pgi .tt .tth{display:block;margin-top:auto;padding-top:12px}
-body.pgi .tt .tth b{display:block;font:700 10.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#D4087A;margin-bottom:7px}
+body.pgi .tt .tth b{display:block;font:700 10.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#B80F68;margin-bottom:7px}
 body.pgi .tt .tth span{display:block;font:400 17px/1.15 'DM Serif Display',Georgia,serif;letter-spacing:-.1px;color:#141216}
 body.pgi .tt .tth span+span{margin-top:2px}
 body.pgi .tt:hover,body.pgi .tt:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 2px #FA1896,0 18px 32px -18px rgba(250,24,150,.55)}

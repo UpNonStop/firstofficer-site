@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--bfo
 .ln-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .ln-tile{position:absolute;top:0;left:0;will-change:transform}
 .ln-nodes{position:absolute;inset:0;z-index:3;pointer-events:none}
-.ln-node{position:absolute;min-width:30px;height:30px;padding:0 6px;transform:translate(-50%,-50%);border-radius:999px;background:#fff;border:1.5px solid #E2D7CC;display:grid;place-items:center;font:700 10.5px/1 var(--mono);color:#A9A4B4;box-shadow:0 4px 12px -6px rgba(27,34,64,.25);transition:background .45s ease,color .45s ease,border-color .45s ease,transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .45s ease}
+.ln-node{position:absolute;min-width:30px;height:30px;padding:0 6px;transform:translate(-50%,-50%);border-radius:999px;background:#fff;border:1.5px solid #E2D7CC;display:grid;place-items:center;font:700 10.5px/1 var(--mono);color:#5C5664;box-shadow:0 4px 12px -6px rgba(27,34,64,.25);transition:background .45s ease,color .45s ease,border-color .45s ease,transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .45s ease}
 .ln-node b{font-weight:700}
 .ln-node .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ln-node.on{background:var(--nc);border-color:var(--nc);color:#fff;transform:translate(-50%,-50%) scale(1.12);box-shadow:0 0 0 6px color-mix(in srgb,var(--nc) 16%,transparent),0 10px 22px -8px var(--nc)}
@@ -206,8 +206,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--bfo
 @keyframes spin{to{transform:rotate(360deg)}}
 .price{max-width:520px;margin:0 auto 64px;padding:26px 22px;border-radius:24px;background:#fff;box-shadow:var(--sh-2);text-align:left}
 .price .kick{margin-bottom:10px}
-.price h3{margin:0 0 10px;font:400 clamp(30px,8vw,42px)/1.05 var(--hfont)}
-.price h3 span{display:block;color:var(--pink)}
+.price h3,.price .price-h{margin:0 0 10px;font:400 clamp(30px,8vw,42px)/1.05 var(--hfont)}
+.price h3 span,.price .price-h span{display:block;color:var(--pink)}
 .price p{margin:0 0 10px;font-size:15.5px;color:var(--body)}
 .price .honest{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--hair);font-weight:600;color:var(--ink)}
 .close .hh{margin-left:auto;margin-right:auto}

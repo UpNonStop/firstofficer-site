@@ -1,0 +1,81 @@
+/* WCAG 2.1 AA: contrast, focus, skip target, reduced motion. Loaded on every public page. */
+:root{--fo-focus:#FA1896}
+
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--fo-focus);
+  outline-offset:3px
+}
+
+.skip:focus,.skip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Pink fills keep white text. Large bold labels on #FA1896 meet 3:1; smaller labels use the deeper pink. */
+html body .btn.pk,html body a.btn.pk,html body button.btn.pk,
+html body .tapp .ta-oc .btn.pk,html body .calc main .btn.pk{
+  background:#FA1896!important;
+  color:#fff!important;
+  font-size:19px!important;
+  font-weight:700!important
+}
+html body .btn.pk:hover,html body .btn.pk:focus-visible{color:#fff!important}
+html body .cq .mctas .btn.pk.btn,
+html body .cbtn .btn.pk.btn,
+html body .mctas .btn.pk.btn{
+  font-size:19px!important;
+  font-weight:700!important
+}
+
+/* WhatsApp green darkened so white labels pass AA without changing the green-button look. */
+html body .btn.wa,html body a.btn.wa,html body .pill.green,html body .ctab .btn.cr{
+  background:#0E7A3D!important;
+  color:#fff!important
+}
+html body .btn.wa:hover,html body .btn.wa:focus-visible,html body .pill.green:hover{
+  background:#0B6B32!important;
+  color:#fff!important
+}
+
+html body .btn.im,html body a.btn.im{
+  background:#0B5CAD;
+  color:#fff;
+  font-size:16px;
+  font-weight:700
+}
+
+html body .cb31 .chips .chip input:checked+span,
+html body .celnav button.on,
+html body .modes .celnav button.on{
+  background:#B80F68!important;
+  border-color:#B80F68!important;
+  color:#fff!important
+}
+
+html body .ta-oc:not(.on) .ta-chip{background:#B80F68;color:#fff}
+
+html body .ln-node{color:#5C5664}
+html body .ln-node.on{color:#fff}
+
+html body i.fo-ft.fo-ft.fo-ft,
+html body .pgx b i.fo-ft.fo-ft.fo-ft,
+html body .tmf>b i.fo-ft.fo-ft.fo-ft{
+  color:#107B49!important;
+  opacity:1!important
+}
+
+html body.tstory .cthen{color:#5C5664}
+
+html body .tt .tth b{color:#B80F68}
+
+html body .cv-in span{opacity:1;color:#4A4550}
+html body .cv.wa .cv-in{color:#3B4A54}
+html body .cv.im .cv-in{color:#4A4550}
+html body .cv.ap .cv-in{color:#4A4550}
+
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tick .tr,.dtrack,.ttrack,.ps-track,.pst-track{animation:none!important}
+}

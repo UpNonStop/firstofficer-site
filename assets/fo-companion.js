@@ -467,7 +467,7 @@
     if (whisperCtl.dismissed || whispersDismissed()) return "";
     return (
       '<div class="foc-whisper-wrap" data-foc-whisper>' +
-        '<button type="button" class="foc-whisper" data-foc-open aria-label="Open First Officer Companion">' +
+        '<button type="button" class="foc-whisper" data-foc-open">' +
           '<span class="foc-whisper-text">' + esc(currentWhisperText()) + "</span>" +
           '<span class="foc-whisper-tail" aria-hidden="true"></span>' +
         "</button>" +
@@ -963,7 +963,7 @@
       }
       dock =
         '<div class="foc-dock" data-foc-dock data-foc-corner="' + esc(state.corner || "br") + '">' +
-          '<section class="foc-panel' + motionClass() + '" data-advisor-surface aria-label="First Officer Companion">' +
+          '<section class="foc-panel' + motionClass() + '" data-advisor-surface role="dialog" aria-modal="false" aria-label="First Officer Companion">' +
             '<header class="foc-head">' +
               '<div class="foc-head-id">' +
                 '<span class="foc-head-avatar"><img src="' + esc(avatarSrc()) + '" alt="" width="34" height="34"></span>' +
@@ -981,7 +981,7 @@
             '<div class="foc-body" data-foc-body>' + bodyHtml + "</div>" +
             '<div class="foc-composer">' +
               '<form class="foc-form" data-foc-form>' +
-                '<input class="foc-input" type="text" data-foc-input placeholder="Ask First Officer anything..." autocomplete="off" maxlength="280" />' +
+                '<label class="foc-sr" for="foc-input">Ask First Officer a question</label><input id="foc-input" class="foc-input" type="text" data-foc-input placeholder="Ask First Officer anything..." autocomplete="off" maxlength="280" aria-label="Ask First Officer a question" />' +
                 '<button type="submit" class="foc-send"' + (state.busy ? " disabled" : "") + ">Ask</button>" +
               "</form>" +
               '<p class="foc-disclosure" data-foc-disclosure>' + esc(DISCLOSURE) + "</p>" +
@@ -1040,7 +1040,7 @@
           linkCard(active, true);
       }
       inner =
-        '<section class="foc-mob-card' + (answerView ? " is-answer" : "") + motionClass() + '" data-advisor-surface aria-label="First Officer Companion">' +
+        '<section class="foc-mob-card' + (answerView ? " is-answer" : "") + motionClass() + '" data-advisor-surface role="dialog" aria-modal="false" aria-label="First Officer Companion">' +
           '<header class="foc-mob-head">' +
             '<div class="foc-mob-id">' +
               '<span class="foc-mob-av"><img src="' + esc(avatarSrc()) + '" alt="" width="24" height="24"></span>' +
@@ -1057,7 +1057,7 @@
           '<div class="foc-mob-body">' + bodyHtml + "</div>" +
           '<div class="foc-mob-composer">' +
             '<form class="foc-mob-form" data-foc-form>' +
-              '<input class="foc-mob-input" type="text" data-foc-input placeholder="Ask First Officer..." autocomplete="off" maxlength="280" />' +
+              '<label class="foc-sr" for="foc-mob-input">Ask First Officer a question</label><input id="foc-mob-input" class="foc-mob-input" type="text" data-foc-input placeholder="Ask First Officer..." autocomplete="off" maxlength="280" aria-label="Ask First Officer a question" />' +
               '<button type="submit" class="foc-mob-send"' + (state.busy ? " disabled" : "") + ">Ask</button>" +
             "</form>" +
               '<p class="foc-disclosure foc-mob-disclosure" data-foc-disclosure>' + esc(DISCLOSURE) + "</p>" +
@@ -1470,10 +1470,18 @@
       setNoteOpen(false);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape" || !state.noteOpen) return;
-      setNoteOpen(false);
-      var pill = document.querySelector("[data-foc-note-toggle]");
-      if (pill) pill.focus({ preventScroll: true });
+      if (e.key !== "Escape") return;
+      if (state.noteOpen) {
+        setNoteOpen(false);
+        var pill = document.querySelector("[data-foc-note-toggle]");
+        if (pill) pill.focus({ preventScroll: true });
+        return;
+      }
+      if (!state.open) return;
+      state.open = false;
+      render(false);
+      var launch = document.querySelector("[data-foc-open], .foc-launcher");
+      if (launch) launch.focus({ preventScroll: true });
     });
     /* On a phone, step aside while the visitor types in the page's own form, then come back. */
     var asideTimer = null;
