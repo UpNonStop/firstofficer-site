@@ -250,9 +250,11 @@ html.inapp .handoff{display:none}
   .pv-note{margin-top:18px;font-size:12.5px;color:var(--ink2)}
 }
 </style>
-<link rel="stylesheet" href="assets/fo-type.css"></head>
+<link rel="stylesheet" href="assets/fo-type.css"><link rel="stylesheet" href="assets/fo-a11y.css"></head>
 <body>
+<a class="skip" href="#main-content" style="position:absolute;left:12px;top:-80px;z-index:1000;background:#141216;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700">Skip to main content</a>
 <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0">First Officer app</h1>
+<style>.skip:focus,.skip:focus-visible{top:12px}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="cvArm" x1="332" y1="0" x2="332" y2="524" gradientUnits="userSpaceOnUse">
   <stop offset="0" stop-color="#FD5CA1"/><stop offset="1" stop-color="#F94793"/></linearGradient>
@@ -302,7 +304,7 @@ html.inapp .handoff{display:none}
 <header class="top" id="top" hidden><svg class="mk" aria-hidden="true"><use href="#chev"/></svg><b>First Officer</b></header>
 <div class="greet" id="greet" hidden><h1 id="greet-h"></h1><p id="greet-s"></p></div>
 <nav class="tabs" id="tabs" aria-label="Your desk" hidden></nav>
-<main id="screen" aria-live="polite"></main></div>
+<main id="main-content" aria-live="polite"><span id="main" hidden></span></main></div>
 <script src="app.js"></script>
 <script src="assets/fo-type.js" defer></script></body>
 </html>

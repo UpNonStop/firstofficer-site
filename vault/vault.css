@@ -8,14 +8,15 @@
 @font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/DMSerifDisplay-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{--pink:#FA1896;--pinkd:#C30E6E;--blush:#FDEEF6;--cream:#FAF6EE;--box:#F3ECDF;--well:#EAE0CE;--chip:#F8F2E7;--rule:#D3C4A8;
-  --ink:#141216;--ink2:#4A4450;--mute:#857E8C;--good:#107B49;--good-bg:#DDF1E6;--bad:#A52323;--bad-bg:#F9DEDA;
+  --ink:#141216;--ink2:#4A4450;--mute:#6E6776;--good:#107B49;--good-bg:#DDF1E6;--bad:#A52323;--bad-bg:#F9DEDA;
   --serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;--navh:68px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--pinkd)}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:10px;z-index:400}
-.skip:focus{left:12px}
+.skip:focus,.skip:focus-visible{left:12px;outline:3px solid #fff;outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #FA1896;outline-offset:3px}
 [hidden]{display:none!important}
 
 /* the site's header, as fo-chrome.js draws it, with the brand alone */

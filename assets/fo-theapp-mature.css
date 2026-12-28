@@ -91,10 +91,10 @@
 .ta-chip{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:7px;background:var(--tbx-chip);box-shadow:inset 0 0 0 1px var(--tbx-line);color:#4A4550;white-space:nowrap}
 .ta-oc.on .ta-chip{background:#E5F8EC;box-shadow:none;color:#0E6B42}
 /* "Coming soon" is a pink message bubble with white words (Ohad, 2 Nov) */
-.ta-oc:not(.on) .ta-chip{background:#FA1896;box-shadow:none;color:#fff;border-radius:999px 999px 4px 999px;padding:7px 11px}
+.ta-oc:not(.on) .ta-chip{background:#B80F68;box-shadow:none;color:#fff;border-radius:999px 999px 4px 999px;padding:7px 11px}
 /* Texting opens a text to the desk, in iMessage blue (Ohad, 2 Nov: "should also link to jumpstart a text message") */
-.btn.im{background:#0A84FF;color:#fff;box-shadow:0 10px 24px -10px rgba(10,132,255,.6),inset 0 -2px 0 rgba(0,0,0,.12)}
-.btn.im:hover,.btn.im:focus-visible{background:#0071E3;color:#fff}
+.btn.im{background:#0B5CAD;color:#fff;box-shadow:0 10px 24px -10px rgba(11,92,173,.6),inset 0 -2px 0 rgba(0,0,0,.12)}
+.btn.im:hover,.btn.im:focus-visible{background:#094E94;color:#fff}
 .ta-oc .btn.im{justify-self:stretch;justify-content:center}
 /* Phones: the channel buttons keep the 19px site size; tighter sides fit one line from 414px, and a wrap reads as two even lines */
 @media (max-width:480px){.ta-oc{padding:20px}.ta-oc .btn{padding-left:12px;padding-right:12px;text-wrap-style:balance;text-align:center}.ta-oc .btn.im{gap:5px}}

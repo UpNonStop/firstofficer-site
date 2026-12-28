@@ -90,7 +90,7 @@
 .cv-q:focus-visible{outline:3px solid #FA1896;outline-offset:2px}
 .cv-q.pr{transform:scale(.95)}
 .cv-in{display:flex;align-items:center;gap:2.2cqi;height:9.4cqi;padding:0 1.2cqi 0 3.6cqi;border-radius:99px;font-size:3.9cqi}
-.cv-in span{flex:1;opacity:.55}
+.cv-in span{flex:1;opacity:1;color:#4A4550}
 .cv-in i{flex:none;width:7.2cqi;height:7.2cqi;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:4cqi;font-weight:800;color:#fff}
 .cv-hb{flex:none;height:5.8cqi;display:grid;place-items:center}
 .cv-hb::before{content:"";width:35%;height:1.4cqi;border-radius:1cqi;background:#141216;opacity:.85}

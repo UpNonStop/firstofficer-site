@@ -28,7 +28,7 @@ var SECT = { home:'var(--pink)', earn:'var(--green)', burn:'var(--red)',
 var SECT_INK = { home:'var(--pink-ink)', earn:'var(--green-ink)', burn:'var(--amber-ink)',
              'return':'var(--violet)', learn:'var(--blue-ink)' };
 
-var screenEl = document.getElementById('screen');
+var screenEl = document.getElementById('main-content') || document.getElementById('screen');
 var tabsEl   = document.getElementById('tabs');
 var ruleEl   = document.getElementById('rule');
 var STATE = null, NAME = '', TOKEN = '';

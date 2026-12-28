@@ -6,6 +6,9 @@ tools/*
 !tools/test_check_rules.py
 # the phone screenshot check runs on every pull request too
 !tools/check_shots.py
+# the accessibility checks run on every pull request too
+!tools/check_a11y.py
+!tools/a11y_axe.mjs
 hb-*.html
 # the desk chatter gate is committed: the daily feed task runs it
 !tools/desk_chatter.py

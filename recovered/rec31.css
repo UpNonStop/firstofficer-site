@@ -612,7 +612,7 @@ div.wc.mv > div.top > .mh5,div.wc.sc > div.top > .mh5,div.wc.sh > div.top > .mh5
 /* persona chip and small controls */
 .arc-head .who{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--pinkl),0 16px 30px -18px rgba(230,15,134,.45)}
 .who small{color:var(--mute)}
-.rail a.on,.mrail a.on,.celnav button.on,.ttabs button.on,.tgl.on{background:var(--pink);color:#fff}
+.rail a.on,.mrail a.on,.celnav button.on,.ttabs button.on,.tgl.on{background:#B80F68;color:#fff}
 .beat .bn i{background:var(--pinkl);color:var(--pinkd)}
 .ttabs button.on::after{background:rgba(255,255,255,.75)}
 .pillchips span{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--pinkl)}
@@ -758,7 +758,7 @@ body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 }
 
 /* ---------- WhatsApp CTA is green sitewide; the desk CTA is pink (design rule) ---------- */
-.btn.wa{background:#25D366;color:#fff;box-shadow:0 10px 24px -10px rgba(37,211,102,.6),inset 0 -2px 0 rgba(0,0,0,.1)}
+.btn.wa{background:#0E7A3D;color:#fff;box-shadow:0 10px 24px -10px rgba(14,122,61,.6),inset 0 -2px 0 rgba(0,0,0,.1)}
 .nav .btn.wa{margin-left:auto}
 .nav .nin>.btn+.btn{margin-left:0}
 @media(max-width:760px){.sheet .btn.wa{margin-top:auto}.sheet .btn.pk{margin-top:10px}}
@@ -768,7 +768,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 main:focus{outline:none}
 
 /* Oct 28: the closing panel's pair, white desk button and green text button; no brush on pink surfaces */
-.ctab .btn.cr{background:#25D366;color:#fff;box-shadow:0 14px 30px -14px rgba(0,60,20,.5)}
+.ctab .btn.cr{background:#0E7A3D;color:#fff;box-shadow:0 14px 30px -14px rgba(0,60,20,.5)}
 .ctab .btn.cr:hover{background:#1fb455}
 .onink .brush,.ctab .brush{background:none;padding:0;margin:0}
 
@@ -822,7 +822,7 @@ button,input,select,textarea{font-family:inherit}
 .proofcta b{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.05;display:block}
 .proofcta span{display:block;font-size:14px;color:var(--body);margin-top:4px}
 .proofcta .bt{display:grid;gap:10px}
-.proofcta .btn.wa{background:#25D366;color:#fff;box-shadow:0 10px 24px -10px rgba(37,211,102,.7),inset 0 -2px 0 rgba(0,0,0,.12)}
+.proofcta .btn.wa{background:#0E7A3D;color:#fff;box-shadow:0 10px 24px -10px rgba(14,122,61,.7),inset 0 -2px 0 rgba(0,0,0,.12)}
 @media(prefers-reduced-motion:reduce){.track{animation:none!important;width:auto}.cards[aria-hidden]{display:none}.cards{flex-wrap:wrap}}
 @media(min-width:761px){.proof{padding:84px 0 56px}.proofcta{grid-template-columns:1fr auto;align-items:center;padding:22px 26px}.proofcta .bt{display:flex;gap:12px}}
 @media(min-width:900px){.pillars{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.pil{height:540px;padding:14px 0 0;display:flex;flex-direction:column}.pil::after{content:'';position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(180deg,rgba(255,255,255,0),var(--t));pointer-events:none;z-index:2}.vp{position:relative;flex:1;overflow:hidden}.vp::before{content:'';position:absolute;left:0;right:0;top:0;height:28px;background:linear-gradient(180deg,var(--t),rgba(255,255,255,0));pointer-events:none;z-index:2}.pil-h{padding:0 14px 12px;flex-direction:column;align-items:flex-start;gap:4px}.pil-h i{position:absolute;right:14px;top:16px}.track{display:block;width:auto;animation:pu 32s linear infinite}.pil.r .track{animation-name:pd}.cards{display:grid;gap:12px;padding:0 14px 12px}.prc{width:auto}@keyframes pu{to{transform:translateY(-50%)}}@keyframes pd{from{transform:translateY(-50%)}to{transform:translateY(0)}}}
