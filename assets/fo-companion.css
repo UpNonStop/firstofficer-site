@@ -725,6 +725,16 @@ body.foc-launcher-dragging .foc-launcher {
   flex-shrink: 0;
 }
 
+.foc-count {
+  margin: 6px 2px 0;
+  color: var(--foc-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.foc-count.is-limit { color: var(--foc-pink); }
+.foc-mob-more { margin-top: 8px; }
+
 .foc-disclosure {
   margin: 6px 2px 0;
   color: var(--foc-muted);
