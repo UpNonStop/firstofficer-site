@@ -14,11 +14,6 @@
    "promise": "$500 per itinerary, for desk clients; non-refundable once the search begins",
    "backed_by": "fo_booking_requests.fee_cents; Terms of Service 2026-11-09"
   },
-  "first_award_booking_free": {
-   "promise": "The first award booking is free",
-   "backed_by": "WhatsApp checkout message (b2b_intake.ts) and fo-b2b-checkout fee_waived",
-   "gap": "Not yet stated in the Terms or on the site"
-  },
   "who_can_buy": {
    "promise": "US businesses and individuals",
    "decided": "Ohad, 2026-11-12"

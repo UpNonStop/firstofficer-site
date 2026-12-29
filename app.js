@@ -148,7 +148,7 @@ function screenHome(){
       value:find.saved_usd_text, vclass:'p' });
   }
 
-  action(body, 'Pick your dates', 'First one free', 'I want to book a trip');
+  action(body, 'Pick your dates', '$500 per trip', 'I want to book a trip');
   f.appendChild(body);
   return f;
 }
@@ -339,7 +339,7 @@ function screenBurn(){
   }
   (b.flown || []).forEach(function(x){ flownCard(body, x); });
   if (b.flown_note) note(body, 'Nothing flown yet', b.flown_note);
-  action(body, 'Ask for these dates', 'First one free', 'I want to use my points');
+  action(body, 'Ask for these dates', '$500 per trip', 'I want to use my points');
   f.appendChild(body);
   return f;
 }
