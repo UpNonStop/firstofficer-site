@@ -467,7 +467,7 @@
     if (whisperCtl.dismissed || whispersDismissed()) return "";
     return (
       '<div class="foc-whisper-wrap" data-foc-whisper>' +
-        '<button type="button" class="foc-whisper" data-foc-open">' +
+        '<button type="button" class="foc-whisper" data-foc-open>' +
           '<span class="foc-whisper-text">' + esc(currentWhisperText()) + "</span>" +
           '<span class="foc-whisper-tail" aria-hidden="true"></span>' +
         "</button>" +
@@ -1153,6 +1153,12 @@
     render(false);
   }
 
+  function closeFromUi() {
+    closeBox();
+    var launch = document.querySelector(".foc-launcher");
+    if (launch) launch.focus({ preventScroll: true });
+  }
+
   function bind(root) {
     root.querySelectorAll("[data-foc-open]").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
@@ -1206,11 +1212,7 @@
       });
     }
     var closeBtn = root.querySelector("[data-foc-close]");
-    if (closeBtn) closeBtn.addEventListener("click", function () {
-      closeBox();
-      var launch = document.querySelector(".foc-launcher");
-      if (launch && isDesktop()) launch.focus({ preventScroll: true });
-    });
+    if (closeBtn) closeBtn.addEventListener("click", closeFromUi);
     var topics = root.querySelector("[data-foc-topics]");
     if (topics) topics.addEventListener("click", function (e) {
       e.preventDefault();
@@ -1478,10 +1480,7 @@
         return;
       }
       if (!state.open) return;
-      state.open = false;
-      render(false);
-      var launch = document.querySelector("[data-foc-open], .foc-launcher");
-      if (launch) launch.focus({ preventScroll: true });
+      closeFromUi();
     });
     /* On a phone, step aside while the visitor types in the page's own form, then come back. */
     var asideTimer = null;
