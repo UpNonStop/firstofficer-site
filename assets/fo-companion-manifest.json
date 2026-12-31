@@ -3286,6 +3286,62 @@
         }
       ],
       "path": "for-veterinary.html"
+    },
+    "kiss-and-tell.html": {
+      "id": "kiss",
+      "group": "core",
+      "label": "Kiss & Tell",
+      "title": "Kiss & Tell",
+      "contextPill": "Reading · Kiss & Tell",
+      "whisper": "Curious how the founder Bali trip was paid? Ask First Officer",
+      "whispers": [
+        "Curious how the founder Bali trip was paid?",
+        "Want the cash price next to the miles?",
+        "Looking at what a mile was worth on that trip?",
+        "Ready to book the Found Money Call?"
+      ],
+      "opener": "This page is the founder Bali trip. Ask how the cash price, the miles, and the taxes sit together.",
+      "questions": [
+        {
+          "id": "kiss-bali",
+          "q": "What did the founder Bali trip cost?",
+          "shortQ": "What did the founder Bali trip cost?",
+          "answer": "The founder paid <strong>120,000 miles</strong> and <strong>$100 USD</strong> in taxes for 2 seats to Bali. The same seats sold for <strong>$6,000</strong> cash. Cash price checked.",
+          "shortAnswer": "120,000 miles and $100 USD taxes, against a $6,000 cash price. Cash price checked.",
+          "link": {
+            "title": "Read the Bali receipt",
+            "subtitle": "Founder trip. Real, not typical.",
+            "href": "kiss-and-tell.html#burn",
+            "path": "kiss-and-tell.html",
+            "icon": "desk",
+            "cta": "Open"
+          },
+          "followUps": [
+            "What was a mile worth on that trip?",
+            "What happens on the 20-min call?"
+          ]
+        },
+        {
+          "id": "kiss-call",
+          "q": "What happens on the 20-min call?",
+          "shortQ": "What happens on the 20-min call?",
+          "answer": "Twenty minutes on your real statements. If the numbers do not clear the fee, the call says so.",
+          "shortAnswer": "Twenty minutes on your real statements. If the numbers do not clear the fee, the call says so.",
+          "link": {
+            "title": "Book my Found Money Call",
+            "subtitle": "The Found Money Call · free, 20 minutes",
+            "href": "book.html",
+            "path": "book.html",
+            "icon": "call",
+            "cta": "Book"
+          },
+          "followUps": [
+            "What did the founder Bali trip cost?",
+            "See the $550/mo pricing breakdown"
+          ]
+        }
+      ],
+      "path": "kiss-and-tell.html"
     }
   },
   "aliases": {
