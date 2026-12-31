@@ -1,4 +1,4 @@
-/* Founder proof page. Logbook and lessons render from FO_REDEMPTIONS. Nothing is stored or sent. */
+/* Founder Bali story. Figures come from FO_REDEMPTIONS. Nothing is stored or sent. */
 (function () {
   'use strict';
   var D = document, W = window;
@@ -13,129 +13,58 @@
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function filled(v) { return v !== '' && v != null; }
-  function show(v) { return filled(v) ? esc(v) : ''; }
   function taxes(t) {
     if (!filled(t.taxes)) return '';
     var cur = t.taxCurrency || '';
     var amount = t.taxCurrency === 'USD' ? usd(t.taxes) : fmt(t.taxes);
     return amount + (cur ? ' ' + cur : '');
   }
-  function route(t) {
-    if (filled(t.from) && filled(t.to)) return t.from + ' to ' + t.to;
-    if (filled(t.to)) return t.to;
-    if (filled(t.from)) return t.from;
-    return '';
+  function centsPerMile() {
+    return ((bali.cashFare - bali.taxes) / bali.points) * 100;
   }
-  function isBali(t) { return t === bali; }
 
   function paintBali() {
     var cash = bali.cashFare;
-    var taxesUsd = bali.taxCurrency === 'USD' ? usd(bali.taxes) : fmt(bali.taxes);
+    var taxesUsd = taxes(bali);
+    var netMiles = cash - bali.taxes;
+    var cpp = centsPerMile();
     var set = function (sel, text) { var el = $(sel); if (el) el.textContent = text; };
-    set('#rd-pass-title', (bali.to || 'Bali') + ', ' + bali.seats + ' seats');
+    set('#rd-bill-seats', usd(cash));
+    set('#rd-bill-paid', usd(cash));
+    set('#rd-bill-total', usd(cash));
+    set('#rd-pass-title', 'Bali, ' + bali.seats + ' seats');
     set('#rd-pass-copy', 'The founder paid ' + taxesUsd + ' in taxes and ' + fmt(bali.points) + ' miles. The same seats sold for ' + usd(cash) + ' cash. Cash price checked.');
     set('#rd-tax', taxesUsd);
     set('#rd-miles', fmt(bali.points));
-    set('#rd-cash', usd(cash));
-    set('#rd-kept', usd(bali.netCashKept) + ' kept');
+    set('#rd-seats', String(bali.seats));
     set('#rd-math-cash', usd(cash));
     set('#rd-math-tax', taxesUsd);
     set('#rd-math-floor', usd(bali.cashBackFloor));
     set('#rd-math-fee', usd(bali.awardBookingFee));
     set('#rd-math-net', usd(bali.netCashKept));
-    set('#rd-bill-seats', usd(cash));
-    set('#rd-bill-paid', usd(cash));
-    set('#rd-bill-total', usd(cash));
+    set('#rd-kept', usd(bali.netCashKept) + ' kept');
+    set('#rd-cpp', cpp.toFixed(1) + '¢');
+    set('#rd-cpp-tot', cpp.toFixed(1) + '¢');
+    set('#rd-cpp-net', usd(netMiles));
+    set('#rd-cpp-cash', usd(cash));
+    set('#rd-cpp-tax', taxesUsd);
+    set('#rd-cpp-miles', fmt(bali.points));
     set('#rd-found-n', usd(bali.netCashKept) + ' kept');
     set('#rd-found-sub', 'Net cash kept on the founder Bali trip, after ' + taxesUsd + ' taxes and the optional ' + usd(bali.awardBookingFee) + ' award booking.');
     var rate = $('#rd-rate');
     if (rate) rate.textContent = 'Earn rate ' + Number(DATA.earnRate).toFixed(1) + ' points per $1, est.';
   }
 
-  function flightRow(t, n) {
-    var baliRow = isBali(t);
-    var cell = function (label, value) {
-      return '<td data-label="' + label + '">' + value + '</td>';
-    };
-    if (!baliRow && !filled(t.to) && !filled(t.points)) {
-      return '<tr class="soon"><td colspan="10"><span class="rd-slotn">' + n + '</span><span class="rd-logging">Logging soon</span></td></tr>';
-    }
-    return '<tr class="' + (baliRow ? 'bali' : '') + '">' +
-      cell('No.', String(n)) +
-      cell('Date', show(t.when)) +
-      cell('Route', show(route(t))) +
-      cell('Via', show(t.via)) +
-      cell('Airline', show(t.airlineOrHotel)) +
-      cell('Cabin', show(t.cabinOrNights)) +
-      cell('Seats', show(t.seats)) +
-      cell('Miles', filled(t.points) ? fmt(t.points) : '') +
-      cell('Program', show(t.program)) +
-      cell('Taxes', esc(taxes(t))) +
-      '</tr>';
-  }
-
-  function stayCard(t, n) {
-    var open = !filled(t.airlineOrHotel) && !filled(t.points);
-    if (open) {
-      return '<article class="rd-key blank"><i class="rd-key-stripe" aria-hidden="true"></i><i class="rd-key-chip" aria-hidden="true"></i><span class="rd-slotn">' + n + '</span><span class="rd-logging">Logging soon</span></article>';
-    }
-    var bits = [];
-    if (filled(t.when)) bits.push(t.when);
-    if (filled(t.to)) bits.push(t.to);
-    if (filled(t.cabinOrNights)) bits.push(t.cabinOrNights + ' nights');
-    if (filled(t.points)) bits.push(fmt(t.points) + ' points');
-    if (filled(t.taxes)) bits.push(taxes(t));
-    return '<article class="rd-key"><i class="rd-key-stripe" aria-hidden="true"></i><i class="rd-key-chip" aria-hidden="true"></i><b>' + esc(t.airlineOrHotel) + '</b><span>' + esc(bits.join('. ')) + '</span></article>';
-  }
-
   function renderLog() {
     var root = $('#rd-log');
     if (!root) return;
-    var flights = trips.filter(function (t) { return t.kind === 'flight'; });
-    var stays = trips.filter(function (t) { return t.kind === 'stay'; });
-    var rows = flights.map(function (t, i) { return flightRow(t, i + 1); }).join('');
-    var cards = stays.map(function (t, i) { return stayCard(t, flights.length + i + 1); }).join('');
-    var photo = DATA.photo || '';
-    var stamps = [
-      'wa/stamp-01.png',
-      'wa/stamp-02.png',
-      'wa/stamp-03.png',
-      'wa/stamp-04.png',
-      'wa/stamp-05.png',
-      'wa/stamp-06.png'
-    ];
-    root.innerHTML =
-      '<figure class="rd-bali">' +
-        (photo ? '<img src="' + esc(photo) + '" alt="Bali rice terraces at sunrise" width="1600" height="1000">' : '') +
-        '<div class="rd-bali-copy">' +
-          '<span class="rd-bali-k">Founder trip</span>' +
-          '<b>Bali</b>' +
-          '<dl class="rd-bali-facts">' +
-            '<div><dt>Seats</dt><dd>' + esc(bali.seats) + '</dd></div>' +
-            '<div><dt>Miles</dt><dd>' + fmt(bali.points) + '</dd></div>' +
-            '<div><dt>Taxes</dt><dd>' + esc(taxes(bali)) + '</dd></div>' +
-            '<div><dt>Cash price</dt><dd>' + usd(bali.cashFare) + ' checked</dd></div>' +
-          '</dl>' +
-          '<figcaption>Bali rice terraces.</figcaption>' +
-        '</div>' +
-      '</figure>' +
-      '<div class="rd-passport">' +
-        stamps.map(function (src, i) {
-          return '<span class="rd-stampcut s' + (i + 1) + '" aria-hidden="true"><img src="' + src + '" alt="" width="1080" height="1080"></span>';
-        }).join('') +
-        '<h3>Flight log</h3>' +
-        '<div class="rd-book"><table class="rd-table"><thead><tr><th>No.</th><th>Date</th><th>Route</th><th>Via</th><th>Airline</th><th>Cabin</th><th>Seats</th><th>Miles</th><th>Program</th><th>Taxes</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<h3 class="rd-keys-h" id="stays">Hotel stays</h3>' +
-        '<div class="rd-keys">' + cards + '</div>' +
-      '</div>';
-  }
-
-  function renderLessons() {
-    var root = $('#rd-lessons');
-    if (!root || !DATA.lessons) return;
-    root.innerHTML = DATA.lessons.map(function (lesson, i) {
-      return '<article class="rd-lesson stand"><span class="chk">Lesson 0' + (i + 1) + ' · stand-in</span><h3>' + esc(lesson.title) + '</h3><p>' + esc(lesson.text) + '</p></article>';
-    }).join('');
+    root.innerHTML = '<ol class="rd-strip">' + trips.map(function (t, i) {
+      var n = i + 1;
+      if (t === bali) {
+        return '<li class="is-bali"><span class="rd-slotn">' + n + '</span><b>Bali</b><em>' + esc(bali.seats) + ' seats. ' + fmt(bali.points) + ' miles. ' + esc(taxes(bali)) + ' taxes.</em></li>';
+      }
+      return '<li><span class="rd-slotn">' + n + '</span><em class="rd-logging">Logging soon</em></li>';
+    }).join('') + '</ol>';
   }
 
   function tear() {
@@ -143,12 +72,8 @@
     if (!stage || stage.classList.contains('is-torn')) return;
     stage.classList.add('is-torn');
     stage.style.setProperty('--tear', '0px');
-    var pass = stage.querySelector('.rd-pass');
-    if (pass) { pass.style.position = 'relative'; pass.style.opacity = '1'; pass.style.pointerEvents = 'auto'; }
-    var bill = $('#rd-bill');
-    if (bill) bill.setAttribute('aria-hidden', 'true');
     var live = $('#rd-live');
-    if (live) live.textContent = 'Bali award ticket revealed. Cash price checked.';
+    if (live) live.textContent = 'Cash bill torn. The Bali cash price is $6,000, checked.';
     var hint = $('#rd-hint');
     if (hint) hint.hidden = true;
   }
@@ -183,6 +108,9 @@
     bill.addEventListener('pointerup', up);
     bill.addEventListener('pointercancel', up);
     if (tab) tab.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); tear(); });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tear(); }
+    });
   }
 
   function durationText(spend) {
@@ -228,7 +156,6 @@
 
   paintBali();
   renderLog();
-  renderLessons();
   bindTear();
   bindSpend();
 })();
