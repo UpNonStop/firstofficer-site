@@ -237,16 +237,19 @@ function first(host,my){
 /* ---- back from Plaid ---- */
 /* a bank that was not there when they left for Plaid. Without that list, nothing is new */
 function isNew(had){return !!had&&list().some(function(a){return had.indexOf(item(a))<0})}
-async function accounts(){var r=await call("fo-connection-state?t="+encodeURIComponent(T));C=r.s===200&&r.j.rungs&&r.j.rungs.spend?r.j:null;return r}
+/* the way back from Plaid opens the bank page's own answer only; any other link opens the desk's */
+async function accounts(){var r=visit.back?await plaid("state"):null;if(!r||r.s===200&&!r.j.rungs||/^(mfa_required|unknown_action|off)$/.test(r.j.error))r=await call("fo-connection-state?t="+encodeURIComponent(T));C=r.s===200&&r.j.rungs&&r.j.rungs.spend?r.j:null;return r}
 function linked(r){if(r&&r.j.look)put("look",r.j.look,PROOF);drop("link");drop("had");done();return load(null,true)}
 async function finish(){
-  var lt=got("link"),had=got("had"),tick=W.foTick||3e3,r,my;
+  /* another browser than the one they left from has no link of its own: the way back names it for the desk */
+  var lt=got("link"),had=got("had"),ask=!!lt||visit.back,tick=W.foTick||3e3,r,my;
   view(true,head("Linking","your bank"),lede(lt?"This can take a minute. Keep this page open.":"This looks like a different browser than the one you started in, so the page is looking for your bank. This can take half a minute."),el("div",{class:"cx-card"},el("ol",{class:"cx-steps"},["Back from your bank","Linking it to your desk","Your first look"].map(function(t,i){return el("li",{class:i===0?"d":i===1?"n":""},t)}))));
   my=run;
   for(var n=0;n<(lt?20:10);n++){
     if(n)await wait(tick);
-    if(lt){
-      r=await plaid("finalize",{link_token:lt});if(my!==run)return;
+    if(ask){
+      r=await plaid("finalize",lt?{link_token:lt}:{});if(my!==run)return;
+      if(!lt&&(r.s===400||r.s===403&&r.j.error==="not_theirs")){ask=false;n--;continue}
       if(r.s===200&&r.j.ok)return linked(r);
       if(dead(r))return gone();
       if(r.j.closed===true)return closed();
@@ -259,7 +262,7 @@ async function finish(){
       if(isNew(had))return linked();if(C&&!had)had=list().map(item);
     }
   }
-  if(lt){await accounts();if(my!==run)return;if(isNew(had))return linked()}
+  if(lt||ask){await accounts();if(my!==run)return;if(isNew(had))return linked()}
   if(!lt&&list().length){done();return load("This looks like a different browser than the one you started in, so the page can't tell which bank is new. If yours isn't in the list, it may need a few more minutes.")}
   view(false,head("We don't see","your bank yet"),lede("If you left your bank's page before the end, nothing new was linked. If you finished there, it may need another minute."),el("div",{},btn("Check again",finish),canStart()?btn("Start over",startOver,true):home(true)));
 }

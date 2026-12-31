@@ -12,7 +12,7 @@ const WORDS="What the desk can see. Transactions, merchant names and category co
 const READY={ok:true,status:"ready",purchases:214,from:"2026-10-04",to:"2026-12-30",totalCents:4821090,kinds:[{kind:"Advertising",cents:2210000,purchases:40,mostOn:"Visa ending 4242"},{kind:"Travel",cents:900000,purchases:12,mostOn:null}]};
 const chase={provider:"plaid",account:"Chase (item_c1)",status:"active"},amex={provider:"plaid",account:"Amex (item_a1)",status:"reauth_required"};
 
-/* links: "first*" opens everything, "back*" is the way back from Plaid (finalize, state and first look only), anything else has run out.
+/* links: "first*" opens everything, "back*" is the way back from Plaid (finalize, reconnected, state and first look only), anything else has run out.
    d.bank walks what Plaid's session says on each finalize: "open", "left", "notice" (the notice has it, not stored yet), "done". */
 function desk(d={}){
   d=Object.assign({live:false,on:true,tier:"signature",consent:true,banks:[],bank:["done"],looks:[{ok:true,status:"reading"}],version:"web-v1",proofs:["proof","appproof","lookproof"],stored:false,has:false,adds:chase,over:{}},d);
@@ -20,7 +20,7 @@ function desk(d={}){
   const spend=()=>({status:d.tier==="signature"?(d.banks.length?"active":"available"):"locked_tier",enabled:true,cap:50,connected:d.banks.length,accounts:d.banks});
   d.answer=(fn,body,url)=>{
     const over=d.over[body?body.action:fn];if(over){const r=typeof over==="function"?over(body):over;if(r)return r}
-    if(fn==="fo-connection-state")return good(url.searchParams.get("t"))?{tier:d.tier,persona:{first_name:"Dana"},rungs:{snapshots:{status:"available"},inbox:{status:"available",accounts:[]},spend:spend()}}:{_s:401,error:"invalid_or_expired_token"};
+    if(fn==="fo-connection-state")return /^first/.test(url.searchParams.get("t")||"")?{tier:d.tier,persona:{first_name:"Dana"},rungs:{snapshots:{status:"available"},inbox:{status:"available",accounts:[]},spend:spend()}}:{_s:401,error:"invalid_or_expired_token"};
     if(!good(body.t))return no(401,"invalid_or_expired_token");
     const back=/^back/.test(body.t);
     if(fn==="fo-webauthn"){
@@ -28,18 +28,19 @@ function desk(d={}){
       return body.action==="options"?{ok:true,mode:d.mode||"register",challenge_ref:"r1",options:{challenge:"AQL6",user:{id:"AQI"},excludeCredentials:[],allowCredentials:[{id:"AQI",type:"public-key"}]}}:{ok:true,mfa:"proof"};
     }
     const a=body.action,proved=d.proofs.includes(body.mfa);
-    if(back&&!["finalize","state","first_look"].includes(a))return no(401,"invalid_or_expired_token");
+    if(back&&!["finalize","reconnected","state","first_look"].includes(a))return no(401,"invalid_or_expired_token");
     if(d.tier!=="signature")return no(403,"locked_tier");
     if(d.live)return a==="finalize"||proved?no(400,"unknown_action"):no(401,"mfa_required");
-    if(a==="state")return d.on?{ok:true,consent:d.consent,version:d.version,words:WORDS}:no(404,"off");
+    if(a==="state")return d.on?{ok:true,consent:d.consent,version:d.version,words:WORDS,persona:{first_name:"Dana"},rungs:{spend:{status:spend().status,accounts:d.banks}}}:no(404,"off");
     if(a==="first_look"){if(!d.on)return no(404,"off");if(!proved&&!(back&&d.stored))return no(401,"mfa_required");return d.consent?next(d.looks):no(403,"consent_required")}
-    if(a!=="finalize"&&!proved)return no(401,"mfa_required");
+    if(a!=="finalize"&&!(back&&a==="reconnected")&&!proved)return no(401,"mfa_required");
     if(a==="consent"){if(body.version!==d.version)return no(422,"bad_version");d.consent=body.granted===true;return{ok:true}}
     if(a==="create_link_token"){if(!body.reconnect&&!d.consent)return no(403,"consent_required");return{ok:true,hosted_link_url:"https://secure.plaid.com/hl/abc",link_token:"link-1"}}
     if(a==="finalize"){
-      if(!body.link_token)return no(400,"missing_link_token");
+      if(!body.link_token&&(!back||d.old))return no(400,"missing_link_token");
       if(!d.consent)return no(403,"consent_required");
-      if(d.stored)return{ok:true,stored:1,already:true};
+      if(d.stored)return{ok:true,stored:1,already:true,look:"lookproof"};
+      if(!body.link_token)return no(404,"no_public_token_yet",{closed:false});
       const s=next(d.bank);
       if(s==="open")return no(404,"no_public_token_yet",{closed:false});
       if(s==="left")return no(404,"no_public_token_yet",{closed:true});
@@ -122,7 +123,8 @@ safe("1 never",async()=>{const d=desk({bank:["open"]}),p=await round(d,{settle:1
 safe("1 yes taken back",async()=>{const d=desk(),p=await page("?t=first1",d);await p.tap("Choose your bank");d.consent=false;const q=await page(BACK,d,{tab:p.tab(),disk:p.disk()});ok("1 the yes was taken back meanwhile: said, and asked for again",/yes was taken back/.test(q.note())&&!!q.D.getElementById("cx-yes")&&!q.D.getElementById("cx-yes").checked,q.t());}),
 /* 2 */
 safe("2 other browser",async()=>{const d=desk(),p=await page(BACK,d,{settle:40});ok("2 another browser: looks for the bank and says why",/Linking your bank/.test(p.h())&&/different browser/.test(p.t()),p.t());d.banks=[chase];d.stored=true;ok("2 a bank that turns up is linked",await p.till(()=>/Your bank is linked/.test(p.h())),p.h());
-  const q=await page(BACK,desk(),{settle:40});await q.till(()=>/don't see/.test(q.h()));ok("2 none turns up: explained, after about 30 seconds of asking",/We don't see your bank yet/.test(q.h())&&q.calls.filter(c=>c[0]==="fo-connection-state").length===10&&!q.did("finalize").length,q.t());
+  const q=await page(BACK,desk(),{settle:40});await q.till(()=>/don't see/.test(q.h()));ok("2 none turns up: explained, after about 30 seconds of asking",/We don't see your bank yet/.test(q.h())&&q.did("finalize").length===10&&!q.did("finalize").some(b=>b.link_token),q.t());
+  const o=await page(BACK,desk({live:true,over:{finalize:{_s:400,ok:false,error:"missing_link_token"},state:{_s:401,ok:false,error:"mfa_required"},"fo-connection-state":{tier:"signature",persona:{first_name:"Dana"},rungs:{spend:{status:"available",accounts:[]}}}}}),{settle:40});await o.till(()=>/don't see/.test(o.h()));ok("2 a desk that can't tell by the way back: watched for in the list instead",/We don't see your bank yet/.test(o.h())&&o.did("finalize").length===1&&o.calls.filter(c=>c[0]==="fo-connection-state").length>=10,[o.did("finalize").length,o.t()]);
   const r=await page(BACK,desk({banks:[chase]}),{settle:40});await r.till(()=>/connections/.test(r.h()));ok("2 a bank that was there all along is not called new",/Your bank connections/.test(r.h())&&/can't tell which bank is new/.test(r.note()),r.t());
   ok("2 with only the way back in hand, nothing is offered that it can't do",!r.b("Connect another")&&!r.b("Disconnect")&&/open a fresh link/.test(r.t()),r.t());}),
 /* 3 */
@@ -133,7 +135,7 @@ safe("3 back button",async()=>{const p=await page("?t=first1",desk());await p.ta
 /* 4 */
 safe("4 state drops",async()=>{const d=desk();const p0=await page("?t=first1",d);await p0.tap("Choose your bank");d.over.state="drop";const p=await page(BACK,d,{tab:p0.tab(),disk:p0.disk(),settle:120});
   ok("4 linked, then the state call drops: linked stays said",/Your bank is linked/.test(p.h())&&!/Nothing was linked/.test(p.t()),p.t());delete d.over.state;await p.tap("Load the list");ok("4 and the list loads on a tap",/Chase/.test(p.t())&&/Your bank is linked/.test(p.h()),p.t());
-  const e=desk(),e0=await page("?t=first1",e);await e0.tap("Choose your bank");e.over["fo-connection-state"]={_s:401,error:"invalid_or_expired_token"};const x=await page(BACK,e,{tab:e0.tab(),disk:e0.disk(),settle:120});ok("4 linked as the link ran out: linked stays said, no button that can't work",/Your bank is linked/.test(x.h())&&/link has run out, so your banks aren't listed/.test(x.t())&&!x.b("Load the list"),x.t());
+  const e=desk(),e0=await page("?t=first1",e);await e0.tap("Choose your bank");e.over["fo-connection-state"]=e.over.state={_s:401,error:"invalid_or_expired_token"};const x=await page(BACK,e,{tab:e0.tab(),disk:e0.disk(),settle:120});ok("4 linked as the link ran out: linked stays said, no button that can't work",/Your bank is linked/.test(x.h())&&/link has run out, so your banks aren't listed/.test(x.t())&&!x.b("Load the list"),x.t());
   const q=await page("?t=first1",desk({over:{state:"drop","fo-connection-state":"drop"}}));ok("4 no connection: says so with a retry, and claims nothing",/couldn't load/.test(q.h())&&!!q.b("Try again")&&!/Nothing was linked/.test(q.t()),q.t());}),
 /* 5 */
 safe("5 plan",async()=>{const p=await page("?t=first1",desk({tier:"classic"}));ok("5 a plan with no bank link: the plan screen, no retry",/isn't open on your account yet/.test(p.h())&&/plan doesn't include/.test(p.t())&&!p.b("Try again"),p.t());
