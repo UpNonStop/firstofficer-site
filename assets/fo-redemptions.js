@@ -13,12 +13,18 @@
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function filled(v) { return v !== '' && v != null; }
-  function show(v, baliRow) { return filled(v) ? esc(v) : (baliRow ? 'Not on this draft' : 'Coming soon'); }
-  function taxes(t, baliRow) {
-    if (!filled(t.taxes)) return baliRow ? 'Not on this draft' : 'Coming soon';
+  function show(v) { return filled(v) ? esc(v) : ''; }
+  function taxes(t) {
+    if (!filled(t.taxes)) return '';
     var cur = t.taxCurrency || '';
     var amount = t.taxCurrency === 'USD' ? usd(t.taxes) : fmt(t.taxes);
     return amount + (cur ? ' ' + cur : '');
+  }
+  function route(t) {
+    if (filled(t.from) && filled(t.to)) return t.from + ' to ' + t.to;
+    if (filled(t.to)) return t.to;
+    if (filled(t.from)) return t.from;
+    return '';
   }
   function isBali(t) { return t === bali; }
 
@@ -52,35 +58,34 @@
       return '<td data-label="' + label + '">' + value + '</td>';
     };
     if (!baliRow && !filled(t.to) && !filled(t.points)) {
-      return '<tr class="soon"><td data-label="Entry" colspan="10"><span class="rd-soon">' + esc(t.note || ('Entry ' + n + ' · coming soon')) + '</span></td></tr>';
+      return '<tr class="soon"><td colspan="10"><span class="rd-slotn">' + n + '</span><span class="rd-logging">Logging soon</span></td></tr>';
     }
     return '<tr class="' + (baliRow ? 'bali' : '') + '">' +
-      cell('Entry', String(n)) +
-      cell('When', show(t.when, baliRow)) +
-      cell('From and to', show([t.from, t.to].filter(filled).join(' to '), baliRow)) +
-      cell('Via', show(t.via, baliRow)) +
-      cell('Airline', show(t.airlineOrHotel, baliRow)) +
-      cell('Cabin', show(t.cabinOrNights, baliRow)) +
-      cell('Seats', show(t.seats, baliRow)) +
-      cell('Points', filled(t.points) ? fmt(t.points) : show('', baliRow)) +
-      cell('Program', show(t.program, baliRow)) +
-      cell('Taxes', esc(taxes(t, baliRow))) +
+      cell('No.', String(n)) +
+      cell('Date', show(t.when)) +
+      cell('Route', show(route(t))) +
+      cell('Via', show(t.via)) +
+      cell('Airline', show(t.airlineOrHotel)) +
+      cell('Cabin', show(t.cabinOrNights)) +
+      cell('Seats', show(t.seats)) +
+      cell('Miles', filled(t.points) ? fmt(t.points) : '') +
+      cell('Program', show(t.program)) +
+      cell('Taxes', esc(taxes(t))) +
       '</tr>';
   }
 
   function stayCard(t, n) {
     var open = !filled(t.airlineOrHotel) && !filled(t.points);
-    var title = open ? (t.note || ('Entry ' + n + ' · coming soon')) : ('Entry ' + n + ' · ' + t.airlineOrHotel);
+    if (open) {
+      return '<article class="rd-key blank"><i class="rd-key-stripe" aria-hidden="true"></i><i class="rd-key-hole" aria-hidden="true"></i><span class="rd-slotn">' + n + '</span><span class="rd-logging">Logging soon</span></article>';
+    }
     var bits = [];
     if (filled(t.when)) bits.push(t.when);
     if (filled(t.to)) bits.push(t.to);
     if (filled(t.cabinOrNights)) bits.push(t.cabinOrNights + ' nights');
     if (filled(t.points)) bits.push(fmt(t.points) + ' points');
     if (filled(t.taxes)) bits.push(taxes(t));
-    var body = open
-      ? 'Hotel stay slot. No hotel, place, nights, points or extra is filled in yet.'
-      : (bits.join('. ') + (t.note ? '. ' + t.note : ''));
-    return '<article class="rd-key"><b>' + esc(title) + '</b><span>' + esc(body) + '</span><span class="rd-stamp-mini">' + (open ? 'Coming soon' : 'Founder stay') + '</span></article>';
+    return '<article class="rd-key"><i class="rd-key-stripe" aria-hidden="true"></i><i class="rd-key-hole" aria-hidden="true"></i><b>' + esc(t.airlineOrHotel) + '</b><span>' + esc(bits.join('. ')) + '</span></article>';
   }
 
   function renderLog() {
@@ -91,16 +96,38 @@
     var rows = flights.map(function (t, i) { return flightRow(t, i + 1); }).join('');
     var cards = stays.map(function (t, i) { return stayCard(t, flights.length + i + 1); }).join('');
     var photo = DATA.photo || '';
+    var stamps = [
+      ['wa/stamp-01.png', 'Reykjavik destination stamp'],
+      ['wa/stamp-02.png', 'Honolulu destination stamp'],
+      ['wa/stamp-03.png', 'New York destination stamp'],
+      ['wa/stamp-04.png', 'London destination stamp'],
+      ['wa/stamp-05.png', 'Lisbon destination stamp'],
+      ['wa/stamp-06.png', 'Sydney destination stamp']
+    ];
+    var photos = [
+      ['img/rec/bg/02.webp', 'Santorini blue domes'],
+      ['img/rec/bg/07.webp', 'Positano at dusk'],
+      ['img/rec/bg/09.webp', 'Paris and the Eiffel Tower'],
+      ['img/rec/bg/24.webp', 'Hawaii shoreline']
+    ];
     root.innerHTML =
+      '<div class="rd-visuals" aria-hidden="false">' +
+        '<div class="rd-photos">' + photos.map(function (p) {
+          return '<figure><img src="' + p[0] + '" alt="' + p[1] + '" width="640" height="400"></figure>';
+        }).join('') + '</div>' +
+        '<div class="rd-stamps">' + stamps.map(function (s) {
+          return '<span class="rd-stampcut"><img src="' + s[0] + '" alt="' + s[1] + '" width="1080" height="1080"></span>';
+        }).join('') + '</div>' +
+      '</div>' +
       '<figure class="rd-bali">' +
         (photo ? '<img src="' + esc(photo) + '" alt="Bali rice terraces at sunrise" width="1600" height="1000">' : '') +
-        '<div><span class="rd-found-tag">Found</span><b>Entry 1 · ' + esc(bali.to || 'Bali') + '</b>' +
-        '<p>' + esc(bali.seats) + ' seats. ' + fmt(bali.points) + ' miles. Taxes ' + esc(taxes(bali, true)) + '. Cash price checked at ' + usd(bali.cashFare) + '. Month, route, airline and program are not on this draft.</p>' +
-        '<figcaption>Bali rice terraces. Landscape from the site library, not the founder photo.</figcaption></div>' +
+        '<div><b>Bali</b>' +
+        '<p>' + esc(bali.seats) + ' seats. ' + fmt(bali.points) + ' miles. Taxes ' + esc(taxes(bali)) + '. Cash price ' + usd(bali.cashFare) + ' checked.</p>' +
+        '<figcaption>Bali rice terraces.</figcaption></div>' +
       '</figure>' +
       '<h3>Flight log</h3>' +
-      '<table class="rd-table"><thead><tr><th>Entry</th><th>When</th><th>From and to</th><th>Via</th><th>Airline</th><th>Cabin</th><th>Seats</th><th>Points</th><th>Program</th><th>Taxes</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<h3 class="rd-keys-h">Hotel stays</h3>' +
+      '<div class="rd-book"><table class="rd-table"><thead><tr><th>No.</th><th>Date</th><th>Route</th><th>Via</th><th>Airline</th><th>Cabin</th><th>Seats</th><th>Miles</th><th>Program</th><th>Taxes</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<h3 class="rd-keys-h" id="stays">Hotel stays</h3>' +
       '<div class="rd-keys">' + cards + '</div>';
   }
 
