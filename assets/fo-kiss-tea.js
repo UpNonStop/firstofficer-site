@@ -53,19 +53,47 @@
 
   function stampPicture(entry, big) {
     var pic = document.createElement('picture');
-    if (entry.stampWebp) {
+    function addSource(media, type, srcset) {
+      if (!srcset) return;
       var source = document.createElement('source');
-      source.type = 'image/webp';
-      source.srcset = entry.stampWebp;
+      if (media) source.media = media;
+      if (type) source.type = type;
+      source.srcset = srcset;
       pic.appendChild(source);
     }
+    addSource('(min-width: 768px)', 'image/webp', entry.stampHorizontalWebp);
+    addSource('(min-width: 768px)', '', entry.stampHorizontal);
+    addSource('', 'image/webp', entry.stampVerticalWebp);
     var img = document.createElement('img');
-    img.src = entry.stamp;
+    var desktop = window.matchMedia && matchMedia('(min-width: 768px)').matches;
+    img.src = desktop ? entry.stampHorizontal : entry.stampVertical;
     img.alt = entry.stampAlt;
     img.decoding = 'async';
-    if (big) img.width = 640;
+    if (desktop) {
+      img.width = big ? 800 : 400;
+      img.height = big ? 640 : 320;
+    } else {
+      img.width = big ? 640 : 320;
+      img.height = big ? 800 : 400;
+    }
     pic.appendChild(img);
     return pic;
+  }
+
+  function syncStampOrientation() {
+    var desktop = window.matchMedia && matchMedia('(min-width: 768px)').matches;
+    document.querySelectorAll('.kt-stamp-art picture, .kt-sheet-stamp picture').forEach(function (pic) {
+      var img = pic.querySelector('img');
+      if (!img) return;
+      var stamp = null;
+      var host = pic.closest('[data-story]');
+      var id = host ? host.getAttribute('data-story') : activeId;
+      if (id && DATA.stamps) {
+        DATA.stamps.forEach(function (entry) { if (entry.id === id) stamp = entry; });
+      }
+      if (!stamp) return;
+      img.src = desktop ? stamp.stampHorizontal : stamp.stampVertical;
+    });
   }
 
   function kpiTable(entry) {
@@ -176,7 +204,7 @@
   function detailBody(entry, withStamp) {
     var body = document.createElement('div');
     body.appendChild(el('p', 'kt-sample', 'MOCKUP SAMPLE'));
-    if (withStamp && entry.stamp) {
+    if (withStamp && entry.stampVertical) {
       var art = el('div', 'kt-sheet-stamp');
       art.appendChild(stampPicture(entry, true));
       body.appendChild(art);
@@ -245,11 +273,13 @@
       var art = el('span', 'kt-stamp-art');
       art.appendChild(stampPicture(stamp, false));
       btn.appendChild(art);
+      var caption = el('span', 'kt-stamp-caption');
       var chip = el('span', 'kt-scorechip', String(stamp.iiwi.score));
       chip.setAttribute('aria-hidden', 'true');
-      btn.appendChild(chip);
-      btn.appendChild(el('strong', '', stamp.destination));
-      btn.appendChild(el('span', 'kt-stamp-meta', stamp.type));
+      caption.appendChild(chip);
+      caption.appendChild(el('strong', '', stamp.destination));
+      caption.appendChild(el('span', 'kt-stamp-meta', stamp.type));
+      btn.appendChild(caption);
       btn.setAttribute('data-story', stamp.id);
       btn.setAttribute('aria-pressed', activeId === stamp.id ? 'true' : 'false');
       btn.setAttribute('aria-label', stamp.destination + ' stamp. ' + stamp.type + ' redemption. IIWI ' + stamp.iiwi.score + ' for this redemption. Open the story.');
@@ -415,7 +445,7 @@
     var body = document.getElementById('kt-sheet-body');
     clearDetail();
     if (!body || !story) return;
-    body.appendChild(detailBody(story, !!story.stamp));
+    body.appendChild(detailBody(story, !!story.stampVertical));
     setActiveStory(story.id);
   }
 
@@ -529,6 +559,15 @@
     renderCompare();
     fillBali();
     bindSheet();
+    if (window.matchMedia) {
+      var orientMq = matchMedia('(min-width: 768px)');
+      var onOrient = function () {
+        renderAlbum();
+        syncStampOrientation();
+      };
+      if (orientMq.addEventListener) orientMq.addEventListener('change', onOrient);
+      else if (orientMq.addListener) orientMq.addListener(onOrient);
+    }
     var sort = document.getElementById('kt-sort');
     if (sort) sort.addEventListener('click', function () {
       highFirst = !highFirst;

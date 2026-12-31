@@ -86,7 +86,8 @@ window.FO_KISS = {
   stamps: [
     {
       id: "lhr", sample: true, iata: "LHR", destination: "London", date: "12 Mar 2026",
-      stamp: "img/stamps/london-stamp.png", stampWebp: "img/stamps/london-stamp.webp",
+      stampHorizontal: "img/stamps/london-LHR-horizontal.png", stampHorizontalWebp: "img/stamps/london-LHR-horizontal.webp",
+      stampVertical: "img/stamps/london-LHR-vertical.png", stampVerticalWebp: "img/stamps/london-LHR-vertical.webp",
       stampAlt: "London destination stamp",
       type: "Transfer-partner business", program: "Virgin Atlantic", cabin: "Business", region: "Europe",
       clientType: "Dental practice", location: "Austin, TX",
@@ -107,7 +108,8 @@ window.FO_KISS = {
     },
     {
       id: "hnl", sample: true, iata: "HNL", destination: "Honolulu", date: "4 Apr 2026",
-      stamp: "img/stamps/honolulu-stamp.png", stampWebp: "img/stamps/honolulu-stamp.webp",
+      stampHorizontal: "img/stamps/honolulu-HNL-horizontal.png", stampHorizontalWebp: "img/stamps/honolulu-HNL-horizontal.webp",
+      stampVertical: "img/stamps/honolulu-HNL-vertical.png", stampVerticalWebp: "img/stamps/honolulu-HNL-vertical.webp",
       stampAlt: "Honolulu destination stamp",
       type: "Family economy sweet spot", program: "Alaska Airlines", cabin: "Economy", region: "Pacific",
       clientType: "Family bakery", location: "San Diego, CA",
@@ -128,7 +130,8 @@ window.FO_KISS = {
     },
     {
       id: "cdg", sample: true, iata: "CDG", destination: "Paris", date: "18 May 2026",
-      stamp: "img/stamps/paris-vertical.png", stampWebp: "img/stamps/paris-vertical.webp",
+      stampHorizontal: "img/stamps/paris-CDG-horizontal.png", stampHorizontalWebp: "img/stamps/paris-CDG-horizontal.webp",
+      stampVertical: "img/stamps/paris-CDG-vertical.png", stampVerticalWebp: "img/stamps/paris-CDG-vertical.webp",
       stampAlt: "Paris destination stamp, the Zinc Rooftops",
       type: "Hotel points stay", program: "Hyatt", cabin: "Hotel", region: "Europe",
       clientType: "Architecture studio", location: "Seattle, WA",
@@ -149,7 +152,8 @@ window.FO_KISS = {
     },
     {
       id: "hnd", sample: true, iata: "HND", destination: "Tokyo", date: "9 Feb 2026",
-      stamp: "img/stamps/tokyo-stamp.png", stampWebp: "img/stamps/tokyo-stamp.webp",
+      stampHorizontal: "img/stamps/tokyo-HND-horizontal.png", stampHorizontalWebp: "img/stamps/tokyo-HND-horizontal.webp",
+      stampVertical: "img/stamps/tokyo-HND-vertical.png", stampVerticalWebp: "img/stamps/tokyo-HND-vertical.webp",
       stampAlt: "Tokyo destination stamp",
       type: "First class splurge", program: "ANA", cabin: "First", region: "Asia",
       clientType: "Import wholesaler", location: "Chicago, IL",
@@ -170,7 +174,8 @@ window.FO_KISS = {
     },
     {
       id: "lis", sample: true, iata: "LIS", destination: "Lisbon", date: "21 Jan 2026",
-      stamp: "img/stamps/lisbon-stamp.png", stampWebp: "img/stamps/lisbon-stamp.webp",
+      stampHorizontal: "img/stamps/lisbon-LIS-horizontal.png", stampHorizontalWebp: "img/stamps/lisbon-LIS-horizontal.webp",
+      stampVertical: "img/stamps/lisbon-LIS-vertical.png", stampVerticalWebp: "img/stamps/lisbon-LIS-vertical.webp",
       stampAlt: "Lisbon destination stamp",
       type: "Off-peak award", program: "Flying Blue", cabin: "Business", region: "Europe",
       clientType: "Civil engineering firm", location: "Denver, CO",
@@ -191,7 +196,8 @@ window.FO_KISS = {
     },
     {
       id: "kef", sample: true, iata: "KEF", destination: "Reykjavik", date: "3 Jun 2026",
-      stamp: "img/stamps/reykjavik-stamp.png", stampWebp: "img/stamps/reykjavik-stamp.webp",
+      stampHorizontal: "img/stamps/reykjavik-KEF-horizontal.png", stampHorizontalWebp: "img/stamps/reykjavik-KEF-horizontal.webp",
+      stampVertical: "img/stamps/reykjavik-KEF-vertical.png", stampVerticalWebp: "img/stamps/reykjavik-KEF-vertical.webp",
       stampAlt: "Reykjavik destination stamp",
       type: "Positioning flight + award", program: "United", cabin: "Economy", region: "Europe",
       clientType: "Outdoor outfitter", location: "Boulder, CO",
@@ -212,29 +218,31 @@ window.FO_KISS = {
       ] }
     },
     {
-      id: "sjd", sample: true, iata: "SJD", destination: "Los Cabos", date: "11 Jul 2026",
-      stamp: "img/stamps/los-cabos-SJD-horizontal.png",
-      stampAlt: "Los Cabos destination stamp",
-      type: "Companion fare", program: "Alaska Airlines", cabin: "Economy", region: "Mexico",
-      clientType: "Landscaping company", location: "Tucson, AZ",
-      brief: "Two economy seats to Los Cabos, with the companion fare on the second seat.",
+      id: "rak", sample: true, iata: "RAK", destination: "Marrakech", date: "11 Jul 2026",
+      stampHorizontal: "img/stamps/marrakech-RAK-horizontal.png", stampHorizontalWebp: "img/stamps/marrakech-RAK-horizontal.webp",
+      stampVertical: "img/stamps/marrakech-RAK-vertical.png", stampVerticalWebp: "img/stamps/marrakech-RAK-vertical.webp",
+      stampAlt: "Marrakech destination stamp",
+      type: "Companion fare", program: "United", cabin: "Economy", region: "Africa",
+      clientType: "Landscaping company", location: "Atlanta, GA",
+      brief: "Two economy seats to Marrakech, with the companion fare on the second seat.",
       past: "Last time, the desk put the fuel spend on the card that fit it.",
-      seats: 2, points: 40000, taxes: 112, taxCurrency: "USD", cashFare: 1480,
+      seats: 2, points: 80000, taxes: 214, taxCurrency: "USD", cashFare: 3180,
       journey: [
-        { step: "The brief", line: "Two economy seats to Los Cabos, with the companion fare on the second seat." },
-        { step: "The hunt", line: "The desk booked the Alaska award and used the companion fare for the second seat." },
-        { step: "The snatch", line: "40,000 miles and $112 USD in taxes, for two seats." },
-        { step: "The seat", line: "2 seats. Los Cabos. The cash price was $1,480." }
+        { step: "The brief", line: "Two economy seats to Marrakech, with the companion fare on the second seat." },
+        { step: "The hunt", line: "The desk booked the United award and used the companion fare for the second seat." },
+        { step: "The snatch", line: "80,000 miles and $214 USD in taxes, for two seats." },
+        { step: "The seat", line: "2 seats. Marrakech. The cash price was $3,180." }
       ],
-      iiwi: { sample: true, score: 73, pillars: [
-        { name: "Value", score: 75, tone: "value" }, { name: "Quality", score: 68, tone: "quality" },
-        { name: "Timing", score: 78, tone: "timing" }, { name: "Certainty", score: 72, tone: "certainty" },
-        { name: "Ease", score: 74, tone: "ease" }
+      iiwi: { sample: true, score: 75, pillars: [
+        { name: "Value", score: 77, tone: "value" }, { name: "Quality", score: 70, tone: "quality" },
+        { name: "Timing", score: 76, tone: "timing" }, { name: "Certainty", score: 74, tone: "certainty" },
+        { name: "Ease", score: 73, tone: "ease" }
       ] }
     },
     {
       id: "jfk", sample: true, iata: "JFK", destination: "New York", date: "16 Sep 2026",
-      stamp: "img/stamps/new-york-stamp.png", stampWebp: "img/stamps/new-york-stamp.webp",
+      stampHorizontal: "img/stamps/new-york-JFK-horizontal.png", stampHorizontalWebp: "img/stamps/new-york-JFK-horizontal.webp",
+      stampVertical: "img/stamps/new-york-JFK-vertical.png", stampVerticalWebp: "img/stamps/new-york-JFK-vertical.webp",
       stampAlt: "New York destination stamp",
       type: "Points + cash", program: "Hyatt", cabin: "Hotel", region: "Northeast",
       clientType: "Law firm", location: "Boston, MA",
@@ -256,7 +264,8 @@ window.FO_KISS = {
     },
     {
       id: "syd", sample: true, iata: "SYD", destination: "Sydney", date: "8 Oct 2026",
-      stamp: "img/stamps/sydney-stamp.png", stampWebp: "img/stamps/sydney-stamp.webp",
+      stampHorizontal: "img/stamps/sydney-SYD-horizontal.png", stampHorizontalWebp: "img/stamps/sydney-SYD-horizontal.webp",
+      stampVertical: "img/stamps/sydney-SYD-vertical.png", stampVerticalWebp: "img/stamps/sydney-SYD-vertical.webp",
       stampAlt: "Sydney destination stamp",
       type: "Stopover", program: "American Airlines", cabin: "Business", region: "Oceania",
       clientType: "Solar installer", location: "Sacramento, CA",
@@ -277,7 +286,8 @@ window.FO_KISS = {
     },
     {
       id: "cpt", sample: true, iata: "CPT", destination: "Cape Town", date: "2 Nov 2026",
-      stamp: "img/stamps/cape-town-horizontal.png", stampWebp: "img/stamps/cape-town-horizontal.webp",
+      stampHorizontal: "img/stamps/cape-town-CPT-horizontal.png", stampHorizontalWebp: "img/stamps/cape-town-CPT-horizontal.webp",
+      stampVertical: "img/stamps/cape-town-CPT-vertical.png", stampVerticalWebp: "img/stamps/cape-town-CPT-vertical.webp",
       stampAlt: "Cape Town destination stamp",
       type: "Premium economy long-haul", program: "United", cabin: "Premium economy", region: "Africa",
       clientType: "Winery", location: "Walla Walla, WA",
