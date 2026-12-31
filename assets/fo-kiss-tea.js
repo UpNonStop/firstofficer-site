@@ -1,4 +1,4 @@
-/* Kiss and Tell. The album and every detail come from FO_KISS. */
+/* Kiss and Tell. The album, the comparison, and every detail come from FO_KISS. */
 (function () {
   'use strict';
 
@@ -6,10 +6,12 @@
   var reduce = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('fo-still');
   var filters = { type: '', program: '', cabin: '', region: '' };
   var highFirst = true;
+  var compareKey = 'iiwi';
+  var compareDir = 'desc';
   var lastFocus = null;
+  var activeId = '';
 
   function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
-  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
   function verdictFor(score) {
     if (score >= 75) return 'Worth it';
     if (score >= 50) return 'Fine';
@@ -29,8 +31,11 @@
     var months = entry.points / (spend * rate);
     return {
       cash: usd(entry.cashFare),
+      cashRaw: entry.cashFare,
       cpp: cpp.toFixed(1) + '¢',
+      cppRaw: cpp,
       oop: ((entry.taxes / entry.cashFare) * 100).toFixed(1) + '%',
+      oopRaw: (entry.taxes / entry.cashFare) * 100,
       store: usd(entry.points * 0.01),
       ret: (rate * cpp).toFixed(1) + '¢',
       months: months.toFixed(months % 1 ? 1 : 0),
@@ -79,14 +84,16 @@
     thead.appendChild(hr);
     table.appendChild(thead);
     var body = document.createElement('tbody');
-    [
+    var rows = [
       ['Cash avoided', fig.cash],
       ['Cents per point', fig.cpp],
-      ['Out of pocket, share of cash', fig.oop],
+      [entry.oopLabel || 'Out of pocket, share of cash', fig.oop],
       ['Card-store value at 1¢', fig.store],
       ['Return per $1 at 2 pts/$1', fig.ret],
       ['Months of spend', fig.months]
-    ].forEach(function (row) {
+    ];
+    if (entry.positioningFare) rows.push(['Positioning flight, paid in cash', usd(entry.positioningFare)]);
+    rows.forEach(function (row) {
       var tr = document.createElement('tr');
       var th = el('th', '', row[0]);
       th.setAttribute('scope', 'row');
@@ -102,7 +109,7 @@
     assume.appendChild(el('td', '', fig.spend + ' a month at ' + fig.rate + ' points per $1'));
     body.appendChild(assume);
     table.appendChild(body);
-    var note = el('p', 'kt-note', 'The months figure uses that labeled assumption. It is not a figure from the booking. Out of pocket is the taxes. Real, not typical. Individual results vary.');
+    var note = el('p', 'kt-note', 'The months figure uses that labeled assumption. It is not a figure from the booking. Out of pocket is the taxes, or the cash portion when the stay was points and cash. Real, not typical. Individual results vary.');
     var wrap = document.createElement('div');
     wrap.appendChild(table);
     wrap.appendChild(note);
@@ -150,7 +157,7 @@
     });
     board.appendChild(list);
     box.appendChild(board);
-    box.appendChild(el('p', 'kt-note', 'The score and the five pillars are mockup sample values.'));
+    box.appendChild(el('p', 'kt-note', 'The IIWI score belongs to this redemption. The score and the five pillars are mockup sample values.'));
     return box;
   }
 
@@ -169,14 +176,24 @@
   function detailBody(entry, withStamp) {
     var body = document.createElement('div');
     body.appendChild(el('p', 'kt-sample', 'MOCKUP SAMPLE'));
-    if (withStamp) {
+    if (withStamp && entry.stamp) {
       var art = el('div', 'kt-sheet-stamp');
       art.appendChild(stampPicture(entry, true));
       body.appendChild(art);
+    } else if (entry.photo) {
+      var photo = el('figure', 'kt-sheet-photo');
+      var photoImg = document.createElement('img');
+      photoImg.src = entry.photo;
+      photoImg.alt = entry.photoAlt || entry.destination;
+      photo.appendChild(photoImg);
+      if (entry.photoCaption) photo.appendChild(el('figcaption', '', entry.photoCaption));
+      body.appendChild(photo);
     }
     var title = el('h2', '', entry.destination);
     title.id = 'kt-sheet-title';
+    title.setAttribute('tabindex', '-1');
     body.appendChild(title);
+    if (entry.date) body.appendChild(el('p', 'kt-date', entry.date));
     var facets = [entry.type, entry.program, entry.cabin, entry.region].filter(Boolean);
     if (facets.length) {
       var meta = el('p', 'kt-facets');
@@ -233,8 +250,10 @@
       btn.appendChild(chip);
       btn.appendChild(el('strong', '', stamp.destination));
       btn.appendChild(el('span', 'kt-stamp-meta', stamp.type));
-      btn.setAttribute('aria-label', stamp.destination + ' stamp, IIWI ' + stamp.iiwi.score + '. Open the detail.');
-      btn.addEventListener('click', function () { openSheet(stamp, btn); });
+      btn.setAttribute('data-story', stamp.id);
+      btn.setAttribute('aria-pressed', activeId === stamp.id ? 'true' : 'false');
+      btn.setAttribute('aria-label', stamp.destination + ' stamp. ' + stamp.type + ' redemption. IIWI ' + stamp.iiwi.score + ' for this redemption. Open the story.');
+      btn.addEventListener('click', function () { openStory(stamp, btn); });
       rail.appendChild(btn);
     });
     if (count) count.textContent = rows.length === 1 ? '1 stamp' : rows.length + ' stamps';
@@ -289,23 +308,129 @@
     });
   }
 
+  function compareValue(stamp, key) {
+    var fig = figures(stamp);
+    if (key === 'destination') return stamp.destination;
+    if (key === 'type') return stamp.type;
+    if (key === 'date') return stamp.date;
+    if (key === 'cpp') return fig.cppRaw;
+    if (key === 'cash') return fig.cashRaw;
+    if (key === 'oop') return fig.oopRaw;
+    return stamp.iiwi.score;
+  }
+
+  function sortedCompare() {
+    return DATA.stamps.slice().sort(function (a, b) {
+      var av = compareValue(a, compareKey);
+      var bv = compareValue(b, compareKey);
+      var cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
+      return compareDir === 'asc' ? cmp : -cmp;
+    });
+  }
+
+  function renderCompare() {
+    var root = document.getElementById('kt-compare');
+    if (!root) return;
+    root.innerHTML = '';
+    var table = el('table', 'kt-compare-table');
+    var cap = el('caption', '', 'Comparison of the ten sample stamp stories.');
+    table.appendChild(cap);
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    [
+      ['destination', 'Destination'],
+      ['type', 'Type'],
+      ['date', 'Date'],
+      ['cpp', 'Cents per point'],
+      ['cash', 'Cash avoided'],
+      ['oop', 'Out of pocket'],
+      ['iiwi', 'IIWI']
+    ].forEach(function (col) {
+      var th = document.createElement('th');
+      th.setAttribute('scope', 'col');
+      var btn = el('button', 'kt-textbtn', col[1]);
+      btn.type = 'button';
+      var active = compareKey === col[0];
+      th.setAttribute('aria-sort', active ? (compareDir === 'asc' ? 'ascending' : 'descending') : 'none');
+      if (active) btn.setAttribute('aria-pressed', 'true');
+      btn.addEventListener('click', function () {
+        if (compareKey === col[0]) compareDir = compareDir === 'asc' ? 'desc' : 'asc';
+        else {
+          compareKey = col[0];
+          compareDir = (col[0] === 'destination' || col[0] === 'type' || col[0] === 'date') ? 'asc' : 'desc';
+        }
+        renderCompare();
+      });
+      th.appendChild(btn);
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var body = document.createElement('tbody');
+    sortedCompare().forEach(function (stamp) {
+      var fig = figures(stamp);
+      var tr = document.createElement('tr');
+      var dest = document.createElement('th');
+      dest.setAttribute('scope', 'row');
+      var open = el('button', 'kt-textbtn kt-compare-open', stamp.destination);
+      open.type = 'button';
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.setAttribute('data-story', stamp.id);
+      open.addEventListener('click', function () { openStory(stamp, open); });
+      dest.appendChild(open);
+      tr.appendChild(dest);
+      [stamp.type, stamp.date, fig.cpp, fig.cash, fig.oop, String(stamp.iiwi.score)].forEach(function (value) {
+        tr.appendChild(el('td', '', value));
+      });
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    root.appendChild(table);
+  }
+
   function focusables(panel) {
     return [].slice.call(panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (node) {
       return !node.disabled && node.offsetParent !== null;
     });
   }
 
-  function openSheet(stamp, opener) {
+  function setActiveStory(id) {
+    activeId = id || '';
+    document.querySelectorAll('[data-story]').forEach(function (node) {
+      var on = !!activeId && node.getAttribute('data-story') === activeId;
+      node.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) node.setAttribute('aria-current', 'true');
+      else node.removeAttribute('aria-current');
+    });
+  }
+
+  function clearDetail() {
+    var body = document.getElementById('kt-sheet-body');
+    if (body) body.innerHTML = '';
+    var title = document.getElementById('kt-sheet-title');
+    if (title) title.textContent = '';
+  }
+
+  function fill(story) {
+    var body = document.getElementById('kt-sheet-body');
+    clearDetail();
+    if (!body || !story) return;
+    body.appendChild(detailBody(story, !!story.stamp));
+    setActiveStory(story.id);
+  }
+
+  function openStory(story, opener) {
     var sheet = document.getElementById('kt-sheet');
     var panel = sheet.querySelector('.kt-sheet-panel');
-    var body = document.getElementById('kt-sheet-body');
     lastFocus = opener || document.activeElement;
-    body.innerHTML = '';
-    body.appendChild(detailBody(stamp, true));
+    fill(story);
     sheet.hidden = false;
     document.body.classList.add('kt-lock');
     document.getElementById('main').setAttribute('inert', '');
-    panel.focus();
+    panel.scrollTop = 0;
+    var heading = document.getElementById('kt-sheet-title');
+    if (heading) heading.focus();
+    else panel.focus();
   }
 
   function closeSheet() {
@@ -314,6 +439,8 @@
     sheet.hidden = true;
     document.body.classList.remove('kt-lock');
     document.getElementById('main').removeAttribute('inert');
+    clearDetail();
+    setActiveStory('');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
@@ -333,6 +460,8 @@
       }
       if (e.key !== 'Tab') return;
       var nodes = focusables(panel);
+      var heading = document.getElementById('kt-sheet-title');
+      if (heading) nodes.unshift(heading);
       if (!nodes.length) return;
       var first = nodes[0];
       var last = nodes[nodes.length - 1];
@@ -370,6 +499,12 @@
       iiwi.innerHTML = '';
       iiwi.appendChild(iiwiBlock(bali));
     }
+    var openBali = document.getElementById('kt-bali-open');
+    if (openBali) {
+      openBali.setAttribute('data-story', bali.id);
+      openBali.setAttribute('aria-pressed', 'false');
+      openBali.addEventListener('click', function () { openStory(bali, openBali); });
+    }
   }
 
   function dressFooter() {
@@ -379,9 +514,19 @@
     if (fine) fine.textContent = 'Real, not typical. Individual results vary. An educational tool, not a licensed financial advisor, investment advisor or fiduciary.';
   }
 
+  function tintChrome() {
+    var header = document.getElementById('fo-header');
+    if (!header || !header.shadowRoot || header.shadowRoot.getElementById('kt-tint')) return;
+    var style = document.createElement('style');
+    style.id = 'kt-tint';
+    style.textContent = '.tick.chat span.lg{background:#FAF6EE}';
+    header.shadowRoot.appendChild(style);
+  }
+
   if (DATA && DATA.stamps) {
     renderFilters();
     renderAlbum();
+    renderCompare();
     fillBali();
     bindSheet();
     var sort = document.getElementById('kt-sort');
@@ -393,8 +538,9 @@
     });
   }
   dressFooter();
-  setTimeout(dressFooter, 400);
-  setTimeout(dressFooter, 1200);
+  tintChrome();
+  setTimeout(function () { dressFooter(); tintChrome(); }, 400);
+  setTimeout(function () { dressFooter(); tintChrome(); }, 1200);
 
   var a = document.querySelector('.kt-layer-a');
   var b = document.querySelector('.kt-layer-b');
