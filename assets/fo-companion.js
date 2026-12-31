@@ -1413,6 +1413,8 @@
 
   function closeBox() {
     settleNote(true);
+    /* A close keeps the invitation quiet for the rest of this visit. The round button stays. */
+    markWhispersOff();
     state.open = false;
     state.noteOpen = false;
     render(false);
