@@ -47,7 +47,6 @@
     section: "",
     askSeq: 0,
     corner: "br",
-    complianceOpen: false,
     noteSeen: false,
     noteShownAt: 0,
     noteOpen: false,
@@ -179,7 +178,6 @@
     if (state.noteSeen || !state.noteShownAt) return;
     if (needsTime && Date.now() - state.noteShownAt < NOTE_READ_MS) return;
     state.noteSeen = true;
-    state.complianceOpen = false;
     try { localStorage.setItem(NOTE_KEY, noteFingerprint()); } catch (e) {
       try { sessionStorage.setItem(NOTE_KEY, noteFingerprint()); } catch (err) {}
     }
@@ -1080,15 +1078,10 @@
     if (!state.noteShownAt) state.noteShownAt = Date.now();
     var href = esc(complianceHref());
     if (mobile) {
-      var open = !!state.complianceOpen;
       return (
-        '<aside class="foc-compliance foc-mob-compliance' + (open ? " is-open" : "") + '" data-foc-compliance role="note">' +
+        '<aside class="foc-compliance foc-mob-compliance is-open" data-foc-compliance role="note">' +
           '<div class="foc-compliance-copy">' +
-            "<p>" + esc(COMPLIANCE_COPY_MOBILE) +
-              ' <button type="button" class="foc-compliance-more" data-foc-compliance-more aria-expanded="' + (open ? "true" : "false") + '">' +
-                (open ? "Less" : "Details") +
-              "</button>" +
-            "</p>" +
+            "<p>" + esc(COMPLIANCE_COPY_MOBILE) + "</p>" +
             '<div class="foc-mob-compliance-rest">' +
               "<p>" + esc(COMPLIANCE_COPY_MOBILE_MORE) + ' <a href="' + href + '">Important information</a></p>' +
             "</div>" +
@@ -1548,17 +1541,6 @@
         if (inp) inp.value = "";
         state.draft = "";
         handleQuestion(val, false);
-      });
-    }
-    var more = root.querySelector("[data-foc-compliance-more]");
-    if (more) {
-      more.addEventListener("click", function (e) {
-        e.preventDefault();
-        state.complianceOpen = !state.complianceOpen;
-        var note = root.querySelector("[data-foc-compliance]");
-        if (note) note.classList.toggle("is-open", state.complianceOpen);
-        more.setAttribute("aria-expanded", state.complianceOpen ? "true" : "false");
-        more.textContent = state.complianceOpen ? "Less" : "Details";
       });
     }
   }
