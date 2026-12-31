@@ -167,6 +167,10 @@ def check(root):
         want = re.sub(r"\s+", " ", r["text"])
         for p in content:
             if want not in text[p]:
+                # Kiss and Tell pages are the founder's own trip, so the fictional-owner line must not appear.
+                if p.startswith("kiss-and-tell") and want.startswith("Every owner shown is a fictional example"):
+                    if "An educational tool, not a licensed financial advisor, investment advisor or fiduciary." in text[p]:
+                        continue
                 fails.append(f"required line missing ({r.get('why', '')})\n      {p}: \"{want[:90]}\"")
     counts["content pages"] = len(content)
     counts["required lines"] = len(reg.get("required_lines", []))
