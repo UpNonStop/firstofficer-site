@@ -1,68 +1,215 @@
-// The bank page, walked in a stand-in browser with a stand-in server. node connect.test.cjs <site folder>
-const {JSDOM}=require("jsdom"),fs=require("fs"),path=require("path"),root=process.argv[2];
-const html=fs.readFileSync(path.join(root,"connect.html"),"utf8").replace(/<link rel="(?:stylesheet|preload)"[^>]*>/g,"").replace(/<script src[^>]*><\/script>/,""),js=fs.readFileSync(path.join(root,"assets/fo-connect.js"),"utf8");
-let bad=0,n=0;const ok=(w,c,x)=>{n++;if(!c)bad++;console.log((c?"pass ":"FAIL ")+w+(c?"":"  "+JSON.stringify(x||"").slice(0,300)))};
-const WORDS="What the desk can see. Transactions and names. What the desk cannot do. Move money. Who helps the desk. An outside provider. The privacy policy says what it may keep and for how long. How long we keep it. While connected. I allow read-only access to the accounts I choose.";
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function page(url,srv,o={}){
-  const calls=[],gone=[];
-  const d=new JSDOM(html,{url:"https://firstofficer.upnonstop.com/connect"+url,runScripts:"outside-only",pretendToBeVisual:true}),w=d.window;
-  Object.entries(o.session||{}).forEach(([k,v])=>w.sessionStorage.setItem("fo.cx."+k,JSON.stringify({v,x:Date.now()+6e4})));
-  w.foTick=o.tick||15;w.foGo=u=>gone.push(u);w.scrollTo=()=>{};
-  if(!o.nokey){w.PublicKeyCredential=function(){};const b=()=>new Uint8Array([1,2,250]).buffer;Object.defineProperty(w.navigator,"credentials",{value:{create:async a=>{calls.push(["key","create",a]);if(o.shut)throw Object.assign(new Error("x"),{name:"NotAllowedError"});return{id:"c",rawId:b(),type:"public-key",response:{clientDataJSON:b(),attestationObject:b()}}},get:async a=>{calls.push(["key","get",a]);return{id:"c",rawId:b(),type:"public-key",response:{clientDataJSON:b(),authenticatorData:b(),signature:b(),userHandle:null}}}}})}
-  w.fetch=async(u,i)=>{const body=i&&i.body?JSON.parse(i.body):null,fn=String(u).split("/v1/")[1].split("?")[0];calls.push([fn,body&&body.action,body]);
-    if(o.offline)throw new Error("offline");
-    let r=srv[(fn==="fo-plaid-link"||fn==="fo-webauthn")?body.action:fn];if(typeof r==="function")r=r(body,calls);
-    if(!r)r=fn==="fo-webauthn"?(body.action==="options"?{ok:true,mode:o.mode||"register",challenge_ref:"r1",options:{challenge:"AQL6",user:{id:"AQI"},excludeCredentials:[],allowCredentials:[{id:"AQI",type:"public-key"}]}}:{ok:true,mfa:"proof"}):{ok:false,error:"none",_s:404};
-    const s=r._s||200;return{status:s,ok:s<400,json:async()=>r}};
-  w.eval(js);await sleep(o.settle||60);
-  const t=()=>w.document.getElementById("main").textContent,b=x=>[...w.document.querySelectorAll("#main button,#main a")].find(e=>e.textContent===x);
-  return{w,t,b,calls,gone,tap:async x=>{const e=b(x);if(!e)throw new Error("no button "+x+" in: "+t().slice(0,200));e.click();await sleep(60)},did:a=>calls.filter(c=>c[1]===a)};
+// The bank page, walked in a stand-in browser. The stand-in desk answers in the order and shape of fo-plaid-link,
+// fo-connection-state and fo-webauthn: the link first, then the plan, then the switch, then the phone's proof, then the action.
+//   NODE_PATH=<with jsdom> node tools/test_connect_page.cjs [site folder]
+const {JSDOM}=require("jsdom"),fs=require("fs"),path=require("path"),root=process.argv[2]||path.join(__dirname,"..");
+const read=f=>fs.readFileSync(path.join(root,f),"utf8"),raw=read("connect.html"),js=read("assets/fo-connect.js"),css=read("assets/fo-connect.css");
+// jsdom reads <noscript> even with scripts on; a browser does not
+const html=raw.replace(/<noscript>[\s\S]*?<\/noscript>/g,"").replace(/<link rel="(?:stylesheet|preload)"[^>]*>/g,"").replace(/<script src[^>]*><\/script>/,"");
+let bad=0,n=0;const ok=(w,c,x)=>{n++;if(!c)bad++;console.log((c?"pass ":"FAIL ")+w+(c?"":"  "+JSON.stringify(x===undefined?"":x).slice(0,400)))};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),TICK=15;
+// the words on record (crm.consent_wording, plaid_read web-v1)
+const WORDS="What the desk can see. Transactions, merchant names and category codes, statement balances and card names, for the accounts you choose. It reads up to a year of past transactions, then new ones. What the desk cannot do. Move money, pay bills, open or close accounts, apply for credit, or sign in as you. Who helps the desk. To read statements and write replies, First Officer uses an AI language service run by an outside provider, named in our privacy policy. It gets only the parts each job needs and cannot train on your data. The privacy policy says what it may keep and for how long. How long we keep it. While the account is connected. Disconnect and we stop reading it and delete what we read. I allow read-only access to the accounts I choose.";
+const READY={ok:true,status:"ready",purchases:214,from:"2026-10-04",to:"2026-12-30",totalCents:4821090,kinds:[{kind:"Advertising",cents:2210000,purchases:40,mostOn:"Visa ending 4242"},{kind:"Travel",cents:900000,purchases:12,mostOn:null}]};
+const chase={provider:"plaid",account:"Chase (item_c1)",status:"active"},amex={provider:"plaid",account:"Amex (item_a1)",status:"reauth_required"};
+
+/* links: "first*" opens everything, "back*" is the way back from Plaid (finalize, state and first look only), anything else has run out.
+   d.bank walks what Plaid's session says on each finalize: "open", "left", "notice" (the notice has it, not stored yet), "done". */
+function desk(d={}){
+  d=Object.assign({live:false,on:true,tier:"signature",consent:true,banks:[],bank:["done"],looks:[{ok:true,status:"reading"}],version:"web-v1",proofs:["proof","appproof","lookproof"],stored:false,has:false,adds:chase,over:{}},d);
+  const no=(s,error,more)=>({_s:s,ok:false,error,...more}),good=t=>/^(first|back)/.test(t||""),next=a=>a.length>1?a.shift():a[0];
+  const spend=()=>({status:d.tier==="signature"?(d.banks.length?"active":"available"):"locked_tier",enabled:true,cap:50,connected:d.banks.length,accounts:d.banks});
+  d.answer=(fn,body,url)=>{
+    const over=d.over[body?body.action:fn];if(over){const r=typeof over==="function"?over(body):over;if(r)return r}
+    if(fn==="fo-connection-state")return good(url.searchParams.get("t"))?{tier:d.tier,persona:{first_name:"Dana"},rungs:{snapshots:{status:"available"},inbox:{status:"available",accounts:[]},spend:spend()}}:{_s:401,error:"invalid_or_expired_token"};
+    if(!good(body.t))return no(401,"invalid_or_expired_token");
+    const back=/^back/.test(body.t);
+    if(fn==="fo-webauthn"){
+      if(back)return no(401,"invalid_or_expired_token");
+      return body.action==="options"?{ok:true,mode:d.mode||"register",challenge_ref:"r1",options:{challenge:"AQL6",user:{id:"AQI"},excludeCredentials:[],allowCredentials:[{id:"AQI",type:"public-key"}]}}:{ok:true,mfa:"proof"};
+    }
+    const a=body.action,proved=d.proofs.includes(body.mfa);
+    if(back&&!["finalize","state","first_look"].includes(a))return no(401,"invalid_or_expired_token");
+    if(d.tier!=="signature")return no(403,"locked_tier");
+    if(d.live)return a==="finalize"||proved?no(400,"unknown_action"):no(401,"mfa_required");
+    if(a==="state")return d.on?{ok:true,consent:d.consent,version:d.version,words:WORDS}:no(404,"off");
+    if(a==="first_look"){if(!d.on)return no(404,"off");if(!proved&&!(back&&d.stored))return no(401,"mfa_required");return d.consent?next(d.looks):no(403,"consent_required")}
+    if(a!=="finalize"&&!proved)return no(401,"mfa_required");
+    if(a==="consent"){if(body.version!==d.version)return no(422,"bad_version");d.consent=body.granted===true;return{ok:true}}
+    if(a==="create_link_token"){if(!body.reconnect&&!d.consent)return no(403,"consent_required");return{ok:true,hosted_link_url:"https://secure.plaid.com/hl/abc",link_token:"link-1"}}
+    if(a==="finalize"){
+      if(!body.link_token)return no(400,"missing_link_token");
+      if(!d.consent)return no(403,"consent_required");
+      if(d.stored)return{ok:true,stored:1,already:true};
+      const s=next(d.bank);
+      if(s==="open")return no(404,"no_public_token_yet",{closed:false});
+      if(s==="left")return no(404,"no_public_token_yet",{closed:true});
+      if(s==="notice")return no(202,"still_linking");
+      d.stored=true;d.banks=d.banks.concat(d.adds);return{ok:true,stored:1};
+    }
+    if(a==="reconnected"){const b=d.banks.find(x=>x.account===body.item);if(!b)return no(404,"unknown_item");if(d.signedOut)return no(409,"still_signed_out");d.banks=d.banks.map(x=>x===b?{...b,status:"active"}:x);return{ok:true}}
+    return no(400,"unknown_action");
+  };
+  return d;
 }
-const conn=(accounts=[],status="available")=>({tier:"signature",persona:{first_name:"Dana"},rungs:{spend:{status,accounts}}});
-const base=()=>({state:{ok:true,consent:false,version:"web-v1",words:WORDS},"fo-connection-state":conn(),consent:{ok:true},create_link_token:{ok:true,hosted_link_url:"https://secure.plaid.com/hl/abc",link_token:"link-1"},first_look:{ok:true,status:"reading"}});
-const READY={ok:true,status:"ready",purchases:214,days:88,totalCents:4821090,kinds:[{kind:"Advertising",cents:2210000,purchases:40,mostOn:"Visa 4242"},{kind:"Travel",cents:900000,purchases:12,mostOn:null}]};
-const safe=(name,f)=>f().catch(e=>ok(name+" (ran)",false,e.message));
-Promise.all([
-safe("start",async()=>{const p=await page("?t=tok",base()),d=p.w.document;
-  ok("the owner's name and the bank words show",/Dana, connect your bank/.test(p.t())&&/What the desk cannot do\. Move money\./.test(p.t()),p.t());
-  ok("the words are the ones on record, none dropped",(d.getElementById("cx-words").textContent.replace(/\s+/g," ")+" "+d.querySelector(".cx-tick").textContent).replace(/\s/g,"")===WORDS.replace(/\s/g,""),d.getElementById("cx-words").textContent);
-  const y=d.getElementById("cx-yes");ok("the box starts empty and the button waits for it",!y.checked&&p.b("Choose your bank").disabled);
+const NOTALLOWED=()=>Object.assign(new Error("x"),{name:"NotAllowedError"});
+async function page(url,d,o={}){
+  const calls=[],gone=[],copied=[],w=new JSDOM(html,{url:"https://firstofficer.upnonstop.com/connect"+url,runScripts:"outside-only",pretendToBeVisual:true}).window,D=w.document;
+  Object.entries(o.tab||{}).forEach(([k,v])=>w.sessionStorage.setItem(k,v));Object.entries(o.disk||{}).forEach(([k,v])=>w.localStorage.setItem(k,v));
+  Object.entries(o.kept||{}).forEach(([k,v])=>w.sessionStorage.setItem("fo.cx."+k,JSON.stringify({v,x:Date.now()+6e4})));
+  w.foTick=TICK;w.foLimit=o.limit||2000;w.foGo=u=>gone.push(u);w.scrollTo=()=>{};
+  if(o.clip)Object.defineProperty(w.navigator,"clipboard",{value:{writeText:async x=>{if(o.clip==="refused")throw NOTALLOWED();copied.push(x)}}});
+  const p={w,D,calls,gone,copied,shut:o.shut||0};
+  if(!o.nokey){const b=()=>new Uint8Array([1,2,250]).buffer,key=k=>async a=>{calls.push(["key",k,a]);if(p.shut-->0)throw NOTALLOWED();return{id:"c",rawId:b(),type:"public-key",response:{clientDataJSON:b(),attestationObject:b(),authenticatorData:b(),signature:b(),userHandle:null}}};
+    w.PublicKeyCredential=function(){};Object.defineProperty(w.navigator,"credentials",{value:{create:key("create"),get:key("get")}})}
+  w.fetch=(u,i={})=>new Promise((yes,no)=>{
+    const at=new URL(u),fn=at.pathname.split("/v1/")[1],body=i.body?JSON.parse(i.body):null;calls.push([fn,body&&body.action,body]);
+    if(i.signal)i.signal.addEventListener("abort",()=>no(new Error("aborted")));
+    const r=d.answer(fn,body,at);if(r==="hang")return;if(r==="drop")return no(new TypeError("Failed to fetch"));
+    setTimeout(()=>yes({status:r._s||200,ok:(r._s||200)<400,json:async()=>{const{_s,...j}=r;return j}}),0)});
+  w.eval(js);
+  Object.assign(p,{t:()=>D.getElementById("main").textContent.replace(/\s+/g," "),h:()=>(D.querySelector("#main h1")||{textContent:""}).textContent,
+    b:x=>[...D.querySelectorAll("#main button,#main a")].find(e=>e.textContent===x),did:a=>calls.filter(c=>c[1]===a),
+    till:async(f,ms=1500)=>{const e=Date.now()+ms;while(Date.now()<e){if(f())return true;await sleep(5)}return false},
+    tap:async x=>{const e=p.b(x);if(!e)throw new Error("no button "+x+" in: "+p.t().slice(0,300));e.click();await sleep(60)},
+    allow:()=>{const y=D.getElementById("cx-yes");y.click();y.dispatchEvent(new w.Event("change"))},
+    note:()=>(D.querySelector("#main .cx-err")||{textContent:""}).textContent,
+    tab:()=>Object.fromEntries(Object.keys(w.sessionStorage).map(k=>[k,w.sessionStorage.getItem(k)])),disk:()=>Object.fromEntries(Object.keys(w.localStorage).map(k=>[k,w.localStorage.getItem(k)]))});
+  await sleep(o.settle||60);return p;
+}
+const BACK="?t=back1&status=connected_spend&finalize=1",safe=(name,f)=>()=>f().catch(e=>ok(name+" (ran)",false,e.message));
+/* to Plaid and back in the same tab, as a phone does it */
+async function round(d,o={}){const p=await page("?t=first1",d);if(p.D.getElementById("cx-yes"))p.allow();await p.tap(d.banks.length?"Connect another":"Choose your bank");return page(BACK,d,{tab:p.tab(),disk:p.disk(),settle:o.settle||120})}
+
+/* one after the other: they are timed */
+(async list=>{for(const f of list)await f()})([
+safe("start",async()=>{const d=desk({consent:false}),p=await page("?t=first1",d);
+  ok("the owner's name and the bank words show",/Dana, connect your bank/.test(p.t())&&/What the desk cannot do\. Move money, pay bills/.test(p.t()),p.t());
+  ok("the words are the ones on record, none dropped",(p.D.getElementById("cx-words").textContent+p.D.querySelector(".cx-tick").textContent).replace(/\s/g,"")===WORDS.replace(/\s/g,""));
+  ok("the box starts empty and the button waits for it",!p.D.getElementById("cx-yes").checked&&p.b("Choose your bank").disabled);
   p.b("Choose your bank").click();await sleep(30);ok("nothing is recorded without the tick",!p.did("consent").length&&!p.gone.length);
-  y.click();y.dispatchEvent(new p.w.Event("change"));await p.tap("Choose your bank");
+  p.allow();await p.tap("Choose your bank");
   const order=p.calls.map(c=>c[1]).filter(x=>["create","verify","consent","create_link_token"].includes(x));
   ok("phone check, then the yes, then the bank, in that order",order.join()==="create,verify,consent,create_link_token",order);
-  ok("the yes carries the version read",p.did("consent")[0][2].version==="web-v1"&&p.did("consent")[0][2].granted===true&&p.did("consent")[0][2].mfa==="proof");
+  const c=p.did("consent")[0][2];ok("the yes carries the version read",c.version==="web-v1"&&c.granted===true&&c.mfa==="proof",c);
   ok("and it opens Plaid's own page",p.gone[0]==="https://secure.plaid.com/hl/abc",p.gone);
-  ok("the link is kept for the way back, no proof on disk",/link-1/.test(p.w.localStorage.getItem("fo.cx.link"))&&!p.w.localStorage.getItem("fo.cx.mfa"));}),
-safe("app",async()=>{const s=base();s.state.consent=true;const p=await page("?t=tok&from=app#m=appproof",s);
-  ok("from the app: the proof leaves the address bar",p.w.location.hash===""&&!/appproof/.test(p.w.location.href));
-  ok("already allowed: only the button",/You already allowed this/.test(p.t())&&!p.w.document.getElementById("cx-yes"));
+  ok("the link is kept for the way back; no proof and no bank page link on disk",/link-1/.test(p.disk()["fo.cx.link"])&&!p.disk()["fo.cx.mfa"]&&!/first1/.test(JSON.stringify(p.disk())),p.disk());
+  ok("the page says the desk is software, and promises no time",/The desk is software/.test(p.t())&&!/minutes after|brings? your first/i.test(p.t()+js),p.t());}),
+safe("app",async()=>{const p=await page("?t=first1&from=app#m=appproof",desk());
+  ok("from the app: link and proof leave the address bar",p.w.location.href==="https://firstofficer.upnonstop.com/connect",p.w.location.href);
+  ok("already allowed: only the button",/You already allowed this/.test(p.t())&&!p.D.getElementById("cx-yes"));
   await p.tap("Choose your bank");ok("no second phone check",!p.did("options").length&&!p.did("create").length&&p.did("create_link_token")[0][2].mfa==="appproof");
-  ok("a way back to the app shows",!p.w.document.getElementById("cx-app").hidden);}),
-safe("evil",async()=>{const s=base();s.state.consent=true;s.create_link_token={ok:true,hosted_link_url:"https://plaid.com.evil.example/x",link_token:"l"};const p=await page("?t=tok",s);await p.tap("Choose your bank");ok("it opens nothing but Plaid",!p.gone.length&&/Nothing was linked/.test(p.t()),p.t());}),
-safe("shut",async()=>{const s=base();s.state.consent=true;const p=await page("?t=tok",s,{shut:true});await p.tap("Choose your bank");ok("phone check closed: says so, can try again",/closed before it finished/.test(p.t())&&!p.b("Choose your bank").disabled&&!p.did("create_link_token").length,p.t());}),
-safe("nokey",async()=>{const s=base();s.state.consent=true;const p=await page("?t=tok",s,{nokey:true});await p.tap("Choose your bank");ok("a window that can't check: sends to the phone's own browser",/Safari or Chrome/.test(p.t()),p.t());}),
-safe("stale",async()=>{const s=base();s.state.consent=true;let k=0;s.create_link_token=()=>k++?{ok:true,hosted_link_url:"https://secure.plaid.com/hl/2",link_token:"l2"}:{_s:401,ok:false,error:"mfa_required"};const p=await page("?t=tok#m=old",s,{mode:"authenticate"});await p.tap("Choose your bank");ok("an old proof is checked again, once",p.did("get").length===1&&p.gone[0]==="https://secure.plaid.com/hl/2",p.calls.map(c=>c[1]));}),
-safe("words",async()=>{const s=base();s.consent={_s:422,ok:false,error:"stale_version"};const p=await page("?t=tok",s),y=p.w.document.getElementById("cx-yes");y.click();y.dispatchEvent(new p.w.Event("change"));await p.tap("Choose your bank");ok("the words changed meanwhile: asked again, box empty",/words changed/.test(p.t())&&!p.w.document.getElementById("cx-yes").checked&&!p.gone.length,p.t());}),
-safe("expired",async()=>{const s=base();s.state={_s:401,ok:false,error:"invalid_or_expired_token"};const p=await page("?t=tok",s);ok("a link that ran out says how to get a fresh one",/has run out/.test(p.t())&&/Reply CONNECT/.test(p.t()));const a=await page("?t=tok&from=app",s);ok("and in the app it says the app's way",/tap Connect your bank/.test(a.t())&&!/CONNECT/.test(a.t()),a.t());}),
-safe("off",async()=>{const s=base();s.state={_s:404,ok:false,error:"off"};const p=await page("?t=tok",s);ok("switched off: honest, and no bank button",/isn't open yet/.test(p.t())&&!p.b("Choose your bank"),p.t());}),
-safe("offline",async()=>{const p=await page("?t=tok",base(),{offline:true});ok("no connection: says so with a retry",/couldn't load/.test(p.t())&&!!p.b("Try again"),p.t());}),
-safe("full",async()=>{const s=base();s["fo-connection-state"]=conn([],"at_capacity");const p=await page("?t=tok",s);ok("no spot left: says so",/Every bank spot is taken/.test(p.t()),p.t());}),
-safe("finish",async()=>{const s=base();let k=0;s.finalize=()=>++k<3?{_s:404,ok:false,error:"no_public_token_yet"}:{ok:true,stored:1,look:"lookproof"};s["fo-connection-state"]=conn([{account:"Chase (item_x1)",status:"active"}],"active");let f=0;s.first_look=()=>++f<3?{ok:true,status:"reading"}:READY;
-  const p=await page("?t=tok2&status=connected_spend&finalize=1",s,{session:{link:"link-1"},settle:260});
-  ok("back from the bank: waits for Plaid, then linked",k===3&&/Your bank is linked/.test(p.t()),[k,p.t()]);
-  ok("the bank shows by its name, no internal id",/Chase/.test(p.t())&&!/item_x1/.test(p.t()));
-  ok("the first look arrives by itself",/\$48,211/.test(p.t())&&/214 purchases over the last 88 days/.test(p.t())&&/Mostly on Visa 4242/.test(p.t()),p.t());
-  ok("the look used its own proof",p.did("first_look")[0][2].mfa==="lookproof");
-  ok("a reload won't finish twice",!/finalize/.test(p.w.location.href)&&!p.w.localStorage.getItem("fo.cx.link"));}),
-safe("closed",async()=>{const s=base();s.finalize={_s:404,ok:false,error:"no_public_token_yet"};const p=await page("?t=tok2&finalize=1",s,{session:{link:"link-1"},settle:320});ok("closed early: nothing linked, and why",/Nothing is linked yet/.test(p.t())&&p.did("finalize").length===8,p.t());await p.tap("Start over");ok("start over goes to the start",/connect your bank/.test(p.t()),p.t());}),
-safe("webhook first",async()=>{const s=base();s.finalize={_s:409,ok:false,error:"token_already_used"};s["fo-connection-state"]=conn([{account:"Chase (i)",status:"active"}],"active");const p=await page("?t=tok2&finalize=1",s,{session:{link:"link-1"}});ok("already linked by the notice: shown as linked, not an error",/is linked/.test(p.t()),p.t());ok("no proof: figures wait for the phone check",!!p.b("Show my first look")&&!p.did("first_look").length);s.first_look=READY;await p.tap("Show my first look");await sleep(60);ok("then they show",/\$48,211/.test(p.t()),p.t());}),
-safe("again",async()=>{const s=base();s.state.consent=true;s["fo-connection-state"]=conn([{account:"Amex (i9)",status:"reauth_required"}],"active");const p=await page("?t=tok#m=pp",s);ok("a bank that signed out says so",/wants you to sign in again/.test(p.t()),p.t());await p.tap("Sign in again");ok("sign in again opens that bank",p.did("create_link_token")[0][2].reconnect==="Amex (i9)"&&p.gone.length===1);
-  let done=false;s.reconnected=()=>done?{ok:true}:{_s:409,ok:false,error:"still_signed_out"};const r=await page("?t=tok3&status=reconnected_spend&again=1",s,{session:{again:"Amex (i9)",mfa:"pp"}});ok("closed early: not called back",/still wants a sign-in/.test(r.t()),r.t());
-  done=true;s["fo-connection-state"]=conn([{account:"Amex (i9)",status:"active"}],"active");const g=await page("?t=tok3&again=1",s,{session:{again:"Amex (i9)"}});ok("no proof: one check first",/One last check/.test(g.t())&&!g.did("reconnected").length,g.t());await g.tap("Finish signing in again");ok("then it's back",g.did("reconnected")[0][2].item==="Amex (i9)"&&/Connected, read-only/.test(g.t()),g.t());}),
-safe("off again",async()=>{const s=base();s.state.consent=true;s["fo-connection-state"]=conn([{account:"Amex (i9)",status:"active"}],"active");const p=await page("?t=tok",s);await p.tap("Disconnect");ok("disconnect asks once and says what happens",/stops the reading and deletes what was read/.test(p.t())&&!p.gone.length);await p.tap("Keep it");ok("keep it keeps it",!p.gone.length&&!!p.b("Disconnect"));await p.tap("Disconnect");await p.tap("Yes, disconnect");ok("yes disconnects that bank",/action=disconnect&account=Amex%20\(i9\)&t=tok$/.test(p.gone[0]),p.gone);
-  s["fo-connection-state"]=conn();const a=await page("?t=tok&status=disconnected",s);ok("and it says it's done",/Disconnected\./.test(a.t()),a.t());}),
+  ok("a way back to the app shows",!p.D.getElementById("cx-app").hidden);
+  const q=await page("?t=first2",desk(),{tab:p.tab(),disk:p.disk()});ok("a later WhatsApp link in the same browser is not called the app's",q.D.getElementById("cx-app").hidden&&!q.disk()["fo.cx.app"]);}),
+safe("evil",async()=>{const p=await page("?t=first1",desk({over:{create_link_token:{ok:true,hosted_link_url:"https://plaid.com.evil.example/x",link_token:"l"}}}));await p.tap("Choose your bank");ok("it opens nothing but Plaid",!p.gone.length&&/Nothing was linked/.test(p.t()),p.t());}),
+safe("stale proof",async()=>{const p=await page("?t=first1#m=old",desk({mode:"authenticate"}));await p.tap("Choose your bank");ok("an old proof is checked again, once",p.did("get").length===1&&p.gone.length===1,p.calls.map(c=>c[1]));}),
+
+/* 1 */
+safe("1 closed early",async()=>{const d=desk({consent:true,banks:[chase],bank:["left"]}),p=await round(d);
+  ok("1 closed early with a bank already there: nothing new was linked, said plainly",/Nothing new was linked/.test(p.h())&&!/is linked/.test(p.t())&&p.did("finalize").length===1,[p.h(),p.did("finalize").length]);
+  await p.tap("Start again");ok("1 start again uses the link they opened first",/Your bank connections/.test(p.h())&&!!p.b("Connect another"),p.t());await p.tap("Connect another");ok("1 and it opens Plaid again",p.gone.length===1&&p.did("create_link_token")[0][2].t==="first1",p.did("create_link_token"));
+  const q=await page(BACK,desk({bank:["left"]}),{kept:{link:"link-1",had:[]}});ok("1 closed early and the first link is gone: a fresh link is the way",/Nothing new was linked/.test(q.h())&&/Reply CONNECT/.test(q.t())&&!q.b("Start again"),q.t());}),
+safe("1 used token",async()=>{const d=desk({banks:[chase],over:{finalize:{_s:409,ok:false,error:"token_already_used"}}}),p=await round(d,{settle:250});
+  ok("1 a used token is not a bank linked",!/is linked/.test(p.t())&&/We don't see your bank yet/.test(p.h()),p.t());
+  const e=desk({over:{finalize:b=>{e.banks=[chase];return{_s:409,ok:false,error:"token_already_used"}}}}),q=await round(e,{settle:250});ok("1 unless the list shows a bank that was not there before",/Your bank is linked/.test(q.h()),q.t());}),
+safe("1 waits",async()=>{const d=desk({bank:["open","open","notice","notice","notice","notice","notice","notice","notice","done"],looks:[{ok:true,status:"reading"},{ok:true,status:"reading"},READY]}),p=await round(d,{settle:100});await p.till(()=>/\$48,211/.test(p.t()));
+  ok("1 not there yet and still linking: it keeps asking, then linked",p.did("finalize").length===10&&/Your bank is linked/.test(p.h()),[p.did("finalize").length,p.h()]);
+  ok("the bank shows by its name, no internal id",/Chase/.test(p.t())&&!/item_c1/.test(p.t()));
+  ok("the first look arrives by itself, with the way back's own link",/\$48,211/.test(p.t())&&p.did("first_look")[0][2].t==="back1"&&!p.did("create").length,p.t());
+  ok("a reload won't finish twice",p.w.location.href==="https://firstofficer.upnonstop.com/connect"&&!p.disk()["fo.cx.link"]&&!/"leg":"finalize"/.test(p.tab()["fo.cx.t"]),p.tab());
+  const r=await page("",d,{tab:p.tab()});ok("and shows the bank, not a new link",/Your bank connections/.test(r.h())&&!r.did("finalize").length,r.h());}),
+safe("1 server trouble",async()=>{let k=0;const d=desk({over:{finalize:()=>++k<4?[{_s:503,ok:false,error:"try_again"},"drop",{_s:400,ok:false,error:"plaid_500"}][k-1]:null}}),p=await round(d,{settle:200});ok("1 a 503, a dropped call or Plaid's hiccup: asks again",k===4&&/Your bank is linked/.test(p.h()),[k,p.h()]);}),
+safe("1 never",async()=>{const d=desk({bank:["open"]}),p=await round(d,{settle:100});await p.till(()=>/don't see/.test(p.h()));ok("1 no answer after a while: no claim either way",/We don't see your bank yet/.test(p.h())&&p.did("finalize").length===20&&!!p.b("Check again"),[p.t(),p.did("finalize").length]);d.bank=["done"];await p.tap("Check again");ok("1 check again finds it",await p.till(()=>/Your bank is linked/.test(p.h())),p.h());}),
+safe("1 yes taken back",async()=>{const d=desk(),p=await page("?t=first1",d);await p.tap("Choose your bank");d.consent=false;const q=await page(BACK,d,{tab:p.tab(),disk:p.disk()});ok("1 the yes was taken back meanwhile: said, and asked for again",/yes was taken back/.test(q.note())&&!!q.D.getElementById("cx-yes")&&!q.D.getElementById("cx-yes").checked,q.t());}),
+/* 2 */
+safe("2 other browser",async()=>{const d=desk(),p=await page(BACK,d,{settle:40});ok("2 another browser: looks for the bank and says why",/Linking your bank/.test(p.h())&&/different browser/.test(p.t()),p.t());d.banks=[chase];d.stored=true;ok("2 a bank that turns up is linked",await p.till(()=>/Your bank is linked/.test(p.h())),p.h());
+  const q=await page(BACK,desk(),{settle:40});await q.till(()=>/don't see/.test(q.h()));ok("2 none turns up: explained, after about 30 seconds of asking",/We don't see your bank yet/.test(q.h())&&q.calls.filter(c=>c[0]==="fo-connection-state").length===10&&!q.did("finalize").length,q.t());
+  const r=await page(BACK,desk({banks:[chase]}),{settle:40});await r.till(()=>/connections/.test(r.h()));ok("2 a bank that was there all along is not called new",/Your bank connections/.test(r.h())&&/can't tell which bank is new/.test(r.note()),r.t());
+  ok("2 with only the way back in hand, nothing is offered that it can't do",!r.b("Connect another")&&!r.b("Disconnect")&&/open a fresh link/.test(r.t()),r.t());}),
+/* 3 */
+safe("3 back button",async()=>{const p=await page("?t=first1",desk());await p.tap("Choose your bank");ok("the button is off while Plaid opens",p.D.querySelector("#main button").disabled);
+  const show=x=>{const e=new p.w.Event("pageshow");Object.defineProperty(e,"persisted",{value:x});p.w.dispatchEvent(e)};
+  show(false);await sleep(30);ok("3 an ordinary load is left alone",p.did("state").length===1);show(true);await sleep(60);ok("3 brought back by the back button: read again, the button works",!!p.b("Choose your bank")&&!p.b("Choose your bank").disabled&&p.did("state").length===2,p.t());
+  const r=await page("",desk(),{tab:p.tab()});ok("3 and so does a full reload, with no link in the address",/connect your bank/.test(r.h()),r.h());}),
+/* 4 */
+safe("4 state drops",async()=>{const d=desk();const p0=await page("?t=first1",d);await p0.tap("Choose your bank");d.over.state="drop";const p=await page(BACK,d,{tab:p0.tab(),disk:p0.disk(),settle:120});
+  ok("4 linked, then the state call drops: linked stays said",/Your bank is linked/.test(p.h())&&!/Nothing was linked/.test(p.t()),p.t());delete d.over.state;await p.tap("Load the list");ok("4 and the list loads on a tap",/Chase/.test(p.t())&&/Your bank is linked/.test(p.h()),p.t());
+  const e=desk(),e0=await page("?t=first1",e);await e0.tap("Choose your bank");e.over["fo-connection-state"]={_s:401,error:"invalid_or_expired_token"};const x=await page(BACK,e,{tab:e0.tab(),disk:e0.disk(),settle:120});ok("4 linked as the link ran out: linked stays said, no button that can't work",/Your bank is linked/.test(x.h())&&/link has run out, so your banks aren't listed/.test(x.t())&&!x.b("Load the list"),x.t());
+  const q=await page("?t=first1",desk({over:{state:"drop","fo-connection-state":"drop"}}));ok("4 no connection: says so with a retry, and claims nothing",/couldn't load/.test(q.h())&&!!q.b("Try again")&&!/Nothing was linked/.test(q.t()),q.t());}),
+/* 5 */
+safe("5 plan",async()=>{const p=await page("?t=first1",desk({tier:"classic"}));ok("5 a plan with no bank link: the plan screen, no retry",/isn't open on your account yet/.test(p.h())&&/plan doesn't include/.test(p.t())&&!p.b("Try again"),p.t());
+  const d=desk();d.over["fo-connection-state"]={persona:{first_name:"Dana"},rungs:{spend:{status:"at_capacity",accounts:[]}}};const q=await page("?t=first1",d);ok("no spot left: says so",/Every bank spot/.test(q.t()),q.t());}),
+/* 6 */
+safe("6 before the release",async()=>{const p=await page("?t=first1",desk({live:true})),a=p.b("See what the desk sees today");ok("6 today's function: not open yet, not run out",/isn't open yet/.test(p.h())&&!/run out/.test(p.t())&&!p.b("Choose your bank"),p.t());
+  ok("6 and the page that shows their connections is one tap away",!!a&&a.getAttribute("href")==="trust.html?t=first1#sees",a&&a.href);
+  const m=await page("?t=first1&status=connected",desk({live:true}));ok("6 an inbox connected today still hears it",/Your inbox is connected/.test(m.note())&&/isn't open yet/.test(m.h()),m.t());
+  const o=await page("?t=first1",desk({on:false}));ok("6 switched off reads the same",/isn't open yet/.test(o.h()),o.t());
+  const x=await page("?t=old",desk());ok("6 a link that ran out says how to get a fresh one",/has run out/.test(x.h())&&/Reply CONNECT/.test(x.t()));const y=await page("?t=old&from=app",desk());ok("and in the app it says the app's way",/tap Connect your bank/.test(y.t())&&!/CONNECT/.test(y.t()),y.t());}),
+/* 7 */
+...[["a 503",{_s:503,ok:false,error:"try_again"}],["a dropped connection","drop"]].map(([w,r])=>safe("7 "+w,async()=>{const p=await page("?t=first1#m=proof",desk({consent:false,over:{consent:r}}));p.allow();await p.tap("Choose your bank");
+  ok("7 "+w+" on the yes is not changed words",!/words changed/.test(p.t())&&/couldn't record your yes/.test(p.note())&&p.D.getElementById("cx-yes").checked&&!p.b("Choose your bank").disabled&&!p.gone.length,p.note());})),
+safe("7 words",async()=>{const d=desk({consent:false}),p=await page("?t=first1",d);d.version="web-v2";p.allow();await p.tap("Choose your bank");ok("7 the words did change: asked again, box empty",/words changed/.test(p.note())&&!p.D.getElementById("cx-yes").checked&&!p.gone.length,p.t());
+  d.consent=true;const q=await page("?t=first1",d);d.consent=false;await q.tap("Choose your bank");ok("7 the yes is gone at the bank step: asked for, and not called changed words",/needs your yes/.test(q.note())&&!/words changed/.test(q.t())&&!!q.D.getElementById("cx-yes"),q.t());}),
+/* 8 */
+safe("8 what it can read",async()=>{const p=await round(desk({looks:[READY]}));ok("8 linked says what the words on record say",/purchases, statement balances and card names on the accounts you chose/.test(p.t())&&!/nothing else/.test(p.t()),p.t());}),
+/* 9 */
+safe("9 no link",async()=>{const p=await page("?oauth_state_id=abc",desk());ok("9 back from a bank without a link: the way back in",/sent you back/.test(p.h())&&/Reply CONNECT/.test(p.t())&&!p.calls.length,p.t());
+  const q=await page("?finalize=1",desk());ok("9 finalize without a link: run out, not a blank page",/has run out/.test(q.h()),q.t());
+  const r=await page("?oauth_state_id=abc",desk(),{kept:{t:{t:"first1",back:false,leg:""}}});ok("9 with the link still in this tab it carries on",/connect your bank/.test(r.h())&&/sent you back/.test(r.note()),r.t());
+  const s=await page("?t=first1",desk({over:{state:"hang","fo-connection-state":"hang"}}),{limit:50,settle:150});ok("9 a call that never answers ends, with a retry",/couldn't load/.test(s.h())&&!!s.b("Try again"),s.t());
+  const late=new JSDOM(raw).window.document,tag=late.querySelector("script[src]");ok("9 no script: words and a way on, in the page itself",/taking longer than usual/.test(late.querySelector(".cx-late").textContent)&&/cx-stuck/.test(tag.getAttribute("onerror"))&&/\.cx-stuck \.cx-late\{visibility:visible/.test(css)&&/<noscript><div[\s\S]*needs JavaScript/.test(raw));}),
+safe("9 gate",async()=>{const code=/<script id="cx-gate">([\s\S]*?)<\/script>/.exec(raw)[1],run=(search,kept)=>{let to=null;new Function("location","sessionStorage",code)({search,replace:u=>to=u},{getItem:()=>kept});return to};
+  ok("a visitor with no link goes to the Trust page",run("",null)==="trust.html#connect"&&run("?utm=1",null)==="trust.html#connect");ok("a reload of a client's page, and every way back, stays",[["","x"],["?status=expired",null],["?t=a",null],["?oauth_state_id=a",null],["?finalize=1",null]].every(([s,k])=>run(s,k)===null));}),
+/* 10 */
+safe("10 disconnect",async()=>{const d=desk({banks:[chase]}),p=await page("?t=first1",d);await p.tap("Disconnect");ok("disconnect asks once and says what happens",/Disconnecting Chase stops the reading and deletes what was read/.test(p.t())&&!p.gone.length&&p.D.activeElement.textContent==="Yes, disconnect");
+  await p.tap("Keep it");ok("keep it: the warning goes and the keyboard stays there",!p.gone.length&&!p.note()&&p.D.activeElement===p.b("Disconnect"),[p.note(),p.D.activeElement.outerHTML.slice(0,80)]);
+  await p.tap("Disconnect");await p.tap("Yes, disconnect");ok("yes disconnects that bank",/action=disconnect&account=Chase%20\(item_c1\)&t=first1$/.test(p.gone[0]),p.gone);
+  const go=(u,x={})=>page(u,x.d||desk({banks:[chase]}),{tab:p.tab()});
+  const a=await go("?t=first1&status=disconnected",{d:desk()});ok("10 disconnected: by name, as good news",/Chase is disconnected\..*deleted/.test(a.note())&&!!a.D.querySelector(".cx-err.ok"),a.note());
+  const a2=await go("?status=disconnected",{d:desk()});ok("10 also when the server sends no link back",/Chase is disconnected/.test(a2.note())&&/connect your bank/.test(a2.h()),a2.t());
+  const a3=await page("?t=first1&status=disconnected",desk());ok("10 an inbox taken off claims no deletion",/Disconnected\. The desk stopped reading it\.$/.test(a3.note()),a3.note());
+  const e=await go("?status=expired");ok("10 expired: the bank is still connected, and how to go on",/run out/.test(e.h())&&/nothing was disconnected/.test(e.t())&&/Reply CONNECT/.test(e.t()),e.t());const e2=await page("?status=expired",desk());ok("10 the same with nothing kept",/nothing was disconnected/.test(e2.t()),e2.t());
+  for(const [s,w] of [["failed",/didn't go through/],["error",/didn't go through/],["connected",/inbox is connected/],["cancelled",/stopped before the end/],["used",/used once already/]]){const x=await go("?t=first1&status="+s);ok("10 status "+s,w.test(x.note())&&x.w.location.search==="",[x.note(),x.w.location.search])}
+  const x=await page("?t=first1&status=constructor",desk());ok("10 a made-up status is nothing",!x.note()&&/connect your bank/.test(x.h()),x.t());
+  const y=await page("?t=old&status=disconnected",desk());ok("10 disconnected on the link's last minute: still said",/Disconnected/.test(y.note())&&/run out/.test(y.h()),y.t());}),
+/* 11 */
+safe("11 ready",async()=>{const p=await round(desk({looks:[READY]}));ok("11 the dates of the purchases, never the last so many days",/214 purchases from Oct 4 to Dec 30, 2026, net of refunds, from your linked accounts\./.test(p.t())&&!/over the last/.test(p.t())&&/Mostly on Visa ending 4242/.test(p.t()),p.t());
+  ok("11 the desk's list is named only when there is one",!/desk's list/.test(p.t()));const a=p.did("first_look").length;await sleep(100);ok("11 and it stops asking",p.did("first_look").length===a);
+  const q=await round(desk({looks:[{...READY,from:"2025-11-02",to:"2026-01-05",desk_next:true}]}));ok("11 two years: both named",/from Nov 2, 2025 to Jan 5, 2026/.test(q.t())&&/on the desk's list/.test(q.t()),q.t());}),
+safe("11 more coming",async()=>{const p=await round(desk({looks:[{...READY,more_coming:true},{...READY,more_coming:true},{...READY,more_coming:true},{...READY,purchases:300,totalCents:6000000}]}),{settle:90});
+  ok("11 a bank still being read: the first numbers, then the rest",await p.till(()=>/\$60,000/.test(p.t()))&&p.did("first_look").length===4&&!/Another bank/.test(p.t()),p.t());
+  const q=await round(desk({looks:[{...READY,more_coming:true}]}),{settle:60});ok("11 and it says so meanwhile",/Another bank is still being read/.test(q.t())&&/\$48,211/.test(q.t()),q.t());await sleep(18*TICK+200);const a=q.did("first_look").length;await sleep(100);ok("11 it stops there too, numbers kept",q.did("first_look").length===a&&/\$48,211/.test(q.t()));}),
+safe("11 endings",async()=>{const one=async(look,o)=>{const p=await round(desk({looks:[look],...o}));const a=p.did("first_look").length;await sleep(100);return{p,once:a===1&&p.did("first_look").length===1,t:p.t()}};
+  let r=await one({ok:true,status:"empty"});ok("11 empty: said once, done",r.once&&/found no purchases/.test(r.t),r.t);
+  r=await one({ok:true,status:"sign_in",banks:["Amex (item_a1)"]});ok("11 sign in: the bank is named",r.once&&/Amex needs you to sign in again/.test(r.t),r.t);
+  r=await one({_s:403,ok:false,error:"consent_required"});ok("11 a 403 stops at once",r.once&&/yes was taken back/.test(r.t),r.t);
+  r=await one({_s:404,ok:false,error:"off"});ok("11 a 404 stops at once",r.once&&/isn't open yet/.test(r.t),r.t);
+  r=await one({_s:401,ok:false,error:"invalid_or_expired_token"});ok("11 the link ran out: the bank stays linked",r.once&&/Your bank stays linked/.test(r.t),r.t);}),
+safe("11 never settles",async()=>{const p=await round(desk({looks:[{ok:true,status:"reading"}]}),{settle:60});ok("11 reading says so",/Reading your purchases now/.test(p.t()),p.t());
+  let rewrites=0;new p.w.MutationObserver(()=>rewrites++).observe(p.D.querySelector(".cx-look"),{childList:true,subtree:true,characterData:true});await sleep(100);ok("the page is not redrawn, or spoken, on every poll",rewrites===0&&p.did("first_look").length>3,rewrites);
+  await sleep(18*TICK+150);const a=p.did("first_look").length;await sleep(150);ok("11 it stops after about 3 minutes, with true words and a way to look again",p.did("first_look").length===a&&a<=19&&/hasn't sent your purchases yet/.test(p.t())&&!!p.b("Check again"),[a,p.did("first_look").length,p.t()]);
+  await p.tap("Check again");ok("11 check again asks again",p.did("first_look").length>a);}),
+safe("11 phone check",async()=>{const d=desk({banks:[chase],looks:[READY]}),p=await page("?t=first1",d);ok("no proof: figures wait for the phone check",!!p.b("Show my first look")&&!p.did("first_look").length);await p.tap("Show my first look");ok("then they show, and the keyboard is on them",/\$48,211/.test(p.t())&&p.D.activeElement.textContent==="Your first look",p.t());
+  const q=await page(BACK,desk({banks:[chase]}),{kept:{link:"link-1",had:[]},settle:120});ok("a way back the server won't show figures to asks for the phone, and never loops",q.did("first_look").length<=20,q.did("first_look").length);}),
+/* 12 */
+safe("12 passkey",async()=>{const p=await page("?t=first1&from=app",desk(),{shut:2,clip:true});await p.tap("Choose your bank");ok("the phone check closed once: says so, can try again",/closed before it finished/.test(p.note())&&!p.b("Choose your bank").disabled&&!p.did("create_link_token").length,p.t());
+  await p.tap("Choose your bank");ok("12 the second time: another browser, or the desk",/Safari or Chrome/.test(p.h())&&!!p.b("Copy this link")&&p.b("Message the desk").getAttribute("href")==="https://wa.me/16199404040",p.t());
+  await p.tap("Copy this link");ok("12 the copied link is whole, though the address bar no longer has it",p.copied[0]==="https://firstofficer.upnonstop.com/connect?t=first1&from=app"&&!!p.b("Copied"),p.copied);
+  await p.tap("Try again here");await p.tap("Choose your bank");ok("12 and here still works for a phone that can",p.gone.length===1,p.t());
+  const q=await page("?t=first1",desk(),{nokey:true,clip:"refused"});await q.tap("Choose your bank");ok("a window that can't check at all: straight there",/Safari or Chrome/.test(q.h()),q.t());await q.tap("Copy this link");const f=q.D.querySelector(".cx-url");ok("12 copying refused: the link is shown, selected",!!f&&f.value==="https://firstofficer.upnonstop.com/connect?t=first1"&&f.selectionEnd===f.value.length,q.t());}),
+safe("again",async()=>{const d=desk({banks:[amex]}),p=await page("?t=first1#m=proof",d);ok("a bank that signed out says so",/wants you to sign in again/.test(p.t()),p.t());await p.tap("Sign in again");ok("sign in again opens that bank",p.did("create_link_token")[0][2].reconnect==="Amex (item_a1)"&&p.gone.length===1);
+  const U="?t=back2&status=reconnected_spend&again=1",k={tab:p.tab(),disk:p.disk()};d.signedOut=true;const r=await page(U,d,k);ok("closed early: not called back",/still wants a sign-in/.test(r.note()),r.t());
+  d.signedOut=false;const no={...k.tab};delete no["fo.cx.mfa"];const g=await page(U,d,{tab:no,disk:k.disk});ok("no proof: one check first",/One last check/.test(g.h())&&!g.did("reconnected").length,g.t());await g.tap("Finish signing in again");ok("then it's back, and said",g.did("reconnected").at(-1)[2].item==="Amex (item_a1)"&&/Connected, read-only/.test(g.t())&&/Amex is connected again/.test(g.note()),g.t());}),
+safe("states",async()=>{const p=await page("?t=first1",desk({banks:[{account:"Chase (c)",status:"syncing"},{account:"Amex (a)",status:"connected"},{account:"Citi (i)",status:"needs_attention"}]})),s=[...p.D.querySelectorAll(".cx-bn small")].map(x=>x.textContent);ok("each bank's own state",/first read/.test(s[0])&&/Connected/.test(s[1])&&/sign in again/.test(s[2]),s);}),
+safe("storage",async()=>{const w=new JSDOM(html,{url:"https://firstofficer.upnonstop.com/connect?t=first1",runScripts:"outside-only",pretendToBeVisual:true}).window,d=desk();["sessionStorage","localStorage"].forEach(k=>Object.defineProperty(w,k,{get(){throw new Error("blocked")}}));w.scrollTo=()=>{};w.fetch=async(u,i)=>{const at=new URL(u),r=d.answer(at.pathname.split("/v1/")[1],i.body?JSON.parse(i.body):null,at);return{status:r._s||200,json:async()=>r}};w.eval(js);await sleep(60);
+  ok("storage blocked: the page works and the link stays in the address, so a reload does too",/connect your bank/.test(w.document.getElementById("main").textContent)&&w.location.search==="?t=first1",w.location.href);}),
 ]).then(()=>{
-  const all=html+js;ok("no other host, dash or exclamation in the copy",!/[\u2014\u2013\u2015]/.test(all)&&!/[a-z]!["\s<]/.test(js.replace(/!==?/g,""))&&!/cdn\.plaid/.test(all));
+  const all=raw+js,doc=new JSDOM(raw).window.document,main=doc.getElementById("main");
+  ok("no other host, dash or exclamation in the copy",!/[\u2014\u2013\u2015]/.test(all)&&!/[a-z]!["\s<]/.test(js.replace(/!==?/g,""))&&!/cdn\.plaid/.test(all));
+  ok("the release mark is there",!!doc.querySelector('meta[name="fo-connect"][content="2"]'));
+  ok("the legal line is the site's own",/not a licensed financial advisor, investment advisor or fiduciary\./.test(doc.querySelector("footer").textContent));
+  ok("one live region, not the whole page",!main.closest("[aria-live]")&&!main.hasAttribute("aria-live"));
+  const v=k=>new RegExp("--"+k+":(#[0-9A-Fa-f]{6})").exec(css)[1],L=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0),C=(a,b)=>{const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  const tints=[...css.matchAll(/radial-gradient\([^#]*(#[0-9A-F]{6})/g)].map(m=>m[1]),grad=/\.cx h1 em\{[^}]*linear-gradient\(96deg,var\(--(\w+)\),var\(--(\w+)\)\)/.exec(css);
+  ok("headings reach 3 to 1 and small text 4.5 to 1 on the darkest tint",tints.length===2&&tints.every(t=>C(v(grad[1]),t)>=3&&C(v(grad[2]),t)>=3&&C(v("mute"),t)>=4.5&&C(v("body"),t)>=4.5),tints.map(t=>[C(v(grad[1]),t),C(v("mute"),t)]));
+  ok("text follows the reader's own text size",!/font-size:[\d.]+px|font:\d+ [\d.]+px|clamp\(\d+px/.test(css));
   console.log(`${n-bad} of ${n}`);process.exit(bad?1:0)});

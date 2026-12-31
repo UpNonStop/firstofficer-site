@@ -7,11 +7,13 @@
 <meta name="description" content="Clients connect a bank here, read-only, from the link in their First Officer thread or app.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
+<meta name="fo-connect" content="2">
 <meta name="theme-color" content="#FFF7FB">
 <link rel="canonical" href="https://firstofficer.upnonstop.com/connect">
-<script>/* This page is for a client's own link. Anyone else reads how connecting works on the Trust page. */
-if(!/[?&](t|oauth_state_id|finalize|again)=/.test(location.search))location.replace("trust.html#connect");</script>
-<noscript><meta http-equiv="refresh" content="0; url=trust.html#connect"></noscript>
+<script id="cx-gate">/* This page is for a client's own link, in the address or already kept by this tab. Anyone else reads how connecting works on the Trust page. */
+(function(){var kept=null;try{kept=sessionStorage.getItem("fo.cx.t")}catch(e){/* storage is blocked: the link stays in the address */}
+if(!kept&&!/[?&](t|status|oauth_state_id|finalize|again)=/.test(location.search))location.replace("trust.html#connect")})();</script>
+<noscript><style>#main{display:none}</style></noscript>
 <link rel="preload" href="assets/fonts/DMSerifDisplay-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -21,13 +23,16 @@ if(!/[?&](t|oauth_state_id|finalize|again)=/.test(location.search))location.repl
 </head>
 <body>
 <header class="cx-top"><a class="cx-brand" href="index.html"><img src="img/fo-chevron-alpha-s.webp" alt="" width="22" height="30"><span><b>First Officer</b><small>by UpNonStop</small></span></a><a class="cx-app" id="cx-app" href="firstofficer://bank-done" hidden>Back to the app</a></header>
-<main id="main" class="cx" aria-live="polite" aria-busy="true"><div class="cx-card cx-wait"><span class="cx-sk w60"></span><span class="cx-sk w90"></span><span class="cx-sk w75"></span><p class="cx-sr">Opening your page</p></div></main>
+<main id="main-content">
+<noscript><div class="cx"><p class="cx-h">This page needs JavaScript</p><p class="cx-lede">It uses it to check it's you and to open your bank's own sign-in. Turn it on in your browser's settings, then open your link again.</p><p class="cx-note"><a href="trust.html#connect">How connecting works</a> · <a href="https://wa.me/16199404040">Message the desk</a></p></div></noscript>
+<div id="main" class="cx" tabindex="-1"><h1 class="cx-sr">Opening your page</h1><div class="cx-card cx-wait"><span class="cx-sk w60"></span><span class="cx-sk w90"></span><span class="cx-sk w75"></span></div><p class="cx-late">This is taking longer than usual. Check your connection and open your link again, or <a href="https://wa.me/16199404040">message the desk</a>.</p></div>
+</main>
 <footer class="cx-foot">
 <nav aria-label="Legal"><a href="privacy-policy.html">Privacy Policy</a><a href="terms-of-service.html">Terms of Service</a><a href="privacy-policy.html#do-not-sell">Do Not Sell My Info</a><a href="trust.html">What we see and never touch</a></nav>
 <p>Proudly Made in 🇺🇸 by UpNonStop LLC | 235 Pavonia Avenue | Jersey City, NJ 07302</p>
-<p>Every owner shown is a fictional example. All figures are illustrative estimates. An educational tool, not a licensed financial advisor.</p>
-<p>The figures on this page after you connect are your own purchases, added up from your bank's records. Not affiliated with, endorsed or sponsored by any bank, airline or hotel program. Program names and logos are trademarks of their owners, shown for identification only.</p>
+<p>Every owner shown is a fictional example. All figures are illustrative estimates. An educational tool, not a licensed financial advisor, investment advisor or fiduciary.</p>
+<p>The figures you see here after you connect are not examples. They are your own purchases, added up from your linked accounts. The desk is software; a person handles every award booking. Not affiliated with, endorsed or sponsored by any bank, airline or hotel program. Program names and logos are trademarks of their owners, shown for identification only.</p>
 </footer>
-<script src="assets/fo-connect.js" defer></script>
+<script src="assets/fo-connect.js" defer onerror="document.documentElement.className='cx-stuck'"></script>
 </body>
 </html>
