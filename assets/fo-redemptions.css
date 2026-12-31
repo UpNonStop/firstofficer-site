@@ -3,6 +3,7 @@ body.rdm{background:#FAF6EE}
 body.rdm .mh.ph,body.rdm .mbg{background:#FAF6EE}
 body.rdm .mbg{background-image:none!important}
 body.rdm .mbg:after,body.rdm .mbg:before,body.rdm .mbg i{display:none!important}
+body.rdm .rd-stamp,body.rdm .rd-stampcut,body.rdm .rd-passport,body.rdm .rbg,body.rdm img[src*="stamp"],body.rdm img[src*="/stk/"]{display:none!important}
 body.rdm h1 .pk.acc,body.rdm h1 .pk.acc .phr,body.rdm .h2 .brush.acc,body.rdm .h2 .brush.acc .phr{color:#fff!important}
 body.rdm h1 .pk.acc,body.rdm .h2 .brush.acc{background:#FA1896!important;padding:.08em .22em .12em;border-radius:5px 16px 7px 14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 body.rdm .btn.wa{background:#0F7537!important;color:#fff!important}

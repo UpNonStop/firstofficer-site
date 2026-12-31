@@ -55,8 +55,13 @@
     if (rate) rate.textContent = 'Earn rate ' + Number(DATA.earnRate).toFixed(1) + ' points per $1, est.';
   }
 
+  function stripStamps() {
+    var nodes = D.querySelectorAll('.rd-stamp, .rd-stampcut, .rd-passport, img[src*="stamp"], img[src*="/stk/"]');
+    for (var i = 0; i < nodes.length; i++) nodes[i].remove();
+  }
+
   function renderLog() {
-    var root = $('#rd-log');
+    var root = $('#rd-entries') || $('#rd-log');
     if (!root) return;
     root.innerHTML = '<ol class="rd-strip">' + trips.map(function (t, i) {
       var n = i + 1;
@@ -154,6 +159,7 @@
     paint();
   }
 
+  stripStamps();
   paintBali();
   renderLog();
   bindTear();
