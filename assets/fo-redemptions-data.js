@@ -91,6 +91,10 @@ window.FO_KISS = {
       stampAlt: "London destination stamp",
       type: "Transfer-partner business", program: "Virgin Atlantic", cabin: "Business", region: "Europe",
       clientType: "Dental practice", location: "Austin, TX",
+      tell: [
+        "A dental practice in Austin wanted two business seats to London, cash price first.",
+        "The desk moved the points to Virgin Atlantic and held both seats for 190,000 miles."
+      ],
       brief: "Two business seats to London. Show the cash price before we move.",
       past: "Last time, the desk matched their supply spend to the card that earned more.",
       seats: 2, points: 190000, taxes: 680, taxCurrency: "USD", cashFare: 12400,
@@ -113,6 +117,10 @@ window.FO_KISS = {
       stampAlt: "Honolulu destination stamp",
       type: "Family economy sweet spot", program: "Alaska Airlines", cabin: "Economy", region: "Pacific",
       clientType: "Family bakery", location: "San Diego, CA",
+      tell: [
+        "A family bakery in San Diego needed four economy seats to Honolulu for the school break.",
+        "The desk booked the Alaska saver seats for 90,000 miles, plus $180 in taxes."
+      ],
       brief: "Four economy seats to Honolulu for the school break.",
       past: "Last time, the desk showed which card should carry the flour orders.",
       seats: 4, points: 90000, taxes: 180, taxCurrency: "USD", cashFare: 3200,
@@ -135,6 +143,10 @@ window.FO_KISS = {
       stampAlt: "Paris destination stamp, the Zinc Rooftops",
       type: "Hotel points stay", program: "Hyatt", cabin: "Hotel", region: "Europe",
       clientType: "Architecture studio", location: "Seattle, WA",
+      tell: [
+        "An architecture studio in Seattle wanted four Paris nights on hotel points.",
+        "The desk booked four nights for 60,000 Hyatt points against $2,400 cash."
+      ],
       brief: "Four nights in Paris. Use the hotel points, and check the cash rate.",
       past: "Last time, the desk read a year of card spend and marked the hotel stays.",
       seats: 1, points: 60000, taxes: 0, taxCurrency: "USD", cashFare: 2400,
@@ -157,6 +169,10 @@ window.FO_KISS = {
       stampAlt: "Tokyo destination stamp",
       type: "First class splurge", program: "ANA", cabin: "First", region: "Asia",
       clientType: "Import wholesaler", location: "Chicago, IL",
+      tell: [
+        "A Chicago importer asked for one first class seat to Tokyo for the buying trip.",
+        "The desk found that ANA first seat and paid 120,000 miles plus $280 taxes."
+      ],
       brief: "One first class seat to Tokyo for the buying trip.",
       past: "Last time, the desk split the freight bills onto the card that fit them.",
       seats: 1, points: 120000, taxes: 280, taxCurrency: "USD", cashFare: 11800,
@@ -179,6 +195,10 @@ window.FO_KISS = {
       stampAlt: "Lisbon destination stamp",
       type: "Off-peak award", program: "Flying Blue", cabin: "Business", region: "Europe",
       clientType: "Civil engineering firm", location: "Denver, CO",
+      tell: [
+        "A civil engineering firm in Denver wanted two business seats to Lisbon on off-peak dates.",
+        "The desk waited for the Flying\u00a0Blue award and booked both seats for 100,000 miles."
+      ],
       brief: "Two business seats to Lisbon on the off-peak dates.",
       past: "Last time, the desk found the points sitting unused after a software renewal.",
       seats: 2, points: 100000, taxes: 420, taxCurrency: "USD", cashFare: 5600,
@@ -201,6 +221,10 @@ window.FO_KISS = {
       stampAlt: "Reykjavik destination stamp",
       type: "Positioning flight + award", program: "United", cabin: "Economy", region: "Europe",
       clientType: "Outdoor outfitter", location: "Boulder, CO",
+      tell: [
+        "An outdoor outfitter in Boulder wanted two economy seats to Reykjavik from another gateway.",
+        "The desk paired the United award with a short positioning flight, for 60,000 miles."
+      ],
       brief: "Two economy seats to Reykjavik, even if the award starts in another city.",
       past: "Last time, the desk showed where the gear orders were earning.",
       seats: 2, points: 60000, taxes: 140, taxCurrency: "USD", cashFare: 1680,
@@ -224,6 +248,10 @@ window.FO_KISS = {
       stampAlt: "Marrakech destination stamp",
       type: "Companion fare", program: "United", cabin: "Economy", region: "Africa",
       clientType: "Landscaping company", location: "Atlanta, GA",
+      tell: [
+        "A landscaping company in Atlanta wanted two economy seats to Marrakech on a companion fare.",
+        "The desk booked the United award for 80,000 miles, plus $214 in taxes."
+      ],
       brief: "Two economy seats to Marrakech, with the companion fare on the second seat.",
       past: "Last time, the desk put the fuel spend on the card that fit it.",
       seats: 2, points: 80000, taxes: 214, taxCurrency: "USD", cashFare: 3180,
@@ -246,6 +274,10 @@ window.FO_KISS = {
       stampAlt: "New York destination stamp",
       type: "Points + cash", program: "Hyatt", cabin: "Hotel", region: "Northeast",
       clientType: "Law firm", location: "Boston, MA",
+      tell: [
+        "A law firm in Boston wanted three New York nights, using points and cash together.",
+        "The desk took the Hyatt points-and-cash rate for 24,000 points and $360."
+      ],
       brief: "Three nights in New York. Use points and cash together if the rate holds.",
       past: "Last time, the desk showed the travel spend that was earning the least.",
       seats: 1, points: 24000, taxes: 360, taxCurrency: "USD", cashFare: 1650,
@@ -269,6 +301,10 @@ window.FO_KISS = {
       stampAlt: "Sydney destination stamp",
       type: "Stopover", program: "American Airlines", cabin: "Business", region: "Oceania",
       clientType: "Solar installer", location: "Sacramento, CA",
+      tell: [
+        "A solar installer in Sacramento wanted two business seats to Sydney with a stopover.",
+        "The desk held a partner award that allowed the stopover, for 180,000 miles."
+      ],
       brief: "Two business seats to Sydney, with a stopover on the way.",
       past: "Last time, the desk read the equipment spend and named the card for it.",
       seats: 2, points: 180000, taxes: 310, taxCurrency: "USD", cashFare: 9200,
@@ -291,6 +327,10 @@ window.FO_KISS = {
       stampAlt: "Cape Town destination stamp",
       type: "Premium economy long-haul", program: "United", cabin: "Premium economy", region: "Africa",
       clientType: "Winery", location: "Walla Walla, WA",
+      tell: [
+        "A winery in Walla Walla wanted two premium economy seats to Cape Town for harvest.",
+        "The desk booked both premium seats for 140,000 miles plus $340 taxes."
+      ],
       brief: "Two premium economy seats to Cape Town for the harvest.",
       past: "Last time, the desk read the barrel invoices and named the card.",
       seats: 2, points: 140000, taxes: 340, taxCurrency: "USD", cashFare: 4800,
@@ -304,6 +344,58 @@ window.FO_KISS = {
         { name: "Value", score: 71, tone: "value" }, { name: "Quality", score: 73, tone: "quality" },
         { name: "Timing", score: 64, tone: "timing" }, { name: "Certainty", score: 68, tone: "certainty" },
         { name: "Ease", score: 66, tone: "ease" }
+      ] }
+    },
+    {
+      id: "fco", sample: true, iata: "FCO", destination: "Rome", date: "27 Apr 2026",
+      stampHorizontal: "img/stamps/rome-FCO-horizontal.png", stampHorizontalWebp: "img/stamps/rome-FCO-horizontal.webp",
+      stampVertical: "img/stamps/rome-FCO-vertical.png", stampVerticalWebp: "img/stamps/rome-FCO-vertical.webp",
+      stampAlt: "Rome destination stamp",
+      type: "Saver award in the shoulder season", program: "ITA Airways", cabin: "Economy", region: "Europe",
+      clientType: "Print shop", location: "Philadelphia, PA",
+      tell: [
+        "A print shop in Philadelphia wanted two economy seats to Rome in shoulder season.",
+        "The desk booked the saver award for 70,000 miles, plus $186 in taxes."
+      ],
+      brief: "Two economy seats to Rome in the shoulder season.",
+      past: "Last time, the desk read the paper invoices and named the card that fit them.",
+      seats: 2, points: 70000, taxes: 186, taxCurrency: "USD", cashFare: 2480,
+      journey: [
+        { step: "The brief", line: "Two economy seats to Rome in the shoulder season." },
+        { step: "The hunt", line: "The desk looked for the saver award on the shoulder dates." },
+        { step: "The snatch", line: "70,000 miles and $186 USD in taxes, for two seats." },
+        { step: "The seat", line: "2 seats. Rome. The cash price was $2,480." }
+      ],
+      iiwi: { sample: true, score: 80, pillars: [
+        { name: "Value", score: 82, tone: "value" }, { name: "Quality", score: 74, tone: "quality" },
+        { name: "Timing", score: 86, tone: "timing" }, { name: "Certainty", score: 79, tone: "certainty" },
+        { name: "Ease", score: 81, tone: "ease" }
+      ] }
+    },
+    {
+      id: "eze", sample: true, iata: "EZE", destination: "Buenos Aires", date: "19 Aug 2026",
+      stampHorizontal: "img/stamps/buenos-aires-EZE-horizontal.png", stampHorizontalWebp: "img/stamps/buenos-aires-EZE-horizontal.webp",
+      stampVertical: "img/stamps/buenos-aires-EZE-vertical.png", stampVerticalWebp: "img/stamps/buenos-aires-EZE-vertical.webp",
+      stampAlt: "Buenos Aires destination stamp",
+      type: "Partner award over a dynamic price", program: "Air Canada", cabin: "Business", region: "South America",
+      clientType: "Coffee roaster", location: "Portland, OR",
+      tell: [
+        "A Portland coffee roaster wanted two Buenos Aires business seats after the cash fare climbed.",
+        "The desk booked the partner award for 160,000 miles, plus $290 in taxes."
+      ],
+      brief: "Two business seats to Buenos Aires, and check the dynamic cash price.",
+      past: "Last time, the desk read the green coffee invoices and named the card.",
+      seats: 2, points: 160000, taxes: 290, taxCurrency: "USD", cashFare: 8400,
+      journey: [
+        { step: "The brief", line: "Two business seats to Buenos Aires, and check the dynamic cash price." },
+        { step: "The hunt", line: "The desk compared the partner award with the dynamic cash fare." },
+        { step: "The snatch", line: "160,000 miles and $290 USD in taxes, for two seats." },
+        { step: "The seat", line: "2 seats. Buenos Aires. The cash price was $8,400." }
+      ],
+      iiwi: { sample: true, score: 85, pillars: [
+        { name: "Value", score: 88, tone: "value" }, { name: "Quality", score: 86, tone: "quality" },
+        { name: "Timing", score: 80, tone: "timing" }, { name: "Certainty", score: 84, tone: "certainty" },
+        { name: "Ease", score: 82, tone: "ease" }
       ] }
     }
   ]

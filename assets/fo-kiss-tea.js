@@ -8,9 +8,6 @@
   var highFirst = true;
   var compareKey = 'iiwi';
   var compareDir = 'desc';
-  var lastFocus = null;
-  var activeId = '';
-
   function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function verdictFor(score) {
     if (score >= 75) return 'Worth it';
@@ -82,12 +79,12 @@
 
   function syncStampOrientation() {
     var desktop = window.matchMedia && matchMedia('(min-width: 768px)').matches;
-    document.querySelectorAll('.kt-stamp-art picture, .kt-sheet-stamp picture').forEach(function (pic) {
+    document.querySelectorAll('.kt-stamp-art picture').forEach(function (pic) {
       var img = pic.querySelector('img');
       if (!img) return;
       var stamp = null;
       var host = pic.closest('[data-story]');
-      var id = host ? host.getAttribute('data-story') : activeId;
+      var id = host ? host.getAttribute('data-story') : '';
       if (id && DATA.stamps) {
         DATA.stamps.forEach(function (entry) { if (entry.id === id) stamp = entry; });
       }
@@ -201,54 +198,6 @@
     return list;
   }
 
-  function detailBody(entry, withStamp) {
-    var body = document.createElement('div');
-    body.appendChild(el('p', 'kt-sample', 'MOCKUP SAMPLE'));
-    if (withStamp && entry.stampVertical) {
-      var art = el('div', 'kt-sheet-stamp');
-      art.appendChild(stampPicture(entry, true));
-      body.appendChild(art);
-    } else if (entry.photo) {
-      var photo = el('figure', 'kt-sheet-photo');
-      var photoImg = document.createElement('img');
-      photoImg.src = entry.photo;
-      photoImg.alt = entry.photoAlt || entry.destination;
-      photo.appendChild(photoImg);
-      if (entry.photoCaption) photo.appendChild(el('figcaption', '', entry.photoCaption));
-      body.appendChild(photo);
-    }
-    var title = el('h2', '', entry.destination);
-    title.id = 'kt-sheet-title';
-    title.setAttribute('tabindex', '-1');
-    body.appendChild(title);
-    if (entry.date) body.appendChild(el('p', 'kt-date', entry.date));
-    var facets = [entry.type, entry.program, entry.cabin, entry.region].filter(Boolean);
-    if (facets.length) {
-      var meta = el('p', 'kt-facets');
-      facets.forEach(function (facet) { meta.appendChild(el('span', 'kt-facet', facet)); });
-      body.appendChild(meta);
-    }
-    body.appendChild(el('p', 'kt-mono', 'The client'));
-    var name = el('h3', 'kt-client-name');
-    name.appendChild(el('span', '', entry.clientType));
-    var place = el('span', 'kt-place');
-    place.appendChild(el('span', 'kt-dot', '·'));
-    place.lastChild.setAttribute('aria-hidden', 'true');
-    place.appendChild(document.createTextNode(' '));
-    place.appendChild(el('span', '', entry.location));
-    name.appendChild(place);
-    body.appendChild(name);
-    body.appendChild(el('p', 'kt-bubble', entry.brief));
-    body.appendChild(el('p', 'kt-mono', 'The past'));
-    body.appendChild(el('p', 'kt-past-line', entry.past));
-    body.appendChild(el('p', 'kt-mono', 'The journey'));
-    body.appendChild(steps(entry));
-    body.appendChild(el('p', 'kt-mono', 'The numbers'));
-    body.appendChild(kpiTable(entry));
-    body.appendChild(iiwiBlock(entry));
-    return body;
-  }
-
   function visibleStamps() {
     return DATA.stamps.filter(function (stamp) {
       return (!filters.type || stamp.type === filters.type)
@@ -260,6 +209,23 @@
     });
   }
 
+  function kpiStrip(stamp) {
+    var fig = figures(stamp);
+    var strip = el('dl', 'kt-kpis');
+    [
+      ['Cash avoided', fig.cash],
+      ['Cents per point', fig.cpp],
+      ['Out of pocket', fig.oop],
+      ['Points used', Number(stamp.points).toLocaleString('en-US')]
+    ].forEach(function (row) {
+      var item = el('div', 'kt-kpi');
+      item.appendChild(el('dt', '', row[0]));
+      item.appendChild(el('dd', '', row[1]));
+      strip.appendChild(item);
+    });
+    return strip;
+  }
+
   function renderAlbum() {
     var rail = document.getElementById('kt-album');
     var count = document.getElementById('kt-count');
@@ -267,24 +233,31 @@
     var rows = visibleStamps();
     rail.innerHTML = '';
     rows.forEach(function (stamp) {
-      var btn = el('button', 'kt-stamp');
-      btn.type = 'button';
-      btn.setAttribute('aria-haspopup', 'dialog');
-      var art = el('span', 'kt-stamp-art');
+      var card = el('article', 'kt-stamp');
+      card.id = 'story-' + stamp.id;
+      card.setAttribute('data-story', stamp.id);
+      var art = el('div', 'kt-stamp-art');
       art.appendChild(stampPicture(stamp, false));
-      btn.appendChild(art);
-      var caption = el('span', 'kt-stamp-caption');
+      card.appendChild(art);
+      var body = el('div', 'kt-stamp-body');
+      var caption = el('div', 'kt-stamp-caption');
       var chip = el('span', 'kt-scorechip', String(stamp.iiwi.score));
-      chip.setAttribute('aria-hidden', 'true');
+      chip.setAttribute('aria-label', 'IIWI ' + stamp.iiwi.score + ' for this redemption');
       caption.appendChild(chip);
-      caption.appendChild(el('strong', '', stamp.destination));
-      caption.appendChild(el('span', 'kt-stamp-meta', stamp.type));
-      btn.appendChild(caption);
-      btn.setAttribute('data-story', stamp.id);
-      btn.setAttribute('aria-pressed', activeId === stamp.id ? 'true' : 'false');
-      btn.setAttribute('aria-label', stamp.destination + ' stamp. ' + stamp.type + ' redemption. IIWI ' + stamp.iiwi.score + ' for this redemption. Open the story.');
-      btn.addEventListener('click', function () { openStory(stamp, btn); });
-      rail.appendChild(btn);
+      var ident = el('div', 'kt-stamp-ident');
+      ident.appendChild(el('h3', '', stamp.destination));
+      ident.appendChild(el('p', 'kt-stamp-meta', stamp.type));
+      ident.appendChild(el('p', 'kt-stamp-date', stamp.date));
+      caption.appendChild(ident);
+      body.appendChild(caption);
+      var tell = el('div', 'kt-tell');
+      (stamp.tell || []).forEach(function (sentence) {
+        tell.appendChild(el('p', '', sentence));
+      });
+      body.appendChild(tell);
+      body.appendChild(kpiStrip(stamp));
+      card.appendChild(body);
+      rail.appendChild(card);
     });
     if (count) count.textContent = rows.length === 1 ? '1 stamp' : rows.length + ' stamps';
     if (!rows.length) rail.appendChild(el('p', 'kt-note', 'No stamp matches that set.'));
@@ -363,7 +336,7 @@
     if (!root) return;
     root.innerHTML = '';
     var table = el('table', 'kt-compare-table');
-    var cap = el('caption', '', 'Comparison of the ten sample stamp stories.');
+    var cap = el('caption', '', 'Comparison of the twelve sample stamp stories.');
     table.appendChild(cap);
     var thead = document.createElement('thead');
     var hr = document.createElement('tr');
@@ -402,11 +375,8 @@
       var tr = document.createElement('tr');
       var dest = document.createElement('th');
       dest.setAttribute('scope', 'row');
-      var open = el('button', 'kt-textbtn kt-compare-open', stamp.destination);
-      open.type = 'button';
-      open.setAttribute('aria-haspopup', 'dialog');
-      open.setAttribute('data-story', stamp.id);
-      open.addEventListener('click', function () { openStory(stamp, open); });
+      var open = el('a', 'kt-compare-open', stamp.destination);
+      open.href = '#story-' + stamp.id;
       dest.appendChild(open);
       tr.appendChild(dest);
       [stamp.type, stamp.date, fig.cpp, fig.cash, fig.oop, String(stamp.iiwi.score)].forEach(function (value) {
@@ -416,93 +386,6 @@
     });
     table.appendChild(body);
     root.appendChild(table);
-  }
-
-  function focusables(panel) {
-    return [].slice.call(panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (node) {
-      return !node.disabled && node.offsetParent !== null;
-    });
-  }
-
-  function setActiveStory(id) {
-    activeId = id || '';
-    document.querySelectorAll('[data-story]').forEach(function (node) {
-      var on = !!activeId && node.getAttribute('data-story') === activeId;
-      node.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) node.setAttribute('aria-current', 'true');
-      else node.removeAttribute('aria-current');
-    });
-  }
-
-  function clearDetail() {
-    var body = document.getElementById('kt-sheet-body');
-    if (body) body.innerHTML = '';
-    var title = document.getElementById('kt-sheet-title');
-    if (title) title.textContent = '';
-  }
-
-  function fill(story) {
-    var body = document.getElementById('kt-sheet-body');
-    clearDetail();
-    if (!body || !story) return;
-    body.appendChild(detailBody(story, !!story.stampVertical));
-    setActiveStory(story.id);
-  }
-
-  function openStory(story, opener) {
-    var sheet = document.getElementById('kt-sheet');
-    var panel = sheet.querySelector('.kt-sheet-panel');
-    lastFocus = opener || document.activeElement;
-    fill(story);
-    sheet.hidden = false;
-    document.body.classList.add('kt-lock');
-    document.getElementById('main').setAttribute('inert', '');
-    panel.scrollTop = 0;
-    var heading = document.getElementById('kt-sheet-title');
-    if (heading) heading.focus();
-    else panel.focus();
-  }
-
-  function closeSheet() {
-    var sheet = document.getElementById('kt-sheet');
-    if (!sheet || sheet.hidden) return;
-    sheet.hidden = true;
-    document.body.classList.remove('kt-lock');
-    document.getElementById('main').removeAttribute('inert');
-    clearDetail();
-    setActiveStory('');
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  function bindSheet() {
-    var sheet = document.getElementById('kt-sheet');
-    var panel = sheet.querySelector('.kt-sheet-panel');
-    document.getElementById('kt-sheet-close').addEventListener('click', closeSheet);
-    sheet.addEventListener('click', function (e) {
-      if (e.target === sheet) closeSheet();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (sheet.hidden) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeSheet();
-        return;
-      }
-      if (e.key !== 'Tab') return;
-      var nodes = focusables(panel);
-      var heading = document.getElementById('kt-sheet-title');
-      if (heading) nodes.unshift(heading);
-      if (!nodes.length) return;
-      var first = nodes[0];
-      var last = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
   }
 
   function fillBali() {
@@ -529,12 +412,6 @@
       iiwi.innerHTML = '';
       iiwi.appendChild(iiwiBlock(bali));
     }
-    var openBali = document.getElementById('kt-bali-open');
-    if (openBali) {
-      openBali.setAttribute('data-story', bali.id);
-      openBali.setAttribute('aria-pressed', 'false');
-      openBali.addEventListener('click', function () { openStory(bali, openBali); });
-    }
   }
 
   function dressFooter() {
@@ -558,7 +435,6 @@
     renderAlbum();
     renderCompare();
     fillBali();
-    bindSheet();
     if (window.matchMedia) {
       var orientMq = matchMedia('(min-width: 768px)');
       var onOrient = function () {
