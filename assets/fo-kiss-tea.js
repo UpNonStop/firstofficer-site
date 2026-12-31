@@ -209,21 +209,26 @@
     });
   }
 
-  function kpiStrip(stamp) {
+  function heroNumbers(stamp) {
     var fig = figures(stamp);
-    var strip = el('dl', 'kt-kpis');
+    var strip = el('div', 'kt-heroes');
     [
-      ['Cash avoided', fig.cash],
-      ['Cents per point', fig.cpp],
-      ['Out of pocket', fig.oop],
-      ['Points used', Number(stamp.points).toLocaleString('en-US')]
+      ['Cash avoided', fig.cash, 'kt-hero-cash'],
+      ['Cents per point', fig.cpp, '']
     ].forEach(function (row) {
-      var item = el('div', 'kt-kpi');
-      item.appendChild(el('dt', '', row[0]));
-      item.appendChild(el('dd', '', row[1]));
+      var item = el('div', 'kt-hero-num');
+      item.appendChild(el('p', 'kt-hero-fig' + (row[2] ? ' ' + row[2] : ''), row[1]));
+      item.appendChild(el('p', 'kt-hero-cap', row[0]));
       strip.appendChild(item);
     });
     return strip;
+  }
+
+  function storyLine(stamp) {
+    var tell = el('p', 'kt-tell');
+    tell.appendChild(document.createTextNode((stamp.line || '') + ' '));
+    tell.appendChild(el('em', '', stamp.twist || ''));
+    return tell;
   }
 
   function renderAlbum() {
@@ -246,16 +251,11 @@
       caption.appendChild(chip);
       var ident = el('div', 'kt-stamp-ident');
       ident.appendChild(el('h3', '', stamp.destination));
-      ident.appendChild(el('p', 'kt-stamp-meta', stamp.type));
-      ident.appendChild(el('p', 'kt-stamp-date', stamp.date));
+      ident.appendChild(el('p', 'kt-stamp-meta', stamp.type + ' · ' + stamp.date));
       caption.appendChild(ident);
       body.appendChild(caption);
-      var tell = el('div', 'kt-tell');
-      (stamp.tell || []).forEach(function (sentence) {
-        tell.appendChild(el('p', '', sentence));
-      });
-      body.appendChild(tell);
-      body.appendChild(kpiStrip(stamp));
+      body.appendChild(storyLine(stamp));
+      body.appendChild(heroNumbers(stamp));
       card.appendChild(body);
       rail.appendChild(card);
     });
@@ -319,6 +319,7 @@
     if (key === 'cpp') return fig.cppRaw;
     if (key === 'cash') return fig.cashRaw;
     if (key === 'oop') return fig.oopRaw;
+    if (key === 'points') return Number(stamp.points);
     return stamp.iiwi.score;
   }
 
@@ -347,6 +348,7 @@
       ['cpp', 'Cents per point'],
       ['cash', 'Cash avoided'],
       ['oop', 'Out of pocket'],
+      ['points', 'Points used'],
       ['iiwi', 'IIWI']
     ].forEach(function (col) {
       var th = document.createElement('th');
@@ -379,7 +381,7 @@
       open.href = '#story-' + stamp.id;
       dest.appendChild(open);
       tr.appendChild(dest);
-      [stamp.type, stamp.date, fig.cpp, fig.cash, fig.oop, String(stamp.iiwi.score)].forEach(function (value) {
+      [stamp.type, stamp.date, fig.cpp, fig.cash, fig.oop, Number(stamp.points).toLocaleString('en-US'), String(stamp.iiwi.score)].forEach(function (value) {
         tr.appendChild(el('td', '', value));
       });
       body.appendChild(tr);
