@@ -975,9 +975,20 @@
     if (liveFails >= 2) markLiveOff();
   }
 
+  function complianceHasFlag(flags, name) {
+    if (Array.isArray(flags)) {
+      for (var i = 0; i < flags.length; i++) {
+        if (flags[i] === name) return true;
+      }
+      return false;
+    }
+    return flags === name;
+  }
+
   function serviceSaysOff(data) {
     if (!data || typeof data !== "object") return false;
-    return data.live === false || data.off === true || data.enabled === false || data.disabled === true;
+    if (data.live === false || data.off === true || data.enabled === false || data.disabled === true) return true;
+    return complianceHasFlag(data.complianceFlags, "companion_dark") || complianceHasFlag(data.complianceFlags, "budget_cap");
   }
 
   function cancelAsk() {
