@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Only this page's own files run here, and it talks only to the desk. The two marks are the sha-256 of the script and the style written in this page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wJWGRSuSX9xwS5H35Zz5Q9ewrpAQxHcbq/uJGroxE3I='; style-src 'self' 'sha256-cKbBYgZ3oUMqJhDNsVworkHBdzng4wooeFd7RhV6f7A='; font-src 'self'; img-src 'self' data:; connect-src https://cuzuzzbezswvejnoskum.supabase.co/functions/v1/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Connect your bank · First Officer</title>
 <meta name="description" content="Clients connect a bank here, read-only, from the link in their First Officer thread or app.">
@@ -12,7 +14,9 @@
 <link rel="canonical" href="https://firstofficer.upnonstop.com/connect">
 <script id="cx-gate">/* This page is for a client's own link, in the address or already kept by this tab. Anyone else reads how connecting works on the Trust page. */
 (function(){var kept=null;try{kept=sessionStorage.getItem("fo.cx.t")}catch(e){/* storage is blocked: the link stays in the address */}
-if(!kept&&!/[?&](t|status|oauth_state_id|finalize|again)=/.test(location.search))location.replace("trust.html#connect")})();</script>
+if(!kept&&!/[?&](t|status|oauth_state_id|finalize|again)=/.test(location.search))location.replace("trust.html#connect")})();
+/* the page's own script did not load: say so now, not after 10 seconds */
+addEventListener("error",function(e){if(e.target.tagName==="SCRIPT")document.documentElement.className="cx-stuck"},true);</script>
 <noscript><style>#main{display:none}</style></noscript>
 <link rel="preload" href="assets/fonts/DMSerifDisplay-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,6 +37,6 @@ if(!kept&&!/[?&](t|status|oauth_state_id|finalize|again)=/.test(location.search)
 <p>Every owner shown is a fictional example. All figures are illustrative estimates. An educational tool, not a licensed financial advisor, investment advisor or fiduciary.</p>
 <p>The figures you see here after you connect are not examples. They are your own purchases, added up from your linked accounts. The desk is software; a person handles every award booking. Not affiliated with, endorsed or sponsored by any bank, airline or hotel program. Program names and logos are trademarks of their owners, shown for identification only.</p>
 </footer>
-<script src="assets/fo-connect.js" defer onerror="document.documentElement.className='cx-stuck'"></script>
+<script src="assets/fo-connect.js" defer></script>
 </body>
 </html>

@@ -19,6 +19,8 @@ function note(t){return el("p",{class:"cx-note"},t)}
 function btn(t,fn,quiet){return el("button",{type:"button",class:"cx-btn"+(quiet?" q":""),on:fn},t)}
 function link(t,href,quiet){return el("a",{class:"cx-btn"+(quiet?" q":""),href:href},t)}
 /* a message is words alone, or {ok:true,t:words} for good news */
+/* what a disconnect leaves alone */
+var STAY="Cards and balances you told us directly stay.";
 function box(m){return m?el("p",{class:"cx-err"+(m.ok?" ok":""),role:m.ok?"status":"alert"},m.t||m):null}
 function say(host,m){var o=host.querySelector(".cx-err");if(o)o.remove();if(m)host.appendChild(box(m))}
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',BANK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5 9.5h14M6.5 9.5V17M10.2 9.5V17M13.8 9.5V17M17.5 9.5V17M4.5 19.5h15"/></svg>';
@@ -40,9 +42,11 @@ var q=new URLSearchParams(location.search),status=q.get("status"),here=q.get("t"
 if(here){
   put("t",{t:here,back:!!leg,leg:leg},VISIT);
   if(!leg)put("start",here,15*MIN);
-  if(!leg&&!status){if(q.get("from")==="app")put("app",1,60*MIN,true);else drop("app")}
 }
-var kept=got("t"),visit=here?{t:here,back:!!leg,leg:leg}:kept||{t:"",back:false,leg:leg},T=visit.t,APP=!!got("app");
+var kept=got("t"),visit=here?{t:here,back:!!leg,leg:leg}:kept||{t:"",back:false,leg:leg},T=visit.t;
+/* where the link was opened from. Back from the bank in another browser nothing says it: FROM is empty and the words fit both */
+var FROM=here&&!leg&&!status?(q.get("from")==="app"?"app":"thread"):got("from")||"",APP=FROM==="app";
+if(FROM&&here)put("from",FROM,VISIT,true);
 var m=/[#&]m=([^&]+)/.exec(location.hash);
 if(m)put("mfa",decodeURIComponent(m[1]),PROOF);
 if(!here||(kept&&kept.t===here))history.replaceState(null,"",location.pathname);
@@ -58,8 +62,13 @@ async function act(fn,body){
   return r;
 }
 if(APP)document.getElementById("cx-app").hidden=false;
-function home(quiet){return APP?link("Back to the app","firstofficer://bank-done",quiet):link("Back to WhatsApp",WA,quiet)}
-function fresh(){return APP?"Go back to the app and tap Connect your bank for a fresh one.":"Reply CONNECT in your First Officer thread and a fresh one comes back."}
+/* back to where they came from. asks: the page tells them to ask for a fresh link, so the thread opens with CONNECT typed */
+function home(quiet,asks){
+  var wa=asks?WA:DESK,app="firstofficer://bank-done";
+  if(FROM)return APP?link("Back to the app",app,quiet):link("Back to WhatsApp",wa,quiet);
+  return el("p",{class:"cx-note"},"Go back to First Officer ",el("a",{href:wa},"in WhatsApp")," or ",el("a",{href:app},"in the app"),".");
+}
+function fresh(){return APP?"Go back to the app and tap Connect your bank for a fresh one.":FROM?"Reply CONNECT in your First Officer thread and a fresh one comes back.":"Reply CONNECT in your First Officer thread, or tap Connect your bank in the app, and a fresh one comes."}
 /* what the desk has from them today, on the Trust page: the only page that shows it */
 function ledger(){return link("See what the desk sees today","trust.html?t="+encodeURIComponent(firstLink())+"#sees",true)}
 
@@ -107,10 +116,21 @@ async function guarded(b,host,work,onGone){
 }
 
 /* ---- to the bank ---- */
+var CHANGED="Those words changed since you opened this page. Read them once more and allow it again.";
+function consent(proof,version){return act("fo-plaid-link",{action:"consent",mfa:proof,granted:true,version:version})}
+/* the yes alone, for a bank that is linked already */
+async function allow(b,host){
+  var was=b.textContent,r=await guarded(b,host,function(proof){return consent(proof,S.version)});
+  if(!r)return;
+  if(r.j.ok)return load({ok:true,t:"Your yes is on record. The desk can read "+(list().length>1?"your banks":"your bank")+" now."});
+  if(r.j.error==="bad_version")return load(CHANGED);
+  if(r.j.error==="locked_tier")return full("locked_tier");
+  b.disabled=false;b.textContent=was;say(host,"We couldn't record your yes just now, so nothing changed. Try again in a minute.");
+}
 async function toBank(b,host,again){
   var said=!again&&S&&!S.consent?S.version:null,was=b.textContent,step="consent";
   var r=await guarded(b,host,async function(proof){
-    if(said){var c=await act("fo-plaid-link",{action:"consent",mfa:proof,granted:true,version:said});if(!c.j.ok)return c;said=null;S.consent=true}
+    if(said){var c=await consent(proof,said);if(!c.j.ok)return c;said=null;S.consent=true}
     step="link";return act("fo-plaid-link",Object.assign({action:"create_link_token",mfa:proof},again?{reconnect:again}:null));
   });
   if(!r)return;
@@ -120,7 +140,7 @@ async function toBank(b,host,again){
     b.textContent="Opening your bank";go(u.href);return;
   }
   var e=r.j.error;
-  if(e==="bad_version")return load("Those words changed since you opened this page. Read them once more and allow it again.");
+  if(e==="bad_version")return load(CHANGED);
   if(e==="consent_required")return load("The desk needs your yes before a bank links. Read the words and allow it again.");
   if(e==="at_capacity"||e==="locked_tier")return full(e);
   b.disabled=false;b.textContent=was;
@@ -129,8 +149,8 @@ async function toBank(b,host,again){
 function go(u){(W.foGo||function(x){location.assign(x)})(u)}
 
 /* ---- pages ---- */
-function gone(msg){view(false,head("This link","has run out"),lede("Links to this page last a few minutes, to keep your account safe. "+fresh()),box(msg),el("div",{},home()))}
-function pickUp(a,b,t){view(false,head(a,b),lede(t+" To start again you need a fresh link. "+fresh()),el("div",{},home()))}
+function gone(msg){view(false,head("This link","has run out"),lede("Links to this page last a few minutes, to keep your account safe. "+fresh()),box(msg),el("div",{},home(false,true)))}
+function pickUp(a,b,t){view(false,head(a,b),lede(t+" To start again you need a fresh link. "+fresh()),el("div",{},home(false,true)))}
 /* the address bar no longer holds the link, so where copying is refused it is shown, selected */
 function nokey(){
   var again=shut>1,url=location.origin+location.pathname+"?t="+encodeURIComponent(firstLink())+(APP?"&from=app":""),row=el("div",{}),b=btn("Copy this link",function(){
@@ -149,41 +169,62 @@ function words(){
   body.split(/ (?=(?:What the desk|Who helps|How long we)[^.]*\. )/).forEach(function(p){var h=/^((?:What the desk|Who helps|How long we)[^.]*\.) (.*)$/.exec(p);into.appendChild(h?el("p",{},el("b",{},h[1])," "+h[2]):el("p",{},p))});
   return{box:into,last:last};
 }
+/* the words, the box and the button that waits for it */
+function ask(card,label,go,next){
+  var w=words(),tick=el("input",{type:"checkbox",id:"cx-yes"}),b=btn(label,function(){if(tick.checked)go(b)});b.disabled=true;
+  tick.addEventListener("change",function(){b.disabled=!tick.checked;if(tick.checked)warm()});
+  card.append(el("h2",{},"What you're allowing"),w.box,el("label",{class:"cx-tick",for:"cx-yes"},tick,el("span",{},w.last)),b,note(got("mfa")?next[0]:next[1]));
+}
 function start(msg){
   var first=C.persona&&C.persona.first_name,card=el("div",{class:"cx-card"}),b;
   var three=el("ul",{class:"cx-three"},["You sign in on your bank's own screen. We never see your password.","Read-only. No money moves and nothing on the account changes.","A first look at where the money goes, once your bank sends the purchases."].map(function(t){return el("li",{},el("span",{html:CHECK,style:"display:flex"}),el("span",{},t))}));
   if(S.consent){b=btn("Choose your bank",function(){toBank(b,card)});card.append(el("h2",{},"You already allowed this"),note("Your yes to read-only access is on record. Pick your bank and sign in there."),b)}
-  else{
-    var w=words(),tick=el("input",{type:"checkbox",id:"cx-yes"});b=btn("Choose your bank",function(){if(tick.checked)toBank(b,card)});b.disabled=true;
-    tick.addEventListener("change",function(){b.disabled=!tick.checked;if(tick.checked)warm()});
-    card.append(el("h2",{},"What you're allowing"),w.box,el("label",{class:"cx-tick",for:"cx-yes"},tick,el("span",{},w.last)),b,note(got("mfa")?"Next, Plaid opens and you sign in to your bank there.":"Next, your phone checks it's you. Then Plaid opens and you sign in to your bank there."));
-  }
+  else ask(card,"Choose your bank",function(y){toBank(y,card)},["Next, Plaid opens and you sign in to your bank there.","Next, your phone checks it's you. Then Plaid opens and you sign in to your bank there."]);
   view(false,head(first?first+", connect":"Connect","your bank"),lede("Link the bank or card you spend on most. The desk is software: it reads the purchases and looks for what your points could be doing."),box(msg),three,card);
 }
 function list(){return (C&&C.rungs.spend.accounts)||[]}
-function shown(a){return String(a||"Your bank").replace(/\s*\([^()]*\)\s*$/,"")||"Your bank"}
+/* a bank is kept as "Chase (Plaid's id)", or as the id alone when Plaid gave no name: an id is never shown */
+function shown(a){var m=/^(.*\S)\s*\([^()]*\)\s*$/.exec(a||"");return m?m[1]:"Your bank"}
+function mid(name){return name==="Your bank"?"your bank":name}
 function item(a){var i=/\(([^()]+)\)\s*$/.exec(a.account);return i?i[1]:a.account}
+function reading(a){return a.status==="syncing"}
+function out(a){return !reading(a)&&a.status!=="active"&&a.status!=="connected"}
+/* one bank on the list. show() is called again when a look finds that it stands differently now */
+function row(a,card){
+  var name=shown(a.account),li=el("li",{}),on=el("span",{class:"cx-acts"}),how=el("small",{}),asking=false;
+  var cut=el("button",{type:"button",class:"cx-mini","aria-label":"Disconnect "+mid(name),on:sure},"Disconnect");
+  function calm(){asking=false;on.textContent="";if(out(a)){var r=el("button",{type:"button",class:"cx-mini p","aria-label":"Sign in again to "+mid(name),on:function(){toBank(r,card,a.account)}},"Sign in again");on.append(r)}on.append(cut)}
+  function sure(){
+    asking=true;on.textContent="";
+    var y=el("button",{type:"button",class:"cx-mini p",on:function(){y.disabled=true;y.textContent="Disconnecting";put("cut",name,5*MIN);go(FN+"fo-plaid-link?action=disconnect&account="+encodeURIComponent(a.account)+"&t="+encodeURIComponent(firstLink()))}},"Yes, disconnect");
+    on.append(y,el("button",{type:"button",class:"cx-mini",on:function(){say(li,"");calm();cut.focus()}},"Keep it"));say(li,"Disconnecting "+mid(name)+" stops the reading and deletes what was read. "+STAY);y.focus();
+  }
+  function show(now){
+    var no=S&&!S.consent,same=on.firstChild&&out(a)===out(now),held=document.activeElement===cut;a=now;
+    how.className=out(a)||no?"w":"";how.textContent=out(a)?"Your bank wants you to sign in again":no?"Linked, not being read":reading(a)?"Linked, first read under way":"Connected, read-only";
+    if(canStart()&&!same&&!asking){calm();if(held)cut.focus()}
+  }
+  li.append(el("span",{class:"cx-ico",html:BANK}),el("span",{class:"cx-bn"},name,how),on);show(a);
+  return{account:a.account,li:li,show:show};
+}
 /* the banks on the page. look: a bank linked just now, so whatever else fails, that stays said */
 function banks(msg,look,over){
-  var acc=list(),card=el("div",{class:"cx-card"}),ul=el("ul",{class:"cx-banks"}),lk=el("div",{class:"cx-card cx-look"});
-  acc.forEach(function(a){
-    var good=a.status==="active"||a.status==="connected",reading=a.status==="syncing",bad=!good&&!reading,li=el("li",{}),name=shown(a.account),on=el("span",{class:"cx-acts"});
-    var cut=el("button",{type:"button",class:"cx-mini","aria-label":"Disconnect "+name,on:ask},"Disconnect");
-    function calm(){on.textContent="";if(bad){var r=el("button",{type:"button",class:"cx-mini p","aria-label":"Sign in again to "+name,on:function(){toBank(r,card,a.account)}},"Sign in again");on.append(r)}on.append(cut)}
-    function ask(){
-      on.textContent="";
-      var y=el("button",{type:"button",class:"cx-mini p",on:function(){y.disabled=true;y.textContent="Disconnecting";put("cut",name,5*MIN);go(FN+"fo-plaid-link?action=disconnect&account="+encodeURIComponent(a.account)+"&t="+encodeURIComponent(firstLink()))}},"Yes, disconnect");
-      on.append(y,el("button",{type:"button",class:"cx-mini",on:function(){say(li,"");calm();cut.focus()}},"Keep it"));say(li,"Disconnecting "+name+" stops the reading and deletes what was read.");y.focus();
-    }
-    if(canStart())calm();
-    li.append(el("span",{class:"cx-ico",html:BANK}),el("span",{class:"cx-bn"},name,el("small",{class:bad?"w":null},bad?"Your bank wants you to sign in again":reading?"Linked, first read under way":"Connected, read-only")),on);ul.append(li);
-  });
-  card.append(el("h2",{},acc.length===1?"Your bank":"Your banks"));
-  if(acc.length)card.append(ul);else if(over)card.append(note("This link has run out, so your banks aren't listed here. "+fresh()));else card.append(note("The list of your banks didn't load."),btn("Load the list",function(){load(msg,look)},true));
-  if(acc.length&&canStart()){var more=btn("Connect another",function(){if(S.consent)toBank(more,card);else start()},true);card.append(more)}
-  else if(acc.length)card.append(note("To add a bank or take one back, open a fresh link. "+fresh()));
+  var acc=list(),one=acc.length===1,no=!!S&&!S.consent,my,card=el("div",{class:"cx-card"}),lk=el("div",{class:"cx-card cx-look"}),yes=null,rows=acc.map(function(a){return row(a,card)});
+  card.append(el("h2",{},one?"Your bank":"Your banks"));
+  if(acc.length)card.append(el("ul",{class:"cx-banks"},rows.map(function(r){return r.li})));else if(over)card.append(note("This link has run out, so your banks aren't listed here. "+fresh()));else card.append(note("The list of your banks didn't load."),btn("Load the list",function(){load(msg,look)},true));
+  if(acc.length&&!canStart())card.append(note("To add a bank, sign in again or take one back, open a fresh link. "+fresh()));
+  else if(acc.length&&!no){var more=btn("Connect another",function(){toBank(more,card)},true);card.append(more)}
+  /* no yes on record, or one taken back: the desk's answer is the same for both, and so are the words */
+  if(no){
+    if(canStart()){yes=el("div",{class:"cx-card"});ask(yes,"Allow reading",function(b){allow(b,yes)},["This records your yes. No new bank is added.","Your phone checks it's you, then your yes is recorded. No new bank is added."])}
+    return view(false,head("Your bank","connections"),lede("There's no yes on record for reading "+(one?"your bank, so the desk isn't reading it. ":"your banks, so the desk isn't reading them. ")+(yes?"You can allow it here, or take the bank back.":"You can allow it from a fresh link.")),box(msg),yes,card,el("div",{},home(true)));
+  }
   view(false,look?head("Your bank","is linked"):head("Your bank","connections"),lede(look?"The desk can read the purchases, statement balances and card names on the accounts you chose. It can't move money, and you can take it back any time.":"What the desk can read today. Add one or take one back any time."),box(msg),lk,card,el("div",{},home(!look)));
-  first(lk,run);
+  my=run;
+  first(lk,my,async function(){
+    var r=await plaid("state");if(my!==run||!r.j.ok||!r.j.rungs)return;
+    S=C=r.j;list().forEach(function(a){rows.forEach(function(x){if(x.account===a.account)x.show(a)})});
+  });
 }
 
 /* ---- the first look: their own purchases, added up by the database, never estimated ---- */
@@ -200,7 +241,8 @@ function facts(j){
     j.more_coming?note("Another bank is still being read. Its purchases are not in this total yet."):null,
     j.desk_next?note("This is on the desk's list to go through."):null];
 }
-function first(host,my){
+/* relist reads again how each bank stands: the look is what finds out that a first read ended, or that a bank wants a sign-in */
+function first(host,my,relist){
   var title=el("h2",{class:"cx-k",tabindex:"-1"},"Your first look"),body=el("div",{}),live=el("p",{class:"cx-sr",role:"status"}),key="",seen=false,t0,tick=W.foTick||1e4;
   host.append(title,body,live);
   /* only a change is drawn and only a change is spoken */
@@ -208,26 +250,34 @@ function first(host,my){
   function sub(t){return el("p",{class:"cx-sub"},t)}
   function stop(t,more){paint(t,t,[el("p",{class:"cx-sub","aria-hidden":"true"},t),more])}
   function runOut(){stop("This link has run out. Your bank stays linked, and your first look opens from a fresh link. "+fresh())}
-  function reading(){paint("reading","",[sub("Reading your purchases now. Some banks take a few minutes to send them."),el("div",{class:"cx-reads","aria-hidden":"true"},el("span",{class:"cx-sk w60"}),el("span",{class:"cx-sk w90"}),el("span",{class:"cx-sk w75"}))])}
-  function begin(){t0=Date.now();reading();ask()}
+  function waiting(){paint("reading","",[sub("Reading your purchases now. Some banks take a few minutes to send them."),el("div",{class:"cx-reads","aria-hidden":"true"},el("span",{class:"cx-sk w60"}),el("span",{class:"cx-sk w90"}),el("span",{class:"cx-sk w75"}))])}
+  function begin(){t0=Date.now();waiting();look()}
   function locked(){
+    if(!canStart())return runOut();
     var b=btn("Show my first look",function(){guarded(b,body,async function(){return{s:200,j:{}}},runOut).then(function(r){if(r&&my===run){title.focus();begin()}})});
     paint("locked","",[el("p",{class:"cx-t"},"Where the money went, from your linked accounts"),note("Your phone checks it's you before any figure shows."),b]);
   }
-  async function ask(){
+  function stale(status){return list().some(function(a){return status==="sign_in"?!out(a):reading(a)})}
+  async function look(){
     var r=await plaid("first_look",{mfa:got("look")||got("mfa")||undefined}),j=r.j;if(my!==run)return;
     if(r.s===401&&j.error==="mfa_required"){drop("look");drop("mfa");return locked()}
     if(r.s===401)return runOut();
-    if(r.s===403)return stop(j.error==="consent_required"?"Your yes was taken back, so the desk doesn't read your bank.":"Your plan doesn't include the first look yet. The desk can tell you what it needs.");
-    if(r.s===404)return stop("The first look isn't open yet. Your bank stays linked.");
-    if(j.ok&&j.status==="sign_in"){var who=(j.banks||[]).map(shown).join(", ")||"Your bank";return stop(who+(j.banks&&j.banks.length>1?" need":" needs")+" you to sign in again before the desk can read the purchases.")}
+    if(r.s===403)return j.error==="consent_required"?stop("There's no yes on record for reading your bank, so the desk isn't reading it.",canStart()?btn("Read the words",function(){load()},true):null):stop("Your plan doesn't include the first look yet. The desk can tell you what it needs.");
+    if(j.error==="no_bank")return stop("No bank is linked now, so there is nothing to show.",btn("Load the page again",function(){load()},true));
+    if(r.s===404||j.error==="unknown_action")return stop("The first look isn't open yet. Your bank stays linked.");
+    if(j.ok&&j.status!=="reading"&&stale(j.status))relist();
+    if(j.ok&&j.status==="sign_in"){
+      var who=(j.banks||[]).map(function(n){return list().some(function(a){return a.account===n})?"Your bank":n}).filter(function(n,i,all){return all.indexOf(n)===i});
+      return stop((who.map(function(n,i){return i?mid(n):n}).join(", ")||"Your bank")+(who.length>1?" need":" needs")+" you to sign in again before the desk can read the purchases."+(canStart()?"":" That takes a fresh link. "+fresh()));
+    }
     if(j.ok&&(j.status==="empty"||(j.status==="ready"&&!j.purchases)))return stop("The desk read your linked accounts and found no purchases there. If the spending is on another card, add that one.");
     if(j.ok&&j.status==="ready"){
       var said=seen?"Your first look has new purchases.":"Your first look is in: "+money(j.totalCents)+".";seen=true;
       paint(JSON.stringify([j.totalCents,j.purchases,j.from,j.to,j.kinds,j.more_coming,j.desk_next]),said,facts(j));
       if(!j.more_coming)return;
     }
-    if(Date.now()-t0<18*tick){timer=setTimeout(ask,tick);return}
+    if(Date.now()-t0<18*tick){timer=setTimeout(look,tick);return}
+    if(stale())relist();
     if(!seen)stop(j.ok?"Your bank hasn't sent your purchases yet, and some take longer. Your bank stays linked. You can close this page and look again later.":"We couldn't read your first look just now. Your bank stays linked.",btn("Check again",function(){title.focus();begin()},true));
   }
   /* the way back from Plaid opens the look of the bank just linked; any other visit asks the phone first */
@@ -237,23 +287,29 @@ function first(host,my){
 /* ---- back from Plaid ---- */
 /* a bank that was not there when they left for Plaid. Without that list, nothing is new */
 function isNew(had){return !!had&&list().some(function(a){return had.indexOf(item(a))<0})}
-/* the way back from Plaid opens the bank page's own answer only; any other link opens the desk's */
-async function accounts(){var r=visit.back?await plaid("state"):null;if(!r||r.s===200&&!r.j.rungs||/^(mfa_required|unknown_action|off)$/.test(r.j.error))r=await call("fo-connection-state?t="+encodeURIComponent(T));C=r.s===200&&r.j.rungs&&r.j.rungs.spend?r.j:null;return r}
-function linked(r){if(r&&r.j.look)put("look",r.j.look,PROOF);drop("link");drop("had");done();return load(null,true)}
+/* how things stand: the bank page's own answer (S). The function from before this page doesn't have it: then the list alone, from the desk */
+async function accounts(){
+  var r=await plaid("state"),d=/^(mfa_required|unknown_action|off)$/.test(r.j.error)?await call("fo-connection-state?t="+encodeURIComponent(T)):r;
+  S=r.j.ok?r.j:null;C=d.s===200&&d.j.rungs&&d.j.rungs.spend?d.j:null;return r;
+}
 async function finish(){
   /* another browser than the one they left from has no link of its own: the way back names it for the desk */
-  var lt=got("link"),had=got("had"),ask=!!lt||visit.back,tick=W.foTick||3e3,r,my;
-  view(true,head("Linking","your bank"),lede(lt?"This can take a minute. Keep this page open.":"This looks like a different browser than the one you started in, so the page is looking for your bank. This can take half a minute."),el("div",{class:"cx-card"},el("ol",{class:"cx-steps"},["Back from your bank","Linking it to your desk","Your first look"].map(function(t,i){return el("li",{class:i===0?"d":i===1?"n":""},t)}))));
+  var lt=got("link"),here=!!lt,had=got("had"),asks=here||visit.back,tick=W.foTick||3e3,r,my;
+  function over(){if(lt){drop("link");drop("had")}done()}
+  function linked(){if(r.j.look)put("look",r.j.look,PROOF);over();return load(null,true)}
+  view(true,head("Linking","your bank"),lede(here?"This can take a minute. Keep this page open.":"This looks like a different browser than the one you started in, so the page is looking for your bank. This can take half a minute."),el("div",{class:"cx-card"},el("ol",{class:"cx-steps"},["Back from your bank","Linking it to your desk","Your first look"].map(function(t,i){return el("li",{class:i===0?"d":i===1?"n":""},t)}))));
   my=run;
-  for(var n=0;n<(lt?20:10);n++){
+  for(var n=0;n<(here?20:10);n++){
     if(n)await wait(tick);
-    if(ask){
+    if(asks){
       r=await plaid("finalize",lt?{link_token:lt}:{});if(my!==run)return;
-      if(!lt&&(r.s===400||r.s===403&&r.j.error==="not_theirs")){ask=false;n--;continue}
-      if(r.s===200&&r.j.ok)return linked(r);
+      /* two bank pages were open and the link kept here is the other one's: this way back names its own */
+      if(lt&&r.j.error==="not_theirs"){lt=null;n--;continue}
+      if(!lt&&(r.s===400||r.j.error==="not_theirs")){asks=false;n--;continue}
+      if(r.s===200&&r.j.ok)return linked();
       if(dead(r))return gone();
       if(r.j.closed===true)return closed();
-      if(r.j.error==="consent_required"){drop("link");done();return load("Your yes was taken back, so the bank was not linked and nothing was read.")}
+      if(r.j.error==="consent_required"){over();return load("Your yes was taken back, so the bank was not linked and nothing was read.")}
       if(r.j.error==="locked_tier")return full("locked_tier");
       if(r.s===403||r.s===409)break;
     }else{
@@ -262,8 +318,8 @@ async function finish(){
       if(isNew(had))return linked();if(C&&!had)had=list().map(item);
     }
   }
-  if(lt||ask){await accounts();if(my!==run)return;if(isNew(had))return linked()}
-  if(!lt&&list().length){done();return load("This looks like a different browser than the one you started in, so the page can't tell which bank is new. If yours isn't in the list, it may need a few more minutes.")}
+  if(asks){r=await accounts();if(my!==run)return;if(isNew(had))return linked()}
+  if(!here&&list().length){done();return load("This looks like a different browser than the one you started in, so the page can't tell which bank is new. If yours isn't in the list, it may need a few more minutes.")}
   view(false,head("We don't see","your bank yet"),lede("If you left your bank's page before the end, nothing new was linked. If you finished there, it may need another minute."),el("div",{},btn("Check again",finish),canStart()?btn("Start over",startOver,true):home(true)));
 }
 function startOver(){drop("link");drop("had");done();return load()}
@@ -271,36 +327,55 @@ function closed(){
   if(!canStart()){drop("link");done();return pickUp("Nothing new","was linked","You left your bank's page before the end, so no bank was added and nothing was read.")}
   view(false,head("Nothing new","was linked"),lede("You left your bank's page before the end, so no bank was added and nothing was read."),el("div",{},btn("Start again",startOver),home(true)));
 }
+
+/* ---- back from signing in to a bank again ---- */
+var SIGNED="If you finished signing in, a fresh link shows how your bank stands.";
+function refused(r){return r.s===401&&r.j.error==="mfa_required"}
+/* The way back is good for the one bank it was made for and is refused for any other, so it needs no phone check. The bank they
+   left for is asked first, then each one that wants a sign-in: another browser, or a second page, doesn't know which it was. */
 async function back(){
-  var id=got("again");if(!id){done();return load()}
-  var card=el("div",{class:"cx-card"}),b=btn("Finish signing in again",function(){settle(b,card,id)});
-  if(!got("mfa")){
-    warm();card.append(el("h2",{},shown(id)),note("Your phone checks it's you, then the desk asks your bank."),b);
-    return view(false,head("One last","check"),lede("You're back from your bank. Confirm it's you and the reading can start again."),card);
+  view(true,head("Bringing","your bank back"),lede("This takes a few seconds."),el("div",{class:"cx-card cx-wait"},el("span",{class:"cx-sk w60"}),el("span",{class:"cx-sk w90"})));
+  var my=run,id=got("again"),left=[],r=null;
+  async function took(account){var x=await again(account);if(refused(x))return false;r=x;id=account;return true}
+  if(!id||!await took(id)){
+    var a=await accounts();if(my!==run)return;
+    if(dead(a))return gone(SIGNED);
+    if(down(a))return unsure();
+    left=list().filter(out).map(function(b){return b.account});
+    for(var i=0;i<left.length&&!r;i++)if(left[i]!==id)await took(left[i]);
   }
-  card.append(b);view(true,head("Bringing","your bank back"),lede("This takes a few seconds."),card);settle(b,card,id);
+  if(my!==run)return;
+  if(r)return settled(r,id);
+  /* nothing wants a sign-in any more: the bank told the desk itself */
+  if(!left.length){done();drop("again");return load(list().length?{ok:true,t:"You're back from your bank, and no bank here is asking for a new sign-in."}:null)}
+  if(left.indexOf(id)<0)id=left.length===1?left[0]:null;
+  if(!id||!canStart()){done();return load("We couldn't tell which bank you signed in to. If one here still asks for it, sign in to it again.")}
+  var card=el("div",{class:"cx-card"}),b=btn("Finish signing in again",async function(){var x=await guarded(b,card,function(proof){return act("fo-plaid-link",{action:"reconnected",mfa:proof,item:id})});if(x)settled(x,id)});
+  warm();card.append(el("h2",{},shown(id)),note("Your phone checks it's you, then the desk asks your bank."),b);
+  view(false,head("One last","check"),lede("You're back from your bank. Confirm it's you and the reading can start again."),card);
 }
-async function settle(b,card,id){
-  var r=await guarded(b,card,function(proof){return act("fo-plaid-link",{action:"reconnected",mfa:proof,item:id})});if(!r)return;
-  done();
-  if(r.j.ok){drop("again");return load({ok:true,t:shown(id)+" is connected again."})}
-  load(r.j.error==="still_signed_out"?"Your bank still wants a sign-in, so it isn't being read. If you closed its page early, sign in again.":"We couldn't confirm that with your bank just now. Try again in a minute.");
+/* the bank or the desk may not answer the first time */
+async function again(account){for(var n=1,r;;n++){r=await plaid("reconnected",{item:account});if(!down(r)||n===3)return r;await wait(W.foTick||3e3)}}
+function unsure(){view(false,head("We couldn't","confirm it yet"),lede("The desk couldn't ask your bank just now, so it can't say if the sign-in went through."),el("div",{},btn("Check again",back),home(true)))}
+function settled(r,id){
+  if(dead(r))return gone(SIGNED);
+  if(down(r))return unsure();
+  done();drop("again");
+  if(r.j.ok)return load({ok:true,t:shown(id)+" is connected again."});
+  load(r.j.error==="still_signed_out"?shown(id)+" still wants a sign-in, so it isn't being read. If you closed its page early, sign in again.":null);
 }
 
 /* ---- opening the page ---- */
 async function load(msg,look){
   if(run)view(true,el("div",{class:"cx-card cx-wait"},el("p",{class:"cx-sr"},"Loading"),el("span",{class:"cx-sk w60"}),el("span",{class:"cx-sk w90"})));
-  var my=run,a=await Promise.all([plaid("state"),accounts()]),s=a[0],over=dead(s)||dead(a[1]);if(my!==run)return;
-  S=s.j.ok?s.j:null;
-  if(look){if(!S)C=null;return banks(msg,true,over)}
+  var my=run,s=await accounts(),over=dead(s);if(my!==run)return;
+  if(look)return banks(msg,true,over);
   if(over)return gone(msg);
   if(s.s===403)return full("locked_tier",msg);
   /* 404: switched off. 401 mfa_required: the function from before this page existed */
   if(s.s===404||s.s===401)return off(msg);
   if(!S||!C||!(S.consent||S.words))return trouble(msg);
-  var spend=C.rungs.spend.status;
   if(list().length){warm();return banks(msg)}
-  if(spend==="at_capacity"||spend==="locked_tier")return full(spend,msg);
   if(!canStart())return pickUp("No bank","is linked yet",(msg?(msg.t||msg):"This page could only finish the link you started."));
   warm();start(msg);
 }
@@ -309,7 +384,7 @@ function told(){
   var cut=got("cut");drop("cut");
   var say={
     connected:{ok:true,t:"Your inbox is connected, read-only."},
-    disconnected:{ok:true,t:cut?cut+" is disconnected. The desk stopped reading it and deleted what it read.":"Disconnected. The desk stopped reading it."},
+    disconnected:{ok:true,t:cut?cut+" is disconnected. The desk stopped reading it and deleted what it read. "+STAY:"Disconnected. The desk stopped reading it. "+STAY},
     cancelled:"You stopped before the end, so nothing was connected.",
     used:"That link was used once already, so nothing new was connected. "+fresh(),
     failed:"That didn't go through. Try again in a minute.",
@@ -318,7 +393,7 @@ function told(){
   return Object.prototype.hasOwnProperty.call(say,status)?say[status]:null;
 }
 function arrive(){
-  if(status==="expired")return view(false,head("That link","had run out"),lede("So nothing was disconnected, and the desk can still read the bank. "+fresh()+" You can disconnect it from there."),el("div",{},home()));
+  if(status==="expired")return view(false,head("That link","had run out"),lede("So nothing was disconnected, and the bank is still linked. "+fresh()+" You can disconnect it from there."),el("div",{},home(false,true)));
   var msg=told();status="";
   if(!T&&msg)return view(false,head("Your","connections"),box(msg),el("div",{},home()));
   if(!T&&q.has("oauth_state_id"))return pickUp("Your bank","sent you back","This page opened without your link, so it can't finish the sign-in. If your bank's own window is still open, finish there.");
