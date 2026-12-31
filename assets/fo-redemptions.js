@@ -77,7 +77,7 @@
   function stayCard(t, n) {
     var open = !filled(t.airlineOrHotel) && !filled(t.points);
     if (open) {
-      return '<article class="rd-key blank"><i class="rd-key-stripe" aria-hidden="true"></i><i class="rd-key-hole" aria-hidden="true"></i><span class="rd-slotn">' + n + '</span><span class="rd-logging">Logging soon</span></article>';
+      return '<article class="rd-key blank"><i class="rd-key-stripe" aria-hidden="true"></i><i class="rd-key-chip" aria-hidden="true"></i><span class="rd-slotn">' + n + '</span><span class="rd-logging">Logging soon</span></article>';
     }
     var bits = [];
     if (filled(t.when)) bits.push(t.when);
@@ -85,7 +85,7 @@
     if (filled(t.cabinOrNights)) bits.push(t.cabinOrNights + ' nights');
     if (filled(t.points)) bits.push(fmt(t.points) + ' points');
     if (filled(t.taxes)) bits.push(taxes(t));
-    return '<article class="rd-key"><i class="rd-key-stripe" aria-hidden="true"></i><i class="rd-key-hole" aria-hidden="true"></i><b>' + esc(t.airlineOrHotel) + '</b><span>' + esc(bits.join('. ')) + '</span></article>';
+    return '<article class="rd-key"><i class="rd-key-stripe" aria-hidden="true"></i><i class="rd-key-chip" aria-hidden="true"></i><b>' + esc(t.airlineOrHotel) + '</b><span>' + esc(bits.join('. ')) + '</span></article>';
   }
 
   function renderLog() {
@@ -97,38 +97,37 @@
     var cards = stays.map(function (t, i) { return stayCard(t, flights.length + i + 1); }).join('');
     var photo = DATA.photo || '';
     var stamps = [
-      ['wa/stamp-01.png', 'Reykjavik destination stamp'],
-      ['wa/stamp-02.png', 'Honolulu destination stamp'],
-      ['wa/stamp-03.png', 'New York destination stamp'],
-      ['wa/stamp-04.png', 'London destination stamp'],
-      ['wa/stamp-05.png', 'Lisbon destination stamp'],
-      ['wa/stamp-06.png', 'Sydney destination stamp']
-    ];
-    var photos = [
-      ['img/rec/bg/02.webp', 'Santorini blue domes'],
-      ['img/rec/bg/07.webp', 'Positano at dusk'],
-      ['img/rec/bg/09.webp', 'Paris and the Eiffel Tower'],
-      ['img/rec/bg/24.webp', 'Hawaii shoreline']
+      'wa/stamp-01.png',
+      'wa/stamp-02.png',
+      'wa/stamp-03.png',
+      'wa/stamp-04.png',
+      'wa/stamp-05.png',
+      'wa/stamp-06.png'
     ];
     root.innerHTML =
-      '<div class="rd-visuals" aria-hidden="false">' +
-        '<div class="rd-photos">' + photos.map(function (p) {
-          return '<figure><img src="' + p[0] + '" alt="' + p[1] + '" width="640" height="400"></figure>';
-        }).join('') + '</div>' +
-        '<div class="rd-stamps">' + stamps.map(function (s) {
-          return '<span class="rd-stampcut"><img src="' + s[0] + '" alt="' + s[1] + '" width="1080" height="1080"></span>';
-        }).join('') + '</div>' +
-      '</div>' +
       '<figure class="rd-bali">' +
         (photo ? '<img src="' + esc(photo) + '" alt="Bali rice terraces at sunrise" width="1600" height="1000">' : '') +
-        '<div><b>Bali</b>' +
-        '<p>' + esc(bali.seats) + ' seats. ' + fmt(bali.points) + ' miles. Taxes ' + esc(taxes(bali)) + '. Cash price ' + usd(bali.cashFare) + ' checked.</p>' +
-        '<figcaption>Bali rice terraces.</figcaption></div>' +
+        '<div class="rd-bali-copy">' +
+          '<span class="rd-bali-k">Founder trip</span>' +
+          '<b>Bali</b>' +
+          '<dl class="rd-bali-facts">' +
+            '<div><dt>Seats</dt><dd>' + esc(bali.seats) + '</dd></div>' +
+            '<div><dt>Miles</dt><dd>' + fmt(bali.points) + '</dd></div>' +
+            '<div><dt>Taxes</dt><dd>' + esc(taxes(bali)) + '</dd></div>' +
+            '<div><dt>Cash price</dt><dd>' + usd(bali.cashFare) + ' checked</dd></div>' +
+          '</dl>' +
+          '<figcaption>Bali rice terraces.</figcaption>' +
+        '</div>' +
       '</figure>' +
-      '<h3>Flight log</h3>' +
-      '<div class="rd-book"><table class="rd-table"><thead><tr><th>No.</th><th>Date</th><th>Route</th><th>Via</th><th>Airline</th><th>Cabin</th><th>Seats</th><th>Miles</th><th>Program</th><th>Taxes</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '<h3 class="rd-keys-h" id="stays">Hotel stays</h3>' +
-      '<div class="rd-keys">' + cards + '</div>';
+      '<div class="rd-passport">' +
+        stamps.map(function (src, i) {
+          return '<span class="rd-stampcut s' + (i + 1) + '" aria-hidden="true"><img src="' + src + '" alt="" width="1080" height="1080"></span>';
+        }).join('') +
+        '<h3>Flight log</h3>' +
+        '<div class="rd-book"><table class="rd-table"><thead><tr><th>No.</th><th>Date</th><th>Route</th><th>Via</th><th>Airline</th><th>Cabin</th><th>Seats</th><th>Miles</th><th>Program</th><th>Taxes</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<h3 class="rd-keys-h" id="stays">Hotel stays</h3>' +
+        '<div class="rd-keys">' + cards + '</div>' +
+      '</div>';
   }
 
   function renderLessons() {
