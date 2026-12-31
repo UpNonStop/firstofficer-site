@@ -51,7 +51,7 @@
 .foc-dock {
   position: fixed;
   right: max(16px, env(safe-area-inset-right, 0px));
-  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--foc-launcher-lift, 0px) + max(16px, env(safe-area-inset-bottom, 0px)));
   left: auto;
   top: auto;
   z-index: 280;
@@ -813,7 +813,8 @@ body.foc-launcher-dragging .foc-launcher {
   opacity: 0;
   transform: translateY(8px);
   pointer-events: none;
-  transition: opacity 380ms ease, transform 380ms ease;
+  /* No fade: a half-visible invitation fails contrast while it appears. */
+  transition: none;
 }
 
 .foc-whisper-wrap.is-in {
@@ -843,7 +844,8 @@ body.foc-launcher-dragging .foc-launcher {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  max-width: min(292px, calc(100vw - 108px));
+  max-width: min(340px, calc(100vw - 88px));
+  align-items: flex-start;
   transition: box-shadow 160ms ease;
 }
 
@@ -855,10 +857,12 @@ body.foc-launcher-dragging .foc-launcher {
 }
 
 .foc-whisper-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  text-wrap: balance;
   min-width: 0;
+  letter-spacing: 0;
 }
 
 .foc-whisper-tail {
@@ -898,14 +902,14 @@ body.foc-launcher-dragging .foc-launcher {
 .foc-whisper-dismiss {
   appearance: none;
   position: absolute;
-  top: -8px;
-  left: -8px;
-  width: 20px;
-  height: 20px;
+  top: -6px;
+  left: -42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(27, 34, 64, 0.12);
-  background: #FFFFFF;
+  border: 0;
+  background: radial-gradient(circle at center, #FFFFFF 0 11px, transparent 12px);
   color: var(--foc-slate);
   font-size: 13px;
   font-weight: 600;
@@ -915,8 +919,8 @@ body.foc-launcher-dragging .foc-launcher {
   justify-content: center;
   cursor: pointer;
   opacity: 0;
-  transform: scale(0.92);
-  box-shadow: 0 2px 8px rgba(27, 34, 64, 0.12);
+  transform: scale(1);
+  box-shadow: none;
   transition: opacity 140ms ease, transform 140ms ease, color 140ms ease;
   z-index: 3;
 }
@@ -962,14 +966,14 @@ body.foc-launcher-dragging .foc-launcher {
 .foc-launcher-dismiss {
   appearance: none;
   position: absolute;
-  top: -5px;
-  left: -5px;
-  width: 16px;
-  height: 16px;
+  top: 2px;
+  left: -46px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(27, 34, 64, 0.12);
-  background: #FFFFFF;
+  border: 0;
+  background: radial-gradient(circle at center, #FFFFFF 0 10px, transparent 11px);
   color: var(--foc-slate);
   font-size: 11px;
   font-weight: 600;
@@ -979,8 +983,8 @@ body.foc-launcher-dragging .foc-launcher {
   justify-content: center;
   cursor: pointer;
   opacity: 0;
-  transform: scale(0.9);
-  box-shadow: 0 2px 7px rgba(27, 34, 64, 0.12);
+  transform: scale(1);
+  box-shadow: none;
   transition: opacity 140ms ease, transform 140ms ease, color 140ms ease;
   z-index: 4;
   touch-action: manipulation;
@@ -1097,7 +1101,7 @@ body.foc-launcher-dragging .foc-launcher {
   left: 12px;
   right: 12px;
   /* Lift the open card above the cashback Important information line on a 390×844 phone. */
-  bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--foc-launcher-lift, 0px) + 58px + env(safe-area-inset-bottom, 0px));
   z-index: 280;
   display: flex;
   flex-direction: column;
@@ -1109,7 +1113,7 @@ body.foc-launcher-dragging .foc-launcher {
 .foc-mob-dock > * { pointer-events: auto; }
 
 body.foc-mcta-on .foc-mob-dock {
-  bottom: calc(var(--foc-mcta-h, 64px) + 12px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--foc-launcher-lift, 0px) + var(--foc-mcta-h, 64px) + 12px + env(safe-area-inset-bottom, 0px));
 }
 
 .foc-mob-dock.is-min {
@@ -1374,6 +1378,63 @@ body.foc-mcta-on .foc-mob-dock {
   .foc-dock { display: none !important; }
   /* The visitor is typing in the page's own form: keep the field and the keyboard clear. */
   body.foc-companion-aside .foc-mob-dock { visibility: hidden; opacity: 0; pointer-events: none; }
+}
+
+body.foc-whisper-clear .foc-whisper-wrap,
+body.foc-companion-aside .foc-whisper-wrap,
+.foc-whisper-wrap:not(.is-in) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+
+@media (max-width: 959px) {
+  /* Booking chips stay readable. The invitation hides, and the round button stays reachable. */
+  body.foc-launcher-top .foc-mob-dock.is-min {
+    top: calc(var(--foc-header, 64px) + 12px);
+    bottom: auto;
+  }
+  body.foc-card-shift-top .foc-mob-dock.is-open {
+    top: calc(var(--foc-header, 64px) + 8px);
+    bottom: auto;
+  }
+  body.foc-card-shift-top .foc-mob-card {
+    max-height: min(336px, var(--foc-card-max, 336px));
+  }
+}
+
+body.foc-launcher-clear .foc-mob-dock.is-min,
+body.foc-launcher-clear .foc-dock {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* On the Book page, hide only the small close button while it would cover a choice. */
+body.foc-dismiss-clear .foc-launcher-dismiss {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  body.foc-companion-mounted {
+    padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 959px) {
+  body.foc-companion-mounted {
+    padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+  }
+  body.foc-companion-mounted.foc-mcta-on {
+    padding-bottom: calc(var(--foc-mcta-h, 64px) + 128px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Horizontal rails still leave the launcher a clear lane. Sections stay full content width. */
+  body.foc-companion-mounted .srail,
+  body.foc-companion-mounted .ind2 .og {
+    padding-right: 76px;
+    scroll-padding-right: 76px;
+  }
 }
 
 @media (min-width: 960px) {

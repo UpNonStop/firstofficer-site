@@ -289,7 +289,7 @@
     var seen = {};
     var out = [];
     function add(line) {
-      var text = String(line || "").replace(/[→←]/g, "").replace(/\s+/g, " ").trim();
+      var text = String(line || "").replace(/[→←]/g, "").replace(/[ \t\n\r\f]+/g, " ").replace(/optional \$500/g, "optional\u00a0$500").trim();
       if (!text || seen[text]) return;
       seen[text] = true;
       out.push(text);
@@ -314,10 +314,276 @@
     }
   }
 
+  function rectsOverlap(a, b) {
+    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+  }
+
+  function rectInView(r) {
+    return r.width >= 2 && r.height >= 2 && r.bottom >= 0 && r.top <= window.innerHeight;
+  }
+
+  function clipToAncestors(el, rect) {
+    var box = { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+    var node = el;
+    while (node && node !== document.body) {
+      var style = window.getComputedStyle(node);
+      var clips = style.overflow !== "visible" || style.overflowX !== "visible" || style.overflowY !== "visible";
+      if (clips) {
+        var cr = node.getBoundingClientRect();
+        box.left = Math.max(box.left, cr.left);
+        box.right = Math.min(box.right, cr.right);
+        box.top = Math.max(box.top, cr.top);
+        box.bottom = Math.min(box.bottom, cr.bottom);
+      }
+      node = node.parentElement;
+    }
+    box.width = box.right - box.left;
+    box.height = box.bottom - box.top;
+    return box;
+  }
+
+  function nodeHitsRect(box) {
+    var root = document.querySelector("main") || document.body;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue || !String(node.nodeValue).trim()) continue;
+      if (node.parentElement && node.parentElement.closest("#fo-companion-root")) continue;
+      var parent = node.parentElement;
+      var parentBox = parent ? parent.getBoundingClientRect() : null;
+      var parentStyle = parent ? window.getComputedStyle(parent) : null;
+      if (parentStyle && (parentStyle.visibility === "hidden" || parentStyle.display === "none" || Number(parentStyle.opacity) === 0)) continue;
+      if (parentBox && (parentBox.width < 2 || parentBox.height < 2)) continue;
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var rects = range.getClientRects();
+      for (var i = 0; i < rects.length; i++) {
+        var textBox = rects[i];
+        if (parentBox && (parentStyle.overflow === "hidden" || parentStyle.overflowX === "hidden" || (parentStyle.clip && parentStyle.clip !== "auto"))) {
+          var left = Math.max(textBox.left, parentBox.left);
+          var right = Math.min(textBox.right, parentBox.right);
+          var top = Math.max(textBox.top, parentBox.top);
+          var bottom = Math.min(textBox.bottom, parentBox.bottom);
+          if (right - left < 2 || bottom - top < 2) continue;
+          textBox = { left: left, right: right, top: top, bottom: bottom };
+        }
+        textBox = clipToAncestors(parent, textBox);
+        if (rectInView(textBox) && rectsOverlap(box, textBox)) return true;
+      }
+    }
+    var controls = root.querySelectorAll("input, select, textarea, button, a, img, label.chip, .chip");
+    for (var c = 0; c < controls.length; c++) {
+      var el = controls[c];
+      if (el.closest("#fo-companion-root")) continue;
+      var r = clipToAncestors(el, el.getBoundingClientRect());
+      if (rectInView(r) && rectsOverlap(box, r)) return true;
+    }
+    return false;
+  }
+
+  function bookingChipsInView() {
+    if (isDesktop()) return false;
+    var chips = document.querySelectorAll("#cbform .chip");
+    for (var i = 0; i < chips.length; i++) {
+      if (rectInView(chips[i].getBoundingClientRect())) return true;
+    }
+    return false;
+  }
+
+  function boxHitsBookingChips(box) {
+    var chips = document.querySelectorAll("#cbform .chip");
+    for (var i = 0; i < chips.length; i++) {
+      var r = clipToAncestors(chips[i], chips[i].getBoundingClientRect());
+      if (rectInView(r) && rectsOverlap(box, r)) return true;
+    }
+    return false;
+  }
+
+  function whisperHitsContent() {
+    if (bookingChipsInView()) return true;
+    var bubble = document.querySelector(".foc-whisper");
+    if (!bubble) return false;
+    var br = bubble.getBoundingClientRect();
+    if (br.width < 2 || br.height < 2) return false;
+    return nodeHitsRect(br);
+  }
+
+  function launcherHitsContent() {
+    var launcher = document.querySelector(".foc-launcher");
+    if (!launcher) return false;
+    var box = launcher.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) return false;
+    return nodeHitsRect(box) || boxHitsBookingChips(box);
+  }
+
+  function openCardHitsChips() {
+    var card = document.querySelector(".foc-mob-card");
+    if (!card) return false;
+    var box = card.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) return false;
+    return boxHitsBookingChips(box);
+  }
+
+  function headerBottom() {
+    var header = document.getElementById("fo-header");
+    var bottom = 0;
+    if (header) {
+      var box = header.getBoundingClientRect();
+      if (box.bottom > 0 && box.top < 80) bottom = box.bottom;
+      if (header.shadowRoot) {
+        var nav = header.shadowRoot.querySelector(".nav");
+        if (nav) {
+          var navBox = nav.getBoundingClientRect();
+          if (navBox.bottom > 0 && navBox.top < 80) bottom = Math.max(bottom, navBox.bottom);
+        }
+      }
+    }
+    return bottom;
+  }
+
+  function topVisibleChip() {
+    var top = Infinity;
+    var chips = document.querySelectorAll("#cbform .chip");
+    for (var i = 0; i < chips.length; i++) {
+      var r = chips[i].getBoundingClientRect();
+      if (rectInView(r)) top = Math.min(top, r.top);
+    }
+    return top;
+  }
+
+  function setCardMax(px) {
+    if (px > 0) document.documentElement.style.setProperty("--foc-card-max", Math.round(px) + "px");
+    else document.documentElement.style.removeProperty("--foc-card-max");
+  }
+
+  function setLauncherLift(px) {
+    document.documentElement.style.setProperty("--foc-launcher-lift", Math.max(0, px) + "px");
+  }
+
+  function clearLauncherFromContent() {
+    var dock = activeDock();
+    var previousTransition = dock ? dock.style.transition : "";
+    /* The dock eases bottom over 180ms. Measure the lifted place immediately. */
+    if (dock) dock.style.transition = "none";
+    document.body.classList.remove("foc-launcher-top");
+    document.body.classList.remove("foc-card-shift-top");
+    setCardMax(0);
+    if (launcherHidden()) {
+      setLauncherLift(0);
+      document.body.classList.remove("foc-launcher-clear");
+      if (dock) dock.style.transition = previousTransition;
+      return;
+    }
+    if (state.open) {
+      setLauncherLift(0);
+      document.body.classList.remove("foc-launcher-clear");
+      if (!isDesktop() && bookingChipsInView()) {
+        var head = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue("--foc-header")) || headerBottom() || 108;
+        var chipTop = topVisibleChip();
+        var needTop = head + 352;
+        /* On a short phone the chips can sit too high for the open card. Move them down so both stay usable. */
+        if (chipTop < needTop) {
+          window.scrollBy(0, chipTop - needTop);
+          chipTop = topVisibleChip();
+        }
+        var room = chipTop - head - 16;
+        /* Keep the open card on screen and above the chips, instead of lifting it off the top. */
+        if (room >= 280) {
+          document.body.classList.add("foc-card-shift-top");
+          setCardMax(Math.min(336, room));
+        } else {
+          if (dock) void dock.offsetHeight;
+          var cardLift = 0;
+          var cardMax = Math.max(0, window.innerHeight - head - 180);
+          /* head here is the reserved header band, matching the open card's top offset. */
+          while (openCardHitsChips() && cardLift < cardMax) {
+            cardLift += 24;
+            setLauncherLift(cardLift);
+            if (dock) void dock.offsetHeight;
+            var card = document.querySelector(".foc-mob-card");
+            if (card && card.getBoundingClientRect().top < head + 8) {
+              setLauncherLift(Math.max(0, cardLift - 24));
+              break;
+            }
+          }
+        }
+        if (dock) void dock.offsetHeight;
+      }
+      if (dock) dock.style.transition = "none";
+      return;
+    }
+    setLauncherLift(0);
+    if (dock) void dock.offsetHeight;
+    var lift = 0;
+    var maxLift = bookingChipsInView() ? Math.max(0, window.innerHeight - 140) : Math.round(window.innerHeight * 0.62);
+    while (launcherHitsContent() && lift < maxLift) {
+      lift += 24;
+      setLauncherLift(lift);
+      if (dock) void dock.offsetHeight;
+    }
+    var still = launcherHitsContent();
+    if (still && bookingChipsInView()) {
+      setLauncherLift(0);
+      document.body.classList.add("foc-launcher-top");
+      if (dock) void dock.offsetHeight;
+      still = launcherHitsContent();
+    }
+    /* Keep the round button on screen. Hide it only when it would still cover copy. */
+    document.body.classList.toggle("foc-launcher-clear", still && !bookingChipsInView());
+    if (still && !bookingChipsInView()) setLauncherLift(0);
+    /* Leave the dock still, so the lift does not slide across the line it just cleared. */
+    if (dock) dock.style.transition = "none";
+  }
+
+  function dismissHitsChoice() {
+    var btn = document.querySelector(".foc-launcher-dismiss");
+    if (!btn || isDesktop()) return false;
+    var box = btn.getBoundingClientRect();
+    /* A hidden close button still has a box, so the choice can scroll away and bring it back. */
+    if (box.width < 2 || box.height < 2) return false;
+    var chips = document.querySelectorAll("#cbform .chip");
+    for (var i = 0; i < chips.length; i++) {
+      var r = chips[i].getBoundingClientRect();
+      if (rectInView(r) && rectsOverlap(box, r)) return true;
+    }
+    return false;
+  }
+
+  function syncDismissClearance() {
+    document.body.classList.toggle("foc-dismiss-clear", dismissHitsChoice());
+  }
+
+  function syncWhisperClearance() {
+    clearLauncherFromContent();
+    syncDismissClearance();
+    if (state.open || launcherHidden() || whisperCtl.dismissed || whispersDismissed()) {
+      document.body.classList.remove("foc-whisper-clear");
+      return;
+    }
+    var hide = whisperHitsContent();
+    document.body.classList.toggle("foc-whisper-clear", hide);
+    /* Hide the bubble while it would cover copy, and show it again when the copy moves away. */
+    if (hide) paintWhisperShown(false);
+    else if (whisperCtl.shown) paintWhisperShown(true);
+  }
+
+  function paintWhisperShown(on) {
+    var bubble = document.querySelector(".foc-whisper");
+    var wrap = document.querySelector(".foc-whisper-wrap");
+    if (!bubble) return;
+    if (on && document.body.classList.contains("foc-whisper-clear")) on = false;
+    bubble.classList.toggle("is-in", !!on);
+    if (wrap) wrap.classList.toggle("is-in", !!on);
+    bubble.setAttribute("aria-hidden", on ? "false" : "true");
+    if (wrap) wrap.setAttribute("aria-hidden", on ? "false" : "true");
+  }
+
   function setWhisperVisible(on) {
     var bubble = document.querySelector(".foc-whisper");
     var wrap = document.querySelector(".foc-whisper-wrap");
     if (!bubble) return;
+    whisperCtl.shown = !!on;
+    if (on && document.body.classList.contains("foc-whisper-clear")) on = false;
     bubble.classList.toggle("is-in", !!on);
     if (wrap) wrap.classList.toggle("is-in", !!on);
     bubble.setAttribute("aria-hidden", on ? "false" : "true");
@@ -343,7 +609,13 @@
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     paintWhisperText();
     setWhisperVisible(true);
-    scheduleWhisper(function fadeOut() {
+    syncWhisperClearance();
+    /* The bubble settles 8px upward as it fades in. Recheck after that move. */
+    scheduleWhisper(function recheckClearance() {
+      syncWhisperClearance();
+      scheduleWhisper(fadeOut, reduce ? 2400 : 4200);
+    }, 420);
+    function fadeOut() {
       if (whisperCtl.hovering) {
         scheduleWhisper(fadeOut, 400);
         return;
@@ -357,7 +629,7 @@
         }
         runWhisperCycle();
       }, reduce ? 400 : whisperCtl.gapMs);
-    }, reduce ? 5200 : whisperCtl.holdMs);
+    }
   }
 
   function startWhisperLoop() {
@@ -591,8 +863,8 @@
     if (/\$\s*0\b|\bno\s+card|\bzero\s+on\s+card|\blow\s+(card|spend)/.test(l)) {
       return {
         q: q,
-        answer: "If almost nothing goes on business cards today, <strong>do not pay $550/mo for First Officer yet</strong>. Move fee-free recurring expenses onto a clean 2% business card, and revisit the desk once monthly card spend climbs past <strong>$25K to $40K</strong>.",
-        shortAnswer: "At <strong>$0 on cards</strong>, skip $550/mo for now. Start with a clean 2% card until spend passes <strong>$25K to $40K</strong>.",
+        answer: "Not yet. At this spend even the high estimate falls short of a year's cost, est. Send a new monthly number when it changes.",
+        shortAnswer: "Not yet. At this spend even the high estimate falls short of a year's cost, est. Send a new monthly number when it changes.",
         link: links.calc,
         followUps: ["When does a 2% card actually win?", "Which contractor expenses earn without fees?"]
       };
@@ -638,8 +910,8 @@
     if (/\b(550|500|price|pricing|worth it|cost|break.?even)\b/.test(l)) {
       return {
         q: q,
-        answer: "First Officer is <strong>$550/mo flat</strong> for ongoing strategy, card routing, alerts, and desk access, plus an optional <strong>$500 flat</strong> only when we book an award itinerary. Around <strong>$40K+/mo</strong> in business card spend makes the fee straightforward to out-earn, est.",
-        shortAnswer: "<strong>$550/mo flat</strong> covers the desk. The optional <strong>$500</strong> applies only per booked award itinerary.",
+        answer: "First Officer is $550/mo flat for ongoing strategy, card routing, alerts, and desk access, plus an optional $500 flat only when we book an award itinerary. From about $17,500 a month on cards, even the low estimate covers the year, est.",
+        shortAnswer: "<strong>$550/mo flat</strong> covers the desk. The optional\u00a0<strong>$500</strong> applies only per booked award itinerary.",
         link: links.pricing,
         followUps: ["What happens on the 20-min call?", "Test your spend in the Calculator"]
       };
@@ -1489,6 +1761,7 @@
       if (root.contains(el) || !isTypingField(el)) return;
       clearTimeout(asideTimer);
       document.body.classList.add("foc-companion-aside");
+      setWhisperVisible(false);
     });
     document.addEventListener("focusout", function () {
       clearTimeout(asideTimer);
@@ -1512,12 +1785,15 @@
       updateHomeScroll();
       syncMobileChrome();
       measureHeader();
+      syncWhisperClearance();
     }, { passive: true });
+    window.setInterval(syncWhisperClearance, 280);
     window.addEventListener("resize", function () {
       measureHeader();
       /* Rebuild only when crossing between the phone and desktop layouts. A keyboard or address bar sliding in is not a reason to. */
       if (paintedDesktop !== isDesktop()) render(false);
       else syncMobileChrome();
+      syncWhisperClearance();
     });
     bindPageEvents(root);
     if (window.visualViewport) {

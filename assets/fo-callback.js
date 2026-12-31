@@ -53,7 +53,7 @@
   var ALIAS={'dental practice':'dental','marketing agency':'agencies','agency':'agencies','contractor':'contractors','cpa firms':'cpa firm','law firms':'law firm','restaurants':'restaurant','salons':'salon','it services':'it and msp','ecommerce':'e-commerce'};
   var si=q('industry');if(ind&&si){var want=ALIAS[ind]||ind;[].forEach.call(si.options,function(o){if(o.textContent.trim().toLowerCase()===want)si.value=o.value||o.textContent})}
   var n=parseInt((sp.get('spend')||'').replace(/[^0-9]/g,''),10),ss=q('spend');
-  if(n>0&&ss){var lab=n<10000?'Under $10K':n<25000?'$10K to $25K':n<50000?'$25K to $50K':n<=100000?'$50K to $100K':n<=250000?'$100K to $250K':n<=1000000?'$250K to $1M':'Over $1M';
+  if(n>0&&ss){var lab=n<11000?'Under $11K':n<17500?'$11K to $17.5K':n<50000?'$17.5K to $50K':n<=100000?'$50K to $100K':n<=250000?'$100K to $250K':n<=1000000?'$250K to $1M':'Over $1M';
     [].forEach.call(ss.options,function(o){if(o.textContent===lab)ss.value=o.value||o.textContent})}
   var em=document.querySelector('#options .d-em a[href^="mailto:"]');
   if(em&&(ind||n>0))em.href='mailto:desk@upnonstop.com?subject='+encodeURIComponent('Found Money Call request')+'&body='+encodeURIComponent('Industry: '+(si&&si.value?si.value:ind)+'\nMonthly card spend: '+(n>0?'about $'+n.toLocaleString('en-US'):''));
@@ -107,7 +107,7 @@
   function fallback(d,lead){msg.textContent=lead;
     var m=document.createElement('a');m.href=mailText(d);m.textContent='Send them by email';msg.appendChild(m);msg.appendChild(document.createTextNode('.'))}
   function set(k,v){[].forEach.call(done.querySelectorAll('[data-cb="'+k+'"]'),function(e){e.textContent=v})}
-  var BAND={'Under $10K':'under 10K','$10K to $25K':'10K to 25K','$25K to $50K':'25K to 50K','$50K to $100K':'50K to 100K','$100K to $250K':'100K to 250K','$250K to $1M':'250K and up','Over $1M':'250K and up'};
+  var BAND={'Under $11K':'under 11K','$11K to $17.5K':'11K to 17.5K','$17.5K to $50K':'17.5K to 50K','$50K to $100K':'50K to 100K','$100K to $250K':'100K to 250K','$250K to $1M':'250K and up','Over $1M':'250K and up'};
 
   /* every answer, for a send (stage "submit") or a save as you go (stage "draft", never with consent) */
   function collect(stage){var seen={};[].forEach.call(f.elements,function(el){var n=el.name;if(!n||n==='company_site'||n==='consent'||n==='confirm_by')return;
@@ -140,7 +140,7 @@
   /* a returning visitor gets their answers back (same device, 14 days), with a way to start over */
   (function(){try{var o=JSON.parse(localStorage.getItem(LS)||'null');if(!o||!o.v||Date.now()-o.at>14*864e5)return;
     if(o.rid)rid=o.rid;var any=false;
-    Object.keys(o.v).forEach(function(n){var v=o.v[n];if(Array.isArray(v))return;var el=q(n);if(el&&!String(el.value||'').trim()){el.value=v;any=true}});
+    Object.keys(o.v).forEach(function(n){var v=o.v[n];if(Array.isArray(v))return;var el=q(n);if(el&&!String(el.value||'').trim()){el.value=v;if(el.tagName==='SELECT'&&el.selectedIndex<0)el.selectedIndex=0;else any=true}});
     ['cards','wallet','confirm_by','days','times','spend_lines','goals'].forEach(function(n){(o.v[n]||[]).forEach(function(v){
       var el=f.querySelector('input[name="'+n+'"][value="'+String(v).replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"]');
       if(el&&!el.checked){el.checked=true;any=true;el.dispatchEvent(new Event('change',{bubbles:true}))}})});

@@ -1,0 +1,129 @@
+/* Beige brand surfaces stay. Photos, phones, and stamps sit on the cream. */
+.mh .mbg,
+.mh .mbg i {
+  background-image: none !important;
+  background-color: #FAF6EE !important;
+}
+.mh .mbg::after {
+  background: none !important;
+}
+.fo-look-shot {
+  position: relative;
+  margin: 22px 0 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #F3ECDF;
+  box-shadow: 0 0 0 1px rgba(110, 80, 40, .15), 0 22px 44px -32px rgba(80, 55, 20, .4);
+}
+.fo-look-shot > img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+.fo-look-phone {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 132px;
+  z-index: 2;
+}
+.fo-look-phone .shot {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.fo-look-band {
+  margin: 8px auto 0;
+  max-width: 1280px;
+  padding: 0 28px 8px;
+}
+.fo-look-band .fo-look-shot {
+  margin: 0;
+}
+.fo-look-band .fo-look-shot > img {
+  height: 340px;
+}
+.fo-look-stamps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 0;
+}
+.fo-look-stamps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+.calc .chw {
+  grid-template-areas: "lead card" "shot card" "body card";
+}
+.calc .chl { grid-area: lead; }
+.calc .fo-look-shot { grid-area: shot; align-self: start; }
+.calc .chr { grid-area: card; }
+.calc .chb { grid-area: body; }
+
+.calc .fyt {
+  padding-bottom: 14px;
+}
+
+.ind2 .tc:not(.tco) .tci {
+  display: block;
+  aspect-ratio: 12 / 5;
+  overflow: hidden;
+}
+.ind2 .tc:not(.tco) .tci img,
+.ind2 .fo-trade-shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ind2 .tc:not(.tco) .tce {
+  margin: -23px 0 0 16px;
+}
+
+@media (min-width: 980px) {
+  .fo-look-band .fo-look-shot > img { height: 420px; }
+  .pp-say .fo-look-shot > img { height: 240px; }
+  .fo-look-phone { width: 156px; right: 20px; bottom: 18px; }
+}
+
+@media (max-width: 760px) {
+  .calc .chw {
+    display: flex;
+    flex-direction: column;
+  }
+  .calc .chl { order: 1; }
+  .calc .chr { order: 2; }
+  .calc .fo-look-shot { order: 3; margin-top: 18px; }
+  .calc .chb { order: 4; }
+  .ind2 .tc:not(.tco) .tci {
+    grid-row: 1;
+    grid-column: 1;
+    width: 68px;
+    height: 68px;
+    aspect-ratio: auto;
+    border-radius: 12px;
+  }
+  .ind2 .tc:not(.tco) .tce {
+    width: 28px !important;
+    height: 28px !important;
+    margin: 0 -6px -6px 0 !important;
+    border-top: 0 !important;
+    font-size: 15px !important;
+    align-self: end;
+    justify-self: end;
+  }
+  .fo-look-shot > img,
+  .fo-look-band .fo-look-shot > img { height: 200px; }
+  .fo-look-band { padding: 0 16px 4px; }
+  .fo-look-phone { width: 96px; right: 10px; bottom: 10px; }
+  .fo-look-stamps { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fo-look-shot img, .fo-trade-shot { transition: none; }
+}

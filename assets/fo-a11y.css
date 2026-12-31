@@ -79,3 +79,16 @@ html body .cv.ap .cv-in{color:#4A4550}
   html{scroll-behavior:auto}
   .tick .tr,.dtrack,.ttrack,.ps-track,.pst-track{animation:none!important}
 }
+
+/* Phones under 390px scale filled buttons down to about 14px. White on pink
+   #FA1896 and blue #429AD4 then misses 4.5:1. Keep those labels 19px bold so
+   they count as large text and clear 3:1. The fills stay the brand colors. */
+@media (max-width:389px){
+  html body :is(.btn,.btnp,.fo .cta a,.pill.pink,.pill.green,.nxb):not(.hdock *):not(.ta-oc *),
+  html body .btn.pk,html body a.btn.pk,html body button.btn.pk,
+  html body .btn.lb,html body a.btn.lb,
+  html body .nxb,html body .cqa#bgo,html body .ttabs [role=tab]{
+    font-size:19px!important;
+    font-weight:700!important
+  }
+}

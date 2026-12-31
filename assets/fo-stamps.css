@@ -1,0 +1,67 @@
+/* Full-bleed destination stamp wall on the beige. */
+.fo-stamps {
+  margin: 8px 0 18px;
+  padding: 0;
+}
+.fo-stamps-bar {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1280px;
+  margin: 0 auto 8px;
+  padding: 0 28px;
+}
+.fo-stamps-pause {
+  appearance: none;
+  border: 0;
+  background: #F3ECDF;
+  color: #141216;
+  font: 700 14px/1 "DM Sans", system-ui, sans-serif;
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px #141216;
+  cursor: pointer;
+}
+.fo-stamps-pause:focus-visible {
+  outline: 3px solid #FA1896;
+  outline-offset: 3px;
+}
+.fo-stamps-rail {
+  overflow: hidden;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-bottom: 10px;
+}
+.fo-stamps-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  padding: 12px 28px;
+  min-height: 200px;
+}
+.fo-stamps-track picture,
+.fo-stamps-track img {
+  display: block;
+  flex: none;
+}
+.fo-stamps-track img {
+  height: 168px;
+  width: auto;
+  box-shadow: 0 0 0 1px rgba(20, 18, 22, .14);
+}
+.fo-stamps-track picture:nth-child(odd) img { transform: rotate(-2deg); }
+.fo-stamps-track picture:nth-child(even) img { transform: rotate(2deg); }
+@media (max-width: 760px) {
+  .fo-stamps-bar { padding: 0 16px; }
+  .fo-stamps-track { gap: 8px; padding: 10px 20px; min-height: 148px; }
+  .fo-stamps-track img { height: 124px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fo-stamps-track { transform: none !important; }
+  .fo-stamps-rail {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .fo-stamps-track picture { scroll-snap-align: start; }
+}

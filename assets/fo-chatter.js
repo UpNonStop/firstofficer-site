@@ -26,7 +26,7 @@ var LIGHT = {
   bg: "#F3ECDF", bg0: "rgba(243,236,223,0)", edge: "rgba(110,80,40,.15)",
   fg: "#4A4550", strong: "#141216", mute: "#6E6776", line: "#2A262E",
   pill: "#F8F2E7", "pill-ring": "rgba(110,80,40,.18)",
-  accent: "#B80F68", e: "#107B49", b: "#BB4401", r: "#7149C9", l: "#085884",
+  accent: "#B80F68", e: "#107B49", b: "#BB4401", r: "#4E2F96", l: "#085884",
   pip: "#141216", "pip-dot": "#DDD9E3", tag: "#6E6776", "tag-ring": "rgba(110,80,40,.36)"
 };
 var DARK = {
