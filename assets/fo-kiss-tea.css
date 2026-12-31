@@ -86,7 +86,9 @@ body.kt .mbg,body.kt .rbg{display:none!important}
   .kt-hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:end}
   .kt-title .kiss,.kt-title .tell{font-size:clamp(108px,10vw,156px)}
   .kt-story-grid{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);gap:48px;align-items:start}
-  .kt-receipt-grid{grid-template-columns:1fr 1.15fr;gap:28px}
+  .kt-receipt-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:36px}
+  .kt-paid b{font-size:40px}
+  .kt-paid b span{white-space:nowrap}
   .kt-photo img{height:min(68vh,640px)}
   .kt-card{flex-basis:38%}
   .kt-rail{gap:28px}
