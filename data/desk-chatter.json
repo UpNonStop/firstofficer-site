@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "about": "Program news for the ticker, one line per program per day, kept 21 days. A line whose end date is still ahead stays until that date. Each fact was confirmed on the program's own site. Written by tools/desk_chatter.py.",
  "programs": {
   "10": {
@@ -11,11 +11,6 @@
   "11": {
    "n": "IHG",
    "f": "11-ihg",
-   "c": "Hotels"
-  },
-  "12": {
-   "n": "Hyatt",
-   "f": "12-hyatt",
    "c": "Hotels"
   },
   "16": {
@@ -106,15 +101,6 @@
    "text": "New Revolut link: RevPoints transfer at 1:3, 25% bonus through Dec 31",
    "date": "2026-12-17",
    "ends": "2026-12-31",
-   "announced": false
-  },
-  {
-   "key": "hyatt-etihad-transfer-2026-12",
-   "program": 12,
-   "pillar": "B",
-   "text": "Etihad Guest miles convert to Hyatt points at 2.5:1 from Dec 10",
-   "date": "2026-12-10",
-   "ends": null,
    "announced": false
   }
  ]
