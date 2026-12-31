@@ -1,138 +1,375 @@
-/* Kiss and Tell. Stories come from FO_KISS. The living field stays still when asked. */
+/* Kiss and Tell. The album and every detail come from FO_KISS. */
 (function () {
   'use strict';
 
   var DATA = window.FO_KISS;
   var reduce = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('fo-still');
+  var filters = { type: '', program: '', cabin: '', region: '' };
+  var highFirst = true;
+  var lastFocus = null;
 
   function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
-  function text(sel, value) {
-    document.querySelectorAll(sel).forEach(function (el) { el.textContent = value; });
+  function verdictFor(score) {
+    if (score >= 75) return 'Worth it';
+    if (score >= 50) return 'Fine';
+    return 'Not worth it';
   }
-  function programLabel(story) { return story.program ? story.program : 'Program not in the log'; }
-  function cabinLabel(story) { return story.cabin ? story.cabin : 'Cabin not in the log'; }
-
-  function figures(story) {
+  function markerLeft(score) {
+    var clamped = Math.max(0, Math.min(100, score));
+    var no = 1.2, fine = 0.7, yes = 1, total = no + fine + yes;
+    if (clamped < 50) return (clamped / 50) * (no / total) * 100;
+    if (clamped < 75) return ((no / total) + ((clamped - 50) / 25) * (fine / total)) * 100;
+    return (((no + fine) / total) + ((clamped - 75) / 25) * (yes / total)) * 100;
+  }
+  function figures(entry) {
     var rate = Number(DATA.earnRate) || 2;
     var spend = Number(DATA.assumedMonthlySpend) || 10000;
-    var cpp = ((story.cashFare - story.taxes) / story.points) * 100;
+    var cpp = ((entry.cashFare - entry.taxes) / entry.points) * 100;
+    var months = entry.points / (spend * rate);
     return {
-      cash: usd(story.cashFare),
+      cash: usd(entry.cashFare),
       cpp: cpp.toFixed(1) + '¢',
-      oop: ((story.taxes / story.cashFare) * 100).toFixed(1) + '%',
-      store: usd(story.points * 0.01),
+      oop: ((entry.taxes / entry.cashFare) * 100).toFixed(1) + '%',
+      store: usd(entry.points * 0.01),
       ret: (rate * cpp).toFixed(1) + '¢',
-      months: String(Math.round(story.points / (spend * rate))),
+      months: months.toFixed(months % 1 ? 1 : 0),
       spend: usd(spend),
-      rate: String(rate),
-      miles: fmt(story.points),
-      taxes: story.taxCurrency === 'USD' ? usd(story.taxes) + ' USD' : fmt(story.taxes)
+      rate: String(rate)
     };
   }
 
-  function fillStory(story) {
-    if (!story || story.open) return;
-    var fig = figures(story);
-    text('[data-client-type]', story.clientType);
-    text('[data-location]', story.location);
-    text('[data-brief]', story.brief);
-    text('[data-past]', story.past);
-    text('[data-caption]', story.photoCaption);
-    var photo = document.querySelector('[data-photo]');
-    if (photo) {
-      photo.src = story.photo;
-      photo.alt = story.photoAlt;
-    }
-    var steps = document.querySelector('[data-steps]');
-    if (steps && story.journey) {
-      steps.innerHTML = '';
-      story.journey.forEach(function (item, i) {
-        var li = document.createElement('li');
-        if (i >= 2) li.className = 'kt-step-hot';
-        var k = document.createElement('p');
-        k.className = 'kt-mono';
-        k.textContent = item.step;
-        var line = document.createElement('p');
-        line.textContent = item.line;
-        li.appendChild(k);
-        li.appendChild(line);
-        steps.appendChild(li);
-      });
-    }
-    text('[data-k="cash"]', fig.cash);
-    text('[data-k="cpp"]', fig.cpp);
-    text('[data-k="oop"]', fig.oop);
-    text('[data-k="store"]', fig.store);
-    text('[data-k="return"]', fig.ret);
-    text('[data-k="months"]', fig.months);
-    text('[data-k="spend"]', fig.spend);
-    text('[data-k="rate"]', fig.rate);
-    if (story.iiwi) {
-      text('[data-score]', String(story.iiwi.score));
-      text('[data-verdict]', story.iiwi.verdict);
-      var marker = document.querySelector('[data-marker]');
-      if (marker) marker.style.left = story.iiwi.score + '%';
-      var list = document.querySelector('[data-pillars]');
-      if (list && story.iiwi.pillars) {
-        list.innerHTML = '';
-        story.iiwi.pillars.forEach(function (pillar) {
-          var li = document.createElement('li');
-          li.className = 'kt-pillar';
-          li.setAttribute('data-tone', pillar.tone);
-          var name = document.createElement('span');
-          name.textContent = pillar.name;
-          var score = document.createElement('b');
-          score.textContent = String(pillar.score);
-          var bar = document.createElement('i');
-          bar.style.setProperty('--w', pillar.score + '%');
-          bar.setAttribute('aria-hidden', 'true');
-          li.appendChild(name);
-          li.appendChild(score);
-          li.appendChild(bar);
-          list.appendChild(li);
-        });
-      }
-      var bar = document.querySelector('.kt-verdict-bar');
-      if (bar) bar.setAttribute('aria-label', 'Verdict bar. The sample score ' + story.iiwi.score + ' sits in ' + story.iiwi.verdict + '.');
-    }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
   }
 
-  function card(story) {
-    var btn = document.createElement(story.open ? 'article' : 'button');
-    if (!story.open) btn.type = 'button';
-    btn.className = 'kt-card';
-    var tags = document.createElement('ul');
-    tags.className = 'kt-tags';
-    var labels = story.open
-      ? ['Open seat']
-      : [story.clientType, story.region, programLabel(story), cabinLabel(story)];
-    labels.forEach(function (label) {
-      var li = document.createElement('li');
-      li.textContent = label;
-      tags.appendChild(li);
+  function stampPicture(entry, big) {
+    var pic = document.createElement('picture');
+    if (entry.stampWebp) {
+      var source = document.createElement('source');
+      source.type = 'image/webp';
+      source.srcset = entry.stampWebp;
+      pic.appendChild(source);
+    }
+    var img = document.createElement('img');
+    img.src = entry.stamp;
+    img.alt = entry.stampAlt;
+    img.decoding = 'async';
+    if (big) img.width = 640;
+    pic.appendChild(img);
+    return pic;
+  }
+
+  function kpiTable(entry) {
+    var fig = figures(entry);
+    var table = el('table', 'kt-table');
+    var cap = el('caption', '', 'Booking figures, with the spend assumption labeled on its own row.');
+    table.appendChild(cap);
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    var lineHead = el('th', '', 'Line');
+    lineHead.setAttribute('scope', 'col');
+    hr.appendChild(lineHead);
+    var figHead = el('th', '', 'Figure');
+    figHead.setAttribute('scope', 'col');
+    hr.appendChild(figHead);
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var body = document.createElement('tbody');
+    [
+      ['Cash avoided', fig.cash],
+      ['Cents per point', fig.cpp],
+      ['Out of pocket, share of cash', fig.oop],
+      ['Card-store value at 1¢', fig.store],
+      ['Return per $1 at 2 pts/$1', fig.ret],
+      ['Months of spend', fig.months]
+    ].forEach(function (row) {
+      var tr = document.createElement('tr');
+      var th = el('th', '', row[0]);
+      th.setAttribute('scope', 'row');
+      tr.appendChild(th);
+      tr.appendChild(el('td', '', row[1]));
+      body.appendChild(tr);
     });
-    var title = document.createElement('h3');
-    title.textContent = story.open ? story.title : story.clientType;
-    var line = document.createElement('p');
-    line.textContent = story.open ? story.line : story.location + '. ' + story.brief;
-    btn.appendChild(tags);
-    btn.appendChild(title);
-    btn.appendChild(line);
-    if (!story.open) {
-      btn.addEventListener('click', function () {
-        var target = document.getElementById('story');
-        if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      });
-    }
-    return btn;
+    var assume = document.createElement('tr');
+    assume.className = 'kt-assume';
+    var ath = el('th', '', 'Assumption, labeled');
+    ath.setAttribute('scope', 'row');
+    assume.appendChild(ath);
+    assume.appendChild(el('td', '', fig.spend + ' a month at ' + fig.rate + ' points per $1'));
+    body.appendChild(assume);
+    table.appendChild(body);
+    var note = el('p', 'kt-note', 'The months figure uses that labeled assumption. It is not a figure from the booking. Out of pocket is the taxes. Real, not typical. Individual results vary.');
+    var wrap = document.createElement('div');
+    wrap.appendChild(table);
+    wrap.appendChild(note);
+    return wrap;
   }
 
-  function fillRail() {
-    var rail = document.getElementById('kt-rail');
-    if (!rail || !DATA || !DATA.stories) return;
+  function iiwiBlock(entry) {
+    var score = entry.iiwi.score;
+    var verdict = verdictFor(score);
+    var box = el('div', 'kt-iiwi');
+    box.appendChild(el('p', 'kt-mono', 'Is it worth it'));
+    box.appendChild(el('h2', '', 'Five pillars. One score.'));
+    var board = el('div', 'kt-iiwi-board');
+    var ring = el('div', 'kt-ring-wrap');
+    ring.innerHTML = '<svg class="kt-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="82" fill="none" stroke="#FA1896" stroke-width="16"></circle></svg>';
+    var copy = el('div', 'kt-ring-copy');
+    copy.appendChild(el('p', 'kt-score', String(score)));
+    copy.appendChild(el('p', 'kt-verdict', verdict));
+    copy.appendChild(el('p', 'kt-outof', 'out of 100'));
+    ring.appendChild(copy);
+    board.appendChild(ring);
+    var bar = el('div', 'kt-verdict-bar');
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', 'Verdict bar. The sample score ' + score + ' sits in ' + verdict + '.');
+    var track = el('div', 'kt-verdict-track');
+    track.appendChild(el('span', 'kt-zone kt-zone-no', 'NOT WORTH IT'));
+    track.appendChild(el('span', 'kt-zone kt-zone-fine', 'FINE'));
+    track.appendChild(el('span', 'kt-zone kt-zone-yes', 'WORTH IT'));
+    var marker = el('i', 'kt-marker');
+    marker.style.left = markerLeft(score) + '%';
+    track.appendChild(marker);
+    bar.appendChild(track);
+    board.appendChild(bar);
+    var list = el('ul', 'kt-pillars');
+    entry.iiwi.pillars.forEach(function (pillar) {
+      var li = el('li', 'kt-pillar');
+      li.setAttribute('data-tone', pillar.tone);
+      li.appendChild(el('span', '', pillar.name));
+      var meter = document.createElement('i');
+      meter.style.setProperty('--w', pillar.score + '%');
+      meter.setAttribute('aria-hidden', 'true');
+      li.appendChild(meter);
+      li.appendChild(el('b', '', String(pillar.score)));
+      list.appendChild(li);
+    });
+    board.appendChild(list);
+    box.appendChild(board);
+    box.appendChild(el('p', 'kt-note', 'The score and the five pillars are mockup sample values.'));
+    return box;
+  }
+
+  function steps(entry) {
+    var list = el('ol', 'kt-steps');
+    (entry.journey || []).forEach(function (item, i) {
+      var li = document.createElement('li');
+      if (i >= 2) li.className = 'kt-step-hot';
+      li.appendChild(el('p', 'kt-mono', item.step));
+      li.appendChild(el('p', '', item.line));
+      list.appendChild(li);
+    });
+    return list;
+  }
+
+  function detailBody(entry, withStamp) {
+    var body = document.createElement('div');
+    body.appendChild(el('p', 'kt-sample', 'MOCKUP SAMPLE'));
+    if (withStamp) {
+      var art = el('div', 'kt-sheet-stamp');
+      art.appendChild(stampPicture(entry, true));
+      body.appendChild(art);
+    }
+    var title = el('h2', '', entry.destination);
+    title.id = 'kt-sheet-title';
+    body.appendChild(title);
+    var facets = [entry.type, entry.program, entry.cabin, entry.region].filter(Boolean);
+    if (facets.length) {
+      var meta = el('p', 'kt-facets');
+      facets.forEach(function (facet) { meta.appendChild(el('span', 'kt-facet', facet)); });
+      body.appendChild(meta);
+    }
+    body.appendChild(el('p', 'kt-mono', 'The client'));
+    var name = el('h3', 'kt-client-name');
+    name.appendChild(el('span', '', entry.clientType));
+    var place = el('span', 'kt-place');
+    place.appendChild(el('span', 'kt-dot', '·'));
+    place.lastChild.setAttribute('aria-hidden', 'true');
+    place.appendChild(document.createTextNode(' '));
+    place.appendChild(el('span', '', entry.location));
+    name.appendChild(place);
+    body.appendChild(name);
+    body.appendChild(el('p', 'kt-bubble', entry.brief));
+    body.appendChild(el('p', 'kt-mono', 'The past'));
+    body.appendChild(el('p', 'kt-past-line', entry.past));
+    body.appendChild(el('p', 'kt-mono', 'The journey'));
+    body.appendChild(steps(entry));
+    body.appendChild(el('p', 'kt-mono', 'The numbers'));
+    body.appendChild(kpiTable(entry));
+    body.appendChild(iiwiBlock(entry));
+    return body;
+  }
+
+  function visibleStamps() {
+    return DATA.stamps.filter(function (stamp) {
+      return (!filters.type || stamp.type === filters.type)
+        && (!filters.program || stamp.program === filters.program)
+        && (!filters.cabin || stamp.cabin === filters.cabin)
+        && (!filters.region || stamp.region === filters.region);
+    }).sort(function (a, b) {
+      return highFirst ? b.iiwi.score - a.iiwi.score : a.iiwi.score - b.iiwi.score;
+    });
+  }
+
+  function renderAlbum() {
+    var rail = document.getElementById('kt-album');
+    var count = document.getElementById('kt-count');
+    if (!rail) return;
+    var rows = visibleStamps();
     rail.innerHTML = '';
-    DATA.stories.forEach(function (story) { rail.appendChild(card(story)); });
+    rows.forEach(function (stamp) {
+      var btn = el('button', 'kt-stamp');
+      btn.type = 'button';
+      btn.setAttribute('aria-haspopup', 'dialog');
+      var art = el('span', 'kt-stamp-art');
+      art.appendChild(stampPicture(stamp, false));
+      btn.appendChild(art);
+      var chip = el('span', 'kt-scorechip', String(stamp.iiwi.score));
+      chip.setAttribute('aria-hidden', 'true');
+      btn.appendChild(chip);
+      btn.appendChild(el('strong', '', stamp.destination));
+      btn.appendChild(el('span', 'kt-stamp-meta', stamp.type));
+      btn.setAttribute('aria-label', stamp.destination + ' stamp, IIWI ' + stamp.iiwi.score + '. Open the detail.');
+      btn.addEventListener('click', function () { openSheet(stamp, btn); });
+      rail.appendChild(btn);
+    });
+    if (count) count.textContent = rows.length === 1 ? '1 stamp' : rows.length + ' stamps';
+    if (!rows.length) rail.appendChild(el('p', 'kt-note', 'No stamp matches that set.'));
+  }
+
+  function unique(key) {
+    var seen = {};
+    var out = [];
+    DATA.stamps.forEach(function (stamp) {
+      if (stamp[key] && !seen[stamp[key]]) {
+        seen[stamp[key]] = true;
+        out.push(stamp[key]);
+      }
+    });
+    return out;
+  }
+
+  function renderFilters() {
+    var root = document.getElementById('kt-filters');
+    if (!root) return;
+    root.innerHTML = '';
+    [
+      ['type', 'Redemption type'],
+      ['program', 'Program'],
+      ['cabin', 'Cabin'],
+      ['region', 'Region']
+    ].forEach(function (pair) {
+      var row = el('div', 'kt-filter');
+      row.appendChild(el('b', '', pair[1]));
+      var all = el('button', 'kt-textbtn', 'All');
+      all.type = 'button';
+      all.setAttribute('aria-pressed', filters[pair[0]] ? 'false' : 'true');
+      all.addEventListener('click', function () {
+        filters[pair[0]] = '';
+        renderFilters();
+        renderAlbum();
+      });
+      row.appendChild(all);
+      unique(pair[0]).forEach(function (value) {
+        var btn = el('button', 'kt-textbtn', value);
+        btn.type = 'button';
+        btn.setAttribute('aria-pressed', filters[pair[0]] === value ? 'true' : 'false');
+        btn.addEventListener('click', function () {
+          filters[pair[0]] = filters[pair[0]] === value ? '' : value;
+          renderFilters();
+          renderAlbum();
+        });
+        row.appendChild(btn);
+      });
+      root.appendChild(row);
+    });
+  }
+
+  function focusables(panel) {
+    return [].slice.call(panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (node) {
+      return !node.disabled && node.offsetParent !== null;
+    });
+  }
+
+  function openSheet(stamp, opener) {
+    var sheet = document.getElementById('kt-sheet');
+    var panel = sheet.querySelector('.kt-sheet-panel');
+    var body = document.getElementById('kt-sheet-body');
+    lastFocus = opener || document.activeElement;
+    body.innerHTML = '';
+    body.appendChild(detailBody(stamp, true));
+    sheet.hidden = false;
+    document.body.classList.add('kt-lock');
+    document.getElementById('main').setAttribute('inert', '');
+    panel.focus();
+  }
+
+  function closeSheet() {
+    var sheet = document.getElementById('kt-sheet');
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    document.body.classList.remove('kt-lock');
+    document.getElementById('main').removeAttribute('inert');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function bindSheet() {
+    var sheet = document.getElementById('kt-sheet');
+    var panel = sheet.querySelector('.kt-sheet-panel');
+    document.getElementById('kt-sheet-close').addEventListener('click', closeSheet);
+    sheet.addEventListener('click', function (e) {
+      if (e.target === sheet) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (sheet.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSheet();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      var nodes = focusables(panel);
+      if (!nodes.length) return;
+      var first = nodes[0];
+      var last = nodes[nodes.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  function fillBali() {
+    var bali = DATA.featured;
+    if (!bali) return;
+    var type = document.querySelector('[data-bali-type]');
+    var place = document.querySelector('[data-bali-place]');
+    var brief = document.querySelector('[data-bali-brief]');
+    var past = document.querySelector('[data-bali-past]');
+    if (type) type.textContent = bali.clientType;
+    if (place) place.textContent = bali.location;
+    if (brief) brief.textContent = bali.brief;
+    if (past) past.textContent = bali.past;
+    var stepRoot = document.querySelector('[data-bali-steps]');
+    if (stepRoot) stepRoot.replaceWith(steps(bali));
+    var kpi = document.querySelector('[data-bali-kpis]');
+    if (kpi) {
+      kpi.innerHTML = '';
+      kpi.appendChild(el('p', 'kt-mono', 'The numbers'));
+      kpi.appendChild(kpiTable(bali));
+    }
+    var iiwi = document.querySelector('[data-bali-iiwi]');
+    if (iiwi) {
+      iiwi.innerHTML = '';
+      iiwi.appendChild(iiwiBlock(bali));
+    }
   }
 
   function dressFooter() {
@@ -142,13 +379,19 @@
     if (fine) fine.textContent = 'Real, not typical. Individual results vary. An educational tool, not a licensed financial advisor, investment advisor or fiduciary.';
   }
 
-  if (DATA && DATA.stories) {
-    var live = DATA.stories.filter(function (story) { return !story.open; })[0];
-    fillStory(live);
-    fillRail();
+  if (DATA && DATA.stamps) {
+    renderFilters();
+    renderAlbum();
+    fillBali();
+    bindSheet();
+    var sort = document.getElementById('kt-sort');
+    if (sort) sort.addEventListener('click', function () {
+      highFirst = !highFirst;
+      sort.textContent = highFirst ? 'Sorted by IIWI, highest first' : 'Sorted by IIWI, lowest first';
+      sort.setAttribute('aria-pressed', highFirst ? 'true' : 'false');
+      renderAlbum();
+    });
   }
-  var marker = document.querySelector('[data-marker]');
-  if (marker && !marker.style.left) marker.style.left = '87%';
   dressFooter();
   setTimeout(dressFooter, 400);
   setTimeout(dressFooter, 1200);
