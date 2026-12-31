@@ -1,0 +1,149 @@
+/* Grok polish: keep the First Officer look, apply the draft visual rules. */
+:root, html, body, .calc, .calc main, header, footer, .nav, .foot, .fydraft, .sheet {
+  --mono: 'DM Sans', system-ui, sans-serif;
+  --ty-mono: 'DM Sans', system-ui, sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+h1, h2, h3, .h2, .h3, .bfind, .cfind>b, .nxh, .fdintro h3, .fdbig, .fdmv em, .fdrow>b {
+  font-family: 'DM Serif Display', Georgia, serif;
+}
+
+/* Sunlit light mode: no photo under type, no dark ticker */
+.mbg, .mbg i { background: #FAF6EE !important; background-image: none !important; }
+.mbg::after { background: #FAF6EE !important; }
+.tick { display: none !important; }
+
+/* Brush headlines stay pink type on cream. If a pink brush is painted, type on it is white. */
+.calc .h2 .brush, .modes .h2 .brush, .h2 .brush.acc {
+  color: #FA1896;
+  background: none;
+}
+.fz > span { color: #fff !important; }
+
+/* Sticky answer column: overflow clip was blocking it, and top:24px sat under the nav */
+.calc .cbox { overflow: visible; }
+.calc .cstk { top: 92px; }
+/* The answer column background must follow the card's rounded corners */
+.calc .cbox > .cres { border-radius: 0 22px 22px 0; }
+@media (max-width: 980px) {
+  .calc .cbox > .cres { border-radius: 0 0 22px 22px; }
+}
+@media (max-width: 760px) {
+  .calc .cbox > .cres { border-radius: 0 0 20px 20px; }
+}
+
+/* Running pink lines need air under them */
+.calc .cseg { margin-bottom: 18px; }
+.calc .cseg button { padding-bottom: 12px; }
+.calc .fyt { margin-bottom: 20px; }
+.calc .fyt button { padding-bottom: 12px; }
+.calc .cul button, .calc .cuse .cul { margin-bottom: 4px; }
+.calc .fdms button.on::after { bottom: 0; }
+.calc .fdc, .calc .fdr button { padding-bottom: 12px; }
+
+/* Disclosure and selects: words or a plus, never a chevron used as an arrow */
+.csel::after, .xlt::after, .calc .fdsel::after,
+.xg summary::after, .xtd > summary::after,
+.calc .fds > summary::after, .calc .fdd > summary::after {
+  content: none !important;
+  border: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+.calc .fds > summary::after, .calc .fdd > summary::after,
+.xg summary::after, .xtd > summary::after {
+  content: "Open" !important;
+  font: 600 12px/1 'DM Sans', system-ui, sans-serif !important;
+  letter-spacing: .04em;
+  color: #4A4550;
+  position: static !important;
+}
+.calc .fds[open] > summary::after, .calc .fdd[open] > summary::after,
+.xg[open] summary::after, .xtd[open] > summary::after {
+  content: "Close" !important;
+  transform: none !important;
+}
+.csel, .xlt, .calc .fdsel { position: relative; }
+.csel select, .xlt select, .calc .fdsel select { padding-right: 14px; }
+
+/* Wrapping: keep phrases intact, no split hyphenated words, no orphan last words */
+.calc h1, .calc h2, .calc h3, .calc .h2, .calc .h3, .calc .lede, .calc .msub,
+.calc .fdintro h3, .calc .fdintro p, .calc .xoh h3, .calc .nxh, .calc p, .calc label, .calc summary, .calc button {
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.calc h1, .calc h2, .calc .h2, .calc .h3, .calc .nxh, .calc .fdintro h3 { text-wrap: balance; }
+.calc .lede, .calc .msub, .calc .fdintro p, .calc p { text-wrap: pretty; }
+.calc .h2 { max-width: 16em !important; }
+.calc .fyt button span { white-space: nowrap; }
+.calc .cseg button { white-space: nowrap; }
+.calc .clab { flex-wrap: wrap; row-gap: 6px; }
+.calc .clab > span { white-space: normal; }
+.calc .xg summary { gap: 10px; }
+.calc .xg summary::after, .calc .xtd > summary::after { margin-left: auto !important; }
+.calc .fyfrom span { white-space: normal; }
+
+/* Advanced reads as the deeper tool, not a second Basic */
+.calc #deep { margin-top: 36px; }
+.calc .fdintro { margin: 0 0 24px; padding: 4px 0 8px; }
+.calc .fdintro h3 { font-size: clamp(32px, 3vw, 42px); }
+.calc .fds > summary { min-height: 70px; padding-top: 12px; padding-bottom: 12px; }
+.calc .fdst small { display: block; margin-top: 3px; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: #6B6672; }
+.calc #fdsteps { margin-top: 8px; }
+.calc .fdw1, .calc .fdw2, .calc .fdw3 { margin-top: 28px; }
+
+/* Fine print and sample-card links: more space after the pink answer block */
+.calc .xlinks { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 18px; }
+
+@media (max-width: 760px) {
+  .calc .cstk { top: auto; position: static; }
+  .calc .h2 { max-width: none !important; }
+  .calc .fds > summary { padding-right: 8px; }
+  .calc .fds > summary::after { position: static !important; }
+  .calc .cmini.fy3 b { white-space: normal; }
+  .calc .bin input { font-size: 28px; }
+  .calc .fyt button span, .calc .cseg button { white-space: normal; }
+  .calc .fyfrom { row-gap: 8px; }
+  .calc .cmini.fy3 {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.82fr) minmax(0, 1.28fr);
+    overflow: visible;
+  }
+  .calc .cmini.fy3 > div {
+    min-width: 0;
+    padding: 10px 7px;
+  }
+  .calc main .cmini.fy3 small {
+    font-size: 10px !important;
+    letter-spacing: .02em !important;
+    line-height: 1.25 !important;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .calc .cmini.fy3 b,
+  .calc .cmini.fy3 .v,
+  .calc .cmini.fy3 .v span {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .calc .cmini.fy3 .v {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .calc .cmini.fy3 > div { padding: 9px 6px; }
+  .calc main .cmini.fy3 small {
+    font-size: 9px !important;
+    letter-spacing: 0 !important;
+  }
+  .calc .cmini.fy3 b { font-size: 20px; }
+  .calc .cmini.fy3 .v { font-size: 14px; }
+}

@@ -85,12 +85,13 @@ function build(){
   /* the calculator's example owner counts as the visitor's trade only once they pick it (or arrive from a trade page) */
   document.addEventListener('change',function(e){if(e.target&&e.target.id==='cind')e.target.setAttribute('data-picked','1')},true);
   /* the spend counts as the visitor's own only once they type it or move the slider: never the example's or the sweep's */
-  document.addEventListener('input',function(e){var t=e.target;if(t&&(t.id==='bv'||t.id==='bs')){var b=document.getElementById('bv');if(b)b.setAttribute('data-picked','1')}},true);
+  document.addEventListener('input',function(e){var t=e.target;if(t&&/^(bv|bs|pv|ps|pvx)$/.test(t.id)){var b=document.getElementById('bv');if(b)b.setAttribute('data-picked','1')}},true);
   document.addEventListener('click',function(e){var path=e.composedPath?e.composedPath():[],a=null;
     for(var i=0;i<path.length;i++){var n=path[i];if(n&&n.tagName==='A'&&/^book\.html(?:[?#]|$)/.test(n.getAttribute('href')||'')){a=n;break}}
     if(!a)return;var ind=document.body.getAttribute('data-trade')||'',cs=document.getElementById('cind'),bv=document.getElementById('bv');
     if(cs&&cs.selectedIndex>=0&&(cs.getAttribute('data-picked')||/[?&](?:ind|ex)=/.test(location.search))){var ct=cs.options[cs.selectedIndex].textContent.trim();if(!/^Other/.test(ct))ind=ct}
-    var sp=bv&&bv.getAttribute('data-picked')?String(bv.value||'').replace(/[^0-9]/g,''):'';if(!ind&&!sp)return;
+    var pv=document.getElementById('pv'),num=function(x){return x?+String(x.value||'').replace(/[^0-9]/g,'')||0:0},no=function(x){return !!x&&x.getAttribute('aria-invalid')==='true'},
+        sp=bv&&bv.getAttribute('data-picked')&&!no(bv)&&!no(pv)?String(num(bv)+num(pv)||''):'';if(!ind&&!sp)return;
     var q=new URLSearchParams();if(ind)q.set('industry',ind);if(sp)q.set('spend',sp);q.set('from',(location.pathname.split('/').pop()||'home').replace(/\.html$/,''));
     a.setAttribute('href','book.html?'+q.toString())},true);
   /* a page can carry its own WhatsApp note (the trade pages tag their leads: site-hvac-1 and so on) */

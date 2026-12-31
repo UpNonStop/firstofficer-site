@@ -23,7 +23,7 @@
     if(!hit){hit=document.createElement('option');hit.textContent=ind;var other=[].filter.call(si.options,function(o){return o.textContent==='Other'})[0];si.insertBefore(hit,other||null)}
     si.value=hit.value||hit.textContent}
   var ss=f.querySelector('[name=spend]');
-  if(sp>0&&ss){var lab=sp<10000?'Under $10K':sp<25000?'$10K to $25K':sp<50000?'$25K to $50K':sp<=100000?'$50K to $100K':sp<=250000?'$100K to $250K':sp<=1000000?'$250K to $1M':'Over $1M';
+  if(sp>0&&ss){var lab=sp<11000?'Under $11K':sp<17500?'$11K to $17.5K':sp<50000?'$17.5K to $50K':sp<=100000?'$50K to $100K':sp<=250000?'$100K to $250K':sp<=1000000?'$250K to $1M':'Over $1M';
     [].forEach.call(ss.options,function(o){if(o.textContent===lab)ss.value=o.value||o.textContent})}
   var exact=sp>0?'$'+sp.toLocaleString('en-US')+' a month':'';
   /* the email option carries what arrived with the visitor: the trade, and the spend only when they set it */

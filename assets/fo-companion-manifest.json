@@ -194,8 +194,8 @@
           "id": "home-size",
           "q": "Is my business big enough for First Officer?",
           "shortQ": "Is my business big enough for First Officer?",
-          "answer": "If you put <strong>$25K+/mo</strong> on business cards, the desk usually clears its <strong>$550/mo flat fee</strong> with room to spare, est. Under that, use the free calculator and a clean 2% business card until card spend scales.",
-          "shortAnswer": "At <strong>$25K+/mo</strong> on business cards, the desk usually clears its <strong>$550/mo flat fee</strong>, est. Under that, a clean 2% card is the better start.",
+          "answer": "From about $17,500 a month across business and personal cards, even the low estimate covers the year, est. From about $11,000 it's a close call. Under that it's not yet, and the free calculator shows what would change it.",
+          "shortAnswer": "From about $17,500 a month across business and personal cards, even the low estimate covers the year, est. From about $11,000 it's a close call. Under that it's not yet, and the free calculator shows what would change it.",
           "link": {
             "title": "See the $550/mo pricing breakdown",
             "subtitle": "Flat monthly desk fee, zero percent of your points",
@@ -297,7 +297,7 @@
       "whispers": [
         "Weighing the $550/mo fee?",
         "When does the desk clear its fee?",
-        "What does the optional $500 cover?",
+        "What does the optional $500 cover?",
         "Want the Found Money Call first?"
       ],
       "opener": "Weighing the $550/mo flat fee? Ask me anything straight up.",
@@ -325,8 +325,8 @@
           "id": "pri-spend",
           "q": "How much monthly card spend do I need to make it worth it?",
           "shortQ": "How much card spend makes $550 worth it?",
-          "answer": "Around <strong>$40K+/mo</strong> on business cards makes $550/mo straightforward to out-earn, est. From about <strong>$25K/mo</strong>, the fee usually pays for itself. That is a rule of thumb, and the Found Money Call checks it on your statements.",
-          "shortAnswer": "Around <strong>$40K+/mo</strong> on cards makes $550/mo easy to clear, est. From about <strong>$25K/mo</strong> the fee usually pays for itself.",
+          "answer": "The fee is $550 a month, and a year with one award booking is $7,100. From about $17,500 a month on cards, even the low estimate covers it, est.",
+          "shortAnswer": "The fee is $550 a month, and a year with one award booking is $7,100. From about $17,500 a month on cards, even the low estimate covers it, est.",
           "link": {
             "title": "Run your numbers in the Calculator",
             "subtitle": "See your live break-even in 20 seconds",
@@ -569,8 +569,8 @@
           "id": "abt-who-for",
           "q": "Who gets the most out of First Officer?",
           "shortQ": "Who gets the most out of First Officer?",
-          "answer": "Time-pressed owners putting <strong>$25K to $500K+/mo</strong> onto business cards: contractors, dental and medical practices, agencies, e-commerce sellers, and firms that want real flights and hotels without making points a second job.",
-          "shortAnswer": "Owners putting <strong>$25K‑$500K+/mo</strong> on business cards who want real flights and stays without a second job.",
+          "answer": "Time-pressed owners putting $11K to $500K+ a month on cards, business and personal together: contractors, dental and medical practices, agencies, e-commerce sellers, and firms that want real flights and hotels without making points a second job.",
+          "shortAnswer": "Time-pressed owners putting $11K to $500K+ a month on cards, business and personal together, who want real flights and stays without a second job.",
           "link": {
             "title": "Browse all 20 industry playbooks",
             "subtitle": "See how your trade's merchant codes earn more",
@@ -944,8 +944,8 @@
           "id": "fr-next",
           "q": "When do the free tools stop being enough?",
           "shortQ": "When do the free tools stop being enough?",
-          "answer": "Once monthly card spend is regularly past <strong>$25K</strong>, routing, caps, and award timing usually repay a desk. Under that, the calculator and a clean 2% card are the honest start.",
-          "shortAnswer": "Past about <strong>$25K/mo</strong> on cards, a desk usually earns its keep, est. Under that, start with the calculator.",
+          "answer": "From about $17,500 a month across business and personal cards, even the low estimate covers the year, est. From about $11,000 it's a close call. Under that the calculator and a clean 2% card are the honest start.",
+          "shortAnswer": "From about $17,500 a month, even the low estimate covers the year, est. From about $11,000 it's a close call. Under that, start with the calculator.",
           "link": {
             "title": "Book my Found Money Call",
             "subtitle": "The Found Money Call · free, 20 minutes",

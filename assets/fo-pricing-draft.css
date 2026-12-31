@@ -1,0 +1,46 @@
+/* Draft scale for the new spend line. Private, not live. */
+/* $0 to $20K takes 56% of the bar, so ~$11K and ~$17.5K sit side by side. */
+.pp-mark-close{left:30.8%}
+.pp-mark-fits{left:49%}
+.pp-bar .on{left:49%}
+.pp-fit-k{display:block}
+.pp-fit-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:8px}
+.pp-fit-main{min-width:0}
+.pp-fit-stage .pp-not{margin-top:0}
+.pp-fit .pp-scale{margin-top:22px;margin-bottom:8px}
+.pp-mark,
+.pp-mark-fits{top:-6px;bottom:-34px}
+.pp-mark span,
+.pp-mark-fits span{top:auto;bottom:0}
+.pp-mark-close span{left:0;transform:translateX(-100%)}
+.pp-mark-fits span{left:0;transform:none}
+.pp-ax{margin-top:40px}
+.pp-zones-3{grid-template-columns:1fr}
+.pp-zones .close{box-shadow:inset 3px 0 0 var(--pink),inset 0 0 0 1px var(--rule)}
+.pp-zones .close .lbl{color:var(--pinkd)}
+.pp-fit-vis{position:relative;margin:0;min-height:360px;overflow:visible}
+.pp-fit-photo{width:100%;height:360px;object-fit:cover;display:block;border-radius:28px;box-shadow:0 30px 60px -28px rgba(20,18,22,.45),0 0 0 1px rgba(20,18,22,.06)}
+.pp-fit-phone{position:absolute;right:18px;bottom:16px;width:148px;z-index:2}
+.pp-fit-phone .shot{width:100%;height:auto;display:block}
+@media (min-width:600px){
+  .pp-zones-3{grid-template-columns:1fr 1fr 1fr}
+}
+@media (min-width:960px){
+  .pp-fit-stage{
+    grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);
+    grid-template-areas:"main vis" "notes vis";
+    align-items:start;
+    column-gap:22px;
+    row-gap:16px;
+  }
+  .pp-fit-main{grid-area:main}
+  .pp-fit-vis{grid-area:vis;align-self:stretch;min-height:100%}
+  .pp-fit-stage .pp-not{grid-area:notes;align-self:end}
+  .pp-fit-photo{height:100%;min-height:100%}
+  .pp-fit-phone{width:168px;right:22px;bottom:20px}
+}
+@media (max-width:599px){
+  .pp-fit-vis{min-height:320px}
+  .pp-fit-photo{height:320px}
+  .pp-fit-phone{width:132px;right:14px;bottom:14px}
+}

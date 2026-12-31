@@ -1,0 +1,97 @@
+/* fo-calc-year: the year test on the site's own calculator parts. Loads last.
+   Everything reuses the live page: .cq, .bin, .bsl, .bgt, .cseg, .ba, .bk, .cbal, .bverd, .chead, .ckpi, .cv, .cgate.
+   New here: the colored range strip over the bar, the small signs, the personal row and the three steps of certainty.
+   Three status colors, always with a sign and a word: green fits, yellow is close, orange is not yet. */
+.calc{--ok:#0A7A4C;--mid:#FFDD33;--no:#FF7A1F}
+/* signs: the site's outlined square, tinted with the status color */
+.calc .fys{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;font:700 12px/1 'DM Sans',system-ui,sans-serif;font-style:normal}
+.calc .fys.ok{background:#DFF0E6;color:#0A6B42;box-shadow:inset 0 0 0 1.5px #107B49}
+.calc .fys.mid{background:var(--mid);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(20,18,22,.72)}
+.calc .fys.no{background:#FFE3CF;color:#A83A00;box-shadow:inset 0 0 0 1.5px #BB4401}
+.calc .fys.none{background:transparent;color:var(--body);box-shadow:inset 0 0 0 1.5px var(--bx-rule)}
+/* spend */
+.calc .bin:has([aria-invalid=true]){border-color:#C2410C}
+.calc .fyerr{margin:8px 0 0;font-size:14px;line-height:1.4;font-weight:600;color:#A33A05}.calc .fyerr:empty{display:none}
+.calc .fyg1 span{left:auto;right:0;transform:none}.calc .fyg2 span{left:0;transform:none}
+.calc .fyg s{text-decoration:none}.calc .fyg.mute span{display:none}
+.calc .fyin .bsx{margin-top:8px}
+.calc .fyp{margin-top:20px;padding-top:4px;border-top:1px solid var(--bx-rule2)}
+.calc .fypr{display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:end;gap:16px}
+.calc .fypr .bql{margin:12px 0 7px}
+.calc .fypr .bin{margin:0;min-width:0}
+.calc .fypr .bin span{font-size:22px}.calc .fypr .bin input{font-size:32px;line-height:1.2}.calc .fypr .bin input.lg{font-size:26px}
+.calc .fyp .bsw{margin-top:8px}
+.calc .fyp .bsl{height:26px;background-size:var(--p,0%) 6px,100% 6px}
+.calc .fyp .bsl::-webkit-slider-thumb{height:24px;width:12px}.calc .fyp .bsl::-moz-range-thumb{height:24px;width:12px}
+.calc .fyfrom{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:12px}
+.calc .fyfrom b{color:var(--ink)}
+.calc .fyfrom i{display:inline-block;width:9px;height:9px;border-radius:2.5px;margin:0 7px 0 0;box-shadow:inset 0 0 0 1px rgba(20,18,22,.28)}
+/* which year: the site's segmented control, full width */
+.calc .fyt.cseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.calc .fyt button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;line-height:1.2;text-align:left;white-space:normal}
+.calc .fyt button .fys{width:18px;height:18px;border-radius:5px;font-size:11px}
+.calc .fyt button:hover{color:var(--ink)}
+.calc .fyt button:focus-visible{outline:2px solid var(--pink);outline-offset:-3px;border-radius:7px}
+/* the answer */
+.calc .bsub em i,.calc .cfind em i,.calc .fdrow em i{font-style:normal;margin:0 .28em}
+.calc main .bsub>span{font:inherit}
+.calc .cq .ba{grid-template-columns:minmax(0,1fr) auto}.calc .cq .bk dt{white-space:nowrap}
+.calc main .cq .bfind{font-size:clamp(46px,3.9vw,56px)!important}
+.calc main .cq.big .bfind,.calc main .cres.big .cfind>b{font-size:clamp(42px,3.4vw,48px)!important}
+.calc main .cq.fyxl .bfind,.calc main .cres.fyxl .cfind>b{font-size:clamp(32px,2.7vw,38px)!important}
+.calc main .fyempty .bfind,.calc main .fyempty .cfind>b{font-size:clamp(34px,3vw,42px)!important}
+.calc main .fyxl dl.bk dd:not(.fo-sub),.calc main .fyxl dl.ckpi dd:not(.fo-sub),.calc main .big dl.ckpi dd:not(.fo-sub){font-size:clamp(22px,1.8vw,26px)!important}
+.calc main .cfind em{margin-left:0}
+.calc .cres.meh .ckpi .ret dd{color:var(--ink)}
+/* the bar: gray to the fee and pink past it, as live. The colored strip above it is their low to high range */
+.calc .cbt .fyr{top:-16px;bottom:auto;height:8px;border-radius:2.5px;transition:left .2s ease-out,width .2s ease-out,background .2s}
+.calc .fyr.ok{background:var(--ok)}.calc .fyr.mid{background:var(--mid);box-shadow:inset 0 0 0 1px rgba(20,18,22,.6)}.calc .fyr.no{background:var(--no)}
+.calc .fyb .cbt .mark{top:-20px;bottom:-8px}
+.calc .cbt .fyup{left:auto;top:-20px;bottom:-4px;width:0;border-left:2px dotted var(--ink)}
+.calc .fyup2{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--body)}
+.calc .fyup2::before{content:"";display:inline-block;height:12px;border-left:2px dotted var(--ink);margin-right:8px;vertical-align:-1px}
+.calc .fyup2 b,.calc .fy2 b{color:var(--ink)}
+.calc .fyup2:empty,.calc .cres .xcf:empty{display:none}
+.calc .cres .xcf{margin:0 0 4px;font-size:13px;line-height:1.45;color:var(--body)}
+.calc .fybv{margin-top:14px}
+.calc .fy2{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--body)}
+/* how sure we are: the panel's own three columns, the current one marked in pink */
+.calc .fye ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--bx-rule)}
+.calc .fye li{position:relative;padding:11px 12px 2px 0;font-size:13px;line-height:1.4;color:#5E5766}
+.calc .fye li+li{padding-left:14px;border-left:1px solid var(--bx-rule2)}
+.calc .fye li b{display:block;margin:0 0 4px;font:500 11px/1.35 'DM Sans',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5E5766}
+.calc .fye li.on::before{content:"";position:absolute;left:0;right:14px;top:-1px;height:3px;background:var(--pink)}
+.calc .fye li.on b{color:var(--ink);font-weight:700}.calc .fye li.on{color:var(--body)}
+.calc .bact .bplay,.calc .bact button{white-space:nowrap}
+/* Go advanced: the owner's own spend, one more row */
+.calc .fyadv{margin-top:20px;padding:16px 0;border-top:1px solid var(--bx-rule2);display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:4px 16px;align-items:center}
+.calc .fyadv label{font:700 15px/1.3 'DM Sans',system-ui,sans-serif;color:var(--ink)}
+.calc .fyadv p{margin:0;font-size:13px;line-height:1.45;color:var(--body)}
+.calc .fyadv .xla{grid-column:2;grid-row:1/3}
+.calc .fyadv .fyerr{grid-column:1/-1}
+/* where the color changes, on the site's own gate line */
+.calc .fyz .csc .fill.ok{background:var(--ok)}.calc .fyz .csc .fill.mid{background:var(--mid)}.calc .fyz .csc .fill.no{background:var(--no)}
+.calc .cres .cv{margin-top:0}
+/* phone strip: the live page's three cells */
+.calc .cmini.fy3{grid-template-columns:minmax(0,1.12fr) minmax(0,.78fr) minmax(0,1.1fr)}
+.calc .cmini.fy3>div{padding-left:11px;padding-right:6px}.calc .cmini.fy3 small{letter-spacing:.05em;white-space:nowrap}
+.calc .cmini.fy3 b{white-space:nowrap;font-size:23px}
+.calc .cmini.fy3 .v{display:flex;align-items:center;gap:6px;font-size:16px;min-height:26px}.calc .cmini.fy3 .v .fys{width:17px;height:17px;border-radius:5px;font-size:10px}
+.calc .cmini.fy3.big b{font-size:20px}.calc .cmini.fy3.fyxl b{font-size:16px}.calc .cmini.fy3 .v.v{font-size:16px}
+.calc .fyempty .fyb,.calc .fyempty .fy2,.calc .fyempty .fyup2,.calc .fyempty .xcf,.calc .fyempty dl.bk,.calc .fyempty dl.ckpi,.calc .fyempty .bsub em,.calc .fyempty .cfind em,.calc .cmini.fyempty{display:none}
+/* the draft notice, in the ticker's place and colors. It goes when the page goes live */
+.fydraft{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:2px 12px;padding:11px 16px;text-align:center;font:500 13px/1.4 'DM Sans',system-ui,sans-serif;color:#4A4550;background:#F3ECDF;border-bottom:1px solid rgba(110,80,40,.15)}
+.fydraft b{font:700 11px/1.4 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B80F68}
+@media (max-width:760px){
+ .calc .fyg s{display:none}
+ .calc .fypr{grid-template-columns:minmax(0,1fr) 172px;gap:10px}.calc .fypr .bin input{font-size:28px}.calc .fypr .bin input.lg{font-size:23px}
+ .calc main .cq .bfind,.calc main .cq.big .bfind{font-size:52px!important}.calc main .cq.fyxl .bfind{font-size:42px!important}.calc main .cq.fyempty .bfind{font-size:36px!important}
+ .calc .cq .ba{grid-template-columns:minmax(0,1fr)}
+ .calc .cq .bk{grid-template-columns:1fr 1fr}.calc .cq .bk>div:first-child{padding-left:0;border-left:0}
+ .calc .fyt button{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:64px;padding:9px 10px}
+ .calc .fye ol{grid-template-columns:minmax(0,1fr)}
+ .calc .fye li,.calc .fye li+li{padding:10px 0 10px 14px;border-left:0}.calc .fye li+li{border-top:1px solid var(--bx-rule2)}
+ .calc .fye li.on::before{left:0;right:auto;top:11px;bottom:11px;width:3px;height:auto}
+ .calc .fyadv{grid-template-columns:minmax(0,1fr)}.calc .fyadv .xla{grid-column:1;grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){.calc .cbt i{transition:none}}
