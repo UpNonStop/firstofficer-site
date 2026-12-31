@@ -94,6 +94,8 @@ window.FO_KISS = {
       line: "An Austin dental practice wanted London business,",
       twist: "and the desk held both Virgin seats.",
       brief: "Two business seats to London. Show the cash price before we move.",
+      ask: "Two business seats to London.",
+      reply: "The desk held both Virgin seats.",
       past: "Last time, the desk matched their supply spend to the card that earned more.",
       seats: 2, points: 190000, taxes: 680, taxCurrency: "USD", cashFare: 12400,
       journey: [
@@ -118,6 +120,8 @@ window.FO_KISS = {
       line: "A San Diego bakery needed four Honolulu seats,",
       twist: "and the desk booked the Alaska savers.",
       brief: "Four economy seats to Honolulu for the school break.",
+      ask: "Four economy seats to Honolulu.",
+      reply: "The desk booked the Alaska savers.",
       past: "Last time, the desk showed which card should carry the flour orders.",
       seats: 4, points: 90000, taxes: 180, taxCurrency: "USD", cashFare: 3200,
       journey: [
@@ -142,6 +146,8 @@ window.FO_KISS = {
       line: "A Seattle studio wanted four Paris nights,",
       twist: "and the desk used the Hyatt points.",
       brief: "Four nights in Paris. Use the hotel points, and check the cash rate.",
+      ask: "Four nights in Paris.",
+      reply: "The desk used the Hyatt points.",
       past: "Last time, the desk read a year of card spend and marked the hotel stays.",
       seats: 1, points: 60000, taxes: 0, taxCurrency: "USD", cashFare: 2400,
       journey: [
@@ -166,6 +172,8 @@ window.FO_KISS = {
       line: "A Chicago importer asked for Tokyo first class,",
       twist: "and the desk found the ANA seat.",
       brief: "One first class seat to Tokyo for the buying trip.",
+      ask: "One first class seat to Tokyo.",
+      reply: "The desk found the ANA seat.",
       past: "Last time, the desk split the freight bills onto the card that fit them.",
       seats: 1, points: 120000, taxes: 280, taxCurrency: "USD", cashFare: 11800,
       journey: [
@@ -190,6 +198,8 @@ window.FO_KISS = {
       line: "A Denver engineering firm waited on Lisbon,",
       twist: "and the desk booked the off-peak award.",
       brief: "Two business seats to Lisbon on the off-peak dates.",
+      ask: "Two business seats to Lisbon.",
+      reply: "The desk booked the off-peak award.",
       past: "Last time, the desk found the points sitting unused after a software renewal.",
       seats: 2, points: 100000, taxes: 420, taxCurrency: "USD", cashFare: 5600,
       journey: [
@@ -214,6 +224,8 @@ window.FO_KISS = {
       line: "A Boulder outfitter accepted another gateway,",
       twist: "and the desk paired the United award.",
       brief: "Two economy seats to Reykjavik, even if the award starts in another city.",
+      ask: "Two economy seats to Reykjavik.",
+      reply: "The desk paired the United award.",
       past: "Last time, the desk showed where the gear orders were earning.",
       seats: 2, points: 60000, taxes: 140, taxCurrency: "USD", cashFare: 1680,
       positioningFare: 186,
@@ -239,6 +251,8 @@ window.FO_KISS = {
       line: "An Atlanta landscaper wanted Marrakech on a companion fare,",
       twist: "and the desk booked United.",
       brief: "Two economy seats to Marrakech, with the companion fare on the second seat.",
+      ask: "Two economy seats to Marrakech.",
+      reply: "The desk booked United.",
       past: "Last time, the desk put the fuel spend on the card that fit it.",
       seats: 2, points: 80000, taxes: 214, taxCurrency: "USD", cashFare: 3180,
       journey: [
@@ -263,6 +277,8 @@ window.FO_KISS = {
       line: "A Boston law firm wanted three New York nights,",
       twist: "and the desk used points and cash.",
       brief: "Three nights in New York. Use points and cash together if the rate holds.",
+      ask: "Three nights in New York.",
+      reply: "The desk used points and cash.",
       past: "Last time, the desk showed the travel spend that was earning the least.",
       seats: 1, points: 24000, taxes: 360, taxCurrency: "USD", cashFare: 1650,
       oopLabel: "Cash portion, share of cash",
@@ -288,6 +304,8 @@ window.FO_KISS = {
       line: "A Sacramento installer wanted Sydney with a stopover,",
       twist: "and the desk held that award.",
       brief: "Two business seats to Sydney, with a stopover on the way.",
+      ask: "Two business seats to Sydney.",
+      reply: "The desk held that award.",
       past: "Last time, the desk read the equipment spend and named the card for it.",
       seats: 2, points: 180000, taxes: 310, taxCurrency: "USD", cashFare: 9200,
       journey: [
@@ -312,6 +330,8 @@ window.FO_KISS = {
       line: "A Walla Walla winery wanted Cape Town premium economy,",
       twist: "and the desk booked both seats.",
       brief: "Two premium economy seats to Cape Town for the harvest.",
+      ask: "Two premium seats to Cape Town.",
+      reply: "The desk booked both seats.",
       past: "Last time, the desk read the barrel invoices and named the card.",
       seats: 2, points: 140000, taxes: 340, taxCurrency: "USD", cashFare: 4800,
       journey: [
@@ -336,6 +356,8 @@ window.FO_KISS = {
       line: "A Philadelphia print shop wanted Rome in shoulder season,",
       twist: "and the desk booked the saver.",
       brief: "Two economy seats to Rome in the shoulder season.",
+      ask: "Two economy seats to Rome.",
+      reply: "The desk booked the saver.",
       past: "Last time, the desk read the paper invoices and named the card that fit them.",
       seats: 2, points: 70000, taxes: 186, taxCurrency: "USD", cashFare: 2480,
       journey: [
@@ -360,6 +382,8 @@ window.FO_KISS = {
       line: "A Portland roaster wanted Buenos Aires business,",
       twist: "and the desk took the partner award.",
       brief: "Two business seats to Buenos Aires, and check the dynamic cash price.",
+      ask: "Two business seats to Buenos Aires.",
+      reply: "The desk took the partner award.",
       past: "Last time, the desk read the green coffee invoices and named the card.",
       seats: 2, points: 160000, taxes: 290, taxCurrency: "USD", cashFare: 8400,
       journey: [

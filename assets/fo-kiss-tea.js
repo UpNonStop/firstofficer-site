@@ -9,23 +9,8 @@
   var compareKey = 'iiwi';
   var compareDir = 'desc';
   function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
-  function verdictFor(score) {
-    if (score >= 75) return 'Worth it';
-    if (score >= 50) return 'Fine';
-    return 'Not worth it';
-  }
-  function markerLeft(score) {
-    var clamped = Math.max(0, Math.min(100, score));
-    var no = 1.2, fine = 0.7, yes = 1, total = no + fine + yes;
-    if (clamped < 50) return (clamped / 50) * (no / total) * 100;
-    if (clamped < 75) return ((no / total) + ((clamped - 50) / 25) * (fine / total)) * 100;
-    return (((no + fine) / total) + ((clamped - 75) / 25) * (yes / total)) * 100;
-  }
   function figures(entry) {
-    var rate = Number(DATA.earnRate) || 2;
-    var spend = Number(DATA.assumedMonthlySpend) || 10000;
     var cpp = ((entry.cashFare - entry.taxes) / entry.points) * 100;
-    var months = entry.points / (spend * rate);
     return {
       cash: usd(entry.cashFare),
       cashRaw: entry.cashFare,
@@ -34,10 +19,8 @@
       oop: ((entry.taxes / entry.cashFare) * 100).toFixed(1) + '%',
       oopRaw: (entry.taxes / entry.cashFare) * 100,
       store: usd(entry.points * 0.01),
-      ret: (rate * cpp).toFixed(1) + '¢',
-      months: months.toFixed(months % 1 ? 1 : 0),
-      spend: usd(spend),
-      rate: String(rate)
+      ret: (2 * cpp).toFixed(1) + '¢',
+      months: (entry.points / ((Number(DATA.assumedMonthlySpend) || 10000) * (Number(DATA.earnRate) || 2))).toFixed(1)
     };
   }
 
@@ -46,6 +29,16 @@
     if (cls) node.className = cls;
     if (text) node.textContent = text;
     return node;
+  }
+
+  function keepWords(text) {
+    var span = document.createElement('span');
+    var parts = String(text || '').split(/(off-peak)/g);
+    parts.forEach(function (part) {
+      if (part === 'off-peak') span.appendChild(el('span', 'kt-keep', part));
+      else if (part) span.appendChild(document.createTextNode(part));
+    });
+    return span;
   }
 
   function stampPicture(entry, big) {
@@ -93,11 +86,47 @@
     });
   }
 
+  function quietIiwi(stamp) {
+    var box = el('p', 'kt-iiwi');
+    var ring = el('span', 'kt-ring', String(stamp.iiwi.score));
+    box.appendChild(ring);
+    box.setAttribute('aria-label', 'IIWI ' + stamp.iiwi.score + ' for this redemption');
+    return box;
+  }
+
+  function receiptBlock(stamp, featured) {
+    var fig = figures(stamp);
+    var box = el('div', 'kt-receipt');
+    if (featured) box.appendChild(el('p', 'kt-receipt-label', 'The receipt'));
+    var cash = el('div');
+    cash.appendChild(el('p', 'kt-num', fig.cash));
+    cash.appendChild(el('p', 'kt-num-label', 'Cash avoided'));
+    box.appendChild(cash);
+    if (featured) {
+      var cpp = el('div');
+      cpp.appendChild(el('p', 'kt-num', fig.cpp));
+      cpp.appendChild(el('p', 'kt-num-label', 'Cents per point'));
+      box.appendChild(cpp);
+    }
+    return box;
+  }
+
+  function askBubble(stamp) {
+    var ask = el('p', 'kt-ask');
+    ask.appendChild(keepWords(stamp.ask || stamp.brief));
+    return ask;
+  }
+
+  function replyBubble(stamp) {
+    var reply = el('p', 'kt-reply');
+    reply.appendChild(keepWords(stamp.reply || stamp.past || ''));
+    return reply;
+  }
+
   function kpiTable(entry) {
     var fig = figures(entry);
     var table = el('table', 'kt-table');
-    var cap = el('caption', '', 'Booking figures, with the spend assumption labeled on its own row.');
-    table.appendChild(cap);
+    table.appendChild(el('caption', '', 'Booking figures, with the spend assumption labeled on its own row.'));
     var thead = document.createElement('thead');
     var hr = document.createElement('tr');
     var lineHead = el('th', '', 'Line');
@@ -109,16 +138,14 @@
     thead.appendChild(hr);
     table.appendChild(thead);
     var body = document.createElement('tbody');
-    var rows = [
+    [
       ['Cash avoided', fig.cash],
       ['Cents per point', fig.cpp],
       [entry.oopLabel || 'Out of pocket, share of cash', fig.oop],
       ['Card-store value at 1¢', fig.store],
       ['Return per $1 at 2 pts/$1', fig.ret],
       ['Months of spend', fig.months]
-    ];
-    if (entry.positioningFare) rows.push(['Positioning flight, paid in cash', usd(entry.positioningFare)]);
-    rows.forEach(function (row) {
+    ].forEach(function (row) {
       var tr = document.createElement('tr');
       var th = el('th', '', row[0]);
       th.setAttribute('scope', 'row');
@@ -131,47 +158,22 @@
     var ath = el('th', '', 'Assumption, labeled');
     ath.setAttribute('scope', 'row');
     assume.appendChild(ath);
-    assume.appendChild(el('td', '', fig.spend + ' a month at ' + fig.rate + ' points per $1'));
+    assume.appendChild(el('td', '', (DATA.assumedMonthlySpend ? usd(DATA.assumedMonthlySpend) : '$10,000') + ' a month at 2 points per $1'));
     body.appendChild(assume);
     table.appendChild(body);
-    var note = el('p', 'kt-note', 'The months figure uses that labeled assumption. It is not a figure from the booking. Out of pocket is the taxes, or the cash portion when the stay was points and cash. Real, not typical. Individual results vary.');
     var wrap = document.createElement('div');
     wrap.appendChild(table);
-    wrap.appendChild(note);
+    wrap.appendChild(el('p', 'kt-note', 'The months figure uses that labeled assumption. It is not a figure from the booking. Out of pocket is the taxes, or the cash portion when the stay was points and cash. Real, not typical. Individual results vary.'));
     return wrap;
   }
 
   function iiwiBlock(entry) {
-    var score = entry.iiwi.score;
-    var verdict = verdictFor(score);
-    var box = el('div', 'kt-iiwi');
-    box.appendChild(el('p', 'kt-mono', 'Is it worth it'));
-    box.appendChild(el('h2', '', 'Five pillars. One score.'));
-    var board = el('div', 'kt-iiwi-board');
-    var ring = el('div', 'kt-ring-wrap');
-    ring.innerHTML = '<svg class="kt-ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><circle cx="100" cy="100" r="82" fill="none" stroke="#FA1896" stroke-width="16"></circle></svg>';
-    var copy = el('div', 'kt-ring-copy');
-    copy.appendChild(el('p', 'kt-score', String(score)));
-    copy.appendChild(el('p', 'kt-verdict', verdict));
-    copy.appendChild(el('p', 'kt-outof', 'out of 100'));
-    ring.appendChild(copy);
-    board.appendChild(ring);
-    var bar = el('div', 'kt-verdict-bar');
-    bar.setAttribute('role', 'img');
-    bar.setAttribute('aria-label', 'Verdict bar. The sample score ' + score + ' sits in ' + verdict + '.');
-    var track = el('div', 'kt-verdict-track');
-    track.appendChild(el('span', 'kt-zone kt-zone-no', 'NOT WORTH IT'));
-    track.appendChild(el('span', 'kt-zone kt-zone-fine', 'FINE'));
-    track.appendChild(el('span', 'kt-zone kt-zone-yes', 'WORTH IT'));
-    var marker = el('i', 'kt-marker');
-    marker.style.left = markerLeft(score) + '%';
-    track.appendChild(marker);
-    bar.appendChild(track);
-    board.appendChild(bar);
+    var box = el('div', 'kt-iiwi-board');
+    box.appendChild(quietIiwi(entry));
+    box.appendChild(el('p', 'kt-note', 'The IIWI score belongs to this redemption. The score and the five pillars are mockup sample values.'));
     var list = el('ul', 'kt-pillars');
     entry.iiwi.pillars.forEach(function (pillar) {
       var li = el('li', 'kt-pillar');
-      li.setAttribute('data-tone', pillar.tone);
       li.appendChild(el('span', '', pillar.name));
       var meter = document.createElement('i');
       meter.style.setProperty('--w', pillar.score + '%');
@@ -180,19 +182,18 @@
       li.appendChild(el('b', '', String(pillar.score)));
       list.appendChild(li);
     });
-    board.appendChild(list);
-    box.appendChild(board);
-    box.appendChild(el('p', 'kt-note', 'The IIWI score belongs to this redemption. The score and the five pillars are mockup sample values.'));
+    box.appendChild(list);
     return box;
   }
 
   function steps(entry) {
     var list = el('ol', 'kt-steps');
-    (entry.journey || []).forEach(function (item, i) {
+    (entry.journey || []).forEach(function (item) {
       var li = document.createElement('li');
-      if (i >= 2) li.className = 'kt-step-hot';
-      li.appendChild(el('p', 'kt-mono', item.step));
-      li.appendChild(el('p', '', item.line));
+      li.appendChild(el('p', '', item.step));
+      var line = el('p');
+      line.appendChild(keepWords(item.line));
+      li.appendChild(line);
       list.appendChild(li);
     });
     return list;
@@ -209,26 +210,43 @@
     });
   }
 
-  function heroNumbers(stamp) {
-    var fig = figures(stamp);
-    var strip = el('div', 'kt-heroes');
-    [
-      ['Cash avoided', fig.cash, 'kt-hero-cash'],
-      ['Cents per point', fig.cpp, '']
-    ].forEach(function (row) {
-      var item = el('div', 'kt-hero-num');
-      item.appendChild(el('p', 'kt-hero-fig' + (row[2] ? ' ' + row[2] : ''), row[1]));
-      item.appendChild(el('p', 'kt-hero-cap', row[0]));
-      strip.appendChild(item);
-    });
-    return strip;
+  function spanPlan(count) {
+    var plan = [];
+    var flip = false;
+    var i = 0;
+    while (i < count) {
+      if (count - i === 1) {
+        plan.push(12);
+        break;
+      }
+      if (flip) plan.push(4, 8);
+      else plan.push(8, 4);
+      flip = !flip;
+      i += 2;
+    }
+    return plan;
   }
 
-  function storyLine(stamp) {
-    var tell = el('p', 'kt-tell');
-    tell.appendChild(document.createTextNode((stamp.line || '') + ' '));
-    tell.appendChild(el('em', '', stamp.twist || ''));
-    return tell;
+  function renderFeature(stamp) {
+    var root = document.getElementById('kt-feature');
+    if (!root) return;
+    root.innerHTML = '';
+    if (!stamp) return;
+    var article = el('article', 'kt-lead-story');
+    article.id = 'story-' + stamp.id;
+    article.setAttribute('data-story', stamp.id);
+    var art = el('div', 'kt-stamp-art');
+    art.appendChild(stampPicture(stamp, true));
+    article.appendChild(art);
+    var talk = el('div', 'kt-lead-talk');
+    talk.appendChild(el('h2', 'kt-dest', stamp.destination));
+    talk.appendChild(el('p', 'kt-who', stamp.clientType + ', ' + stamp.location));
+    talk.appendChild(askBubble(stamp));
+    talk.appendChild(replyBubble(stamp));
+    talk.appendChild(receiptBlock(stamp, true));
+    talk.appendChild(quietIiwi(stamp));
+    article.appendChild(talk);
+    root.appendChild(article);
   }
 
   function renderAlbum() {
@@ -236,30 +254,34 @@
     var count = document.getElementById('kt-count');
     if (!rail) return;
     var rows = visibleStamps();
+    var featured = rows[0] || null;
+    var rest = rows.slice(1);
+    renderFeature(featured);
     rail.innerHTML = '';
-    rows.forEach(function (stamp) {
-      var card = el('article', 'kt-stamp');
+    var spans = spanPlan(rest.length);
+    rest.forEach(function (stamp, index) {
+      var span = spans[index] || 6;
+      var large = span >= 8;
+      var card = el('article', 'kt-story ' + (large ? 'kt-story-lg' : 'kt-story-sm') + ' kt-story-span-' + span);
       card.id = 'story-' + stamp.id;
       card.setAttribute('data-story', stamp.id);
       var art = el('div', 'kt-stamp-art');
-      art.appendChild(stampPicture(stamp, false));
+      art.appendChild(stampPicture(stamp, large));
       card.appendChild(art);
-      var body = el('div', 'kt-stamp-body');
-      var caption = el('div', 'kt-stamp-caption');
-      var chip = el('span', 'kt-scorechip', String(stamp.iiwi.score));
-      chip.setAttribute('aria-label', 'IIWI ' + stamp.iiwi.score + ' for this redemption');
-      caption.appendChild(chip);
-      var ident = el('div', 'kt-stamp-ident');
-      ident.appendChild(el('h3', '', stamp.destination));
-      ident.appendChild(el('p', 'kt-stamp-meta', stamp.type + ' · ' + stamp.date));
-      caption.appendChild(ident);
-      body.appendChild(caption);
-      body.appendChild(storyLine(stamp));
-      body.appendChild(heroNumbers(stamp));
-      card.appendChild(body);
+      var talk = el('div', 'kt-story-talk');
+      talk.appendChild(el('h3', 'kt-dest', stamp.destination));
+      talk.appendChild(askBubble(stamp));
+      talk.appendChild(receiptBlock(stamp, false));
+      talk.appendChild(quietIiwi(stamp));
+      card.appendChild(talk);
       rail.appendChild(card);
     });
-    if (count) count.textContent = rows.length === 1 ? '1 stamp' : rows.length + ' stamps';
+    if (count) {
+      if (!rows.length) count.textContent = 'No stamp matches that set.';
+      else if (rows.length === 1) count.textContent = '1 stamp';
+      else count.textContent = rest.length + ' more stamps';
+    }
+    if (!rest.length && rows.length) rail.appendChild(el('p', 'kt-note', 'That set is the featured story.'));
     if (!rows.length) rail.appendChild(el('p', 'kt-note', 'No stamp matches that set.'));
   }
 
@@ -337,8 +359,7 @@
     if (!root) return;
     root.innerHTML = '';
     var table = el('table', 'kt-compare-table');
-    var cap = el('caption', '', 'Comparison of the twelve sample stamp stories.');
-    table.appendChild(cap);
+    table.appendChild(el('caption', '', 'Comparison of the twelve sample stamp stories.'));
     var thead = document.createElement('thead');
     var hr = document.createElement('tr');
     [
@@ -406,7 +427,7 @@
     var kpi = document.querySelector('[data-bali-kpis]');
     if (kpi) {
       kpi.innerHTML = '';
-      kpi.appendChild(el('p', 'kt-mono', 'The numbers'));
+      kpi.appendChild(el('p', 'kt-receipt-label', 'The receipt'));
       kpi.appendChild(kpiTable(bali));
     }
     var iiwi = document.querySelector('[data-bali-iiwi]');
