@@ -9,6 +9,8 @@ tools/*
 # the accessibility checks run on every pull request too
 !tools/check_a11y.py
 !tools/a11y_axe.mjs
+# companion widget checks run on every pull request too
+!tools/test_fo_companion.py
 hb-*.html
 # the desk chatter gate is committed: the daily feed task runs it
 !tools/desk_chatter.py

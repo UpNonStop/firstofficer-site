@@ -183,11 +183,30 @@
     }
   }
 
-  /* Card-length and Social Security shaped numbers never go into storage, even this tab's. */
+  var ASK_MAX = 1000;
+  var PII_REFUSAL = "Please don't send card numbers, account numbers, Social Security numbers, emails, phone numbers, passwords, or codes here. Ask the rewards question without those details.";
+  var SECRET_REFUSAL = "Please don't send passwords or codes here. We've removed it from our records. Change that password now to be safe.";
+
+  /* Card numbers, account numbers, SSNs, passwords and similar PII never render or leave this tab in the clear. */
   function scrub(text) {
     return String(text == null ? "" : text)
       .replace(/(?:\d[ -]?){12,19}/g, "[removed]")
-      .replace(/\b\d{3}[- ]\d{2}[- ]\d{4}\b/g, "[removed]");
+      .replace(/\b\d{3}[- ]\d{2}[- ]\d{4}\b/g, "[removed]")
+      .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, "[removed]")
+      .replace(/(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}\b/g, "[removed]")
+      .replace(/\b(?:account(?: number)?|acct)\b[:\s#-]*\d{6,17}\b/gi, "[removed]")
+      .replace(/\b(?:password|passwd|pin|cvv|cvc|otp|one[-\s]?time(?: code)?)\b.*$/gi, "[removed]");
+  }
+
+  function hasPii(text) {
+    var raw = String(text == null ? "" : text);
+    return scrub(raw) !== raw;
+  }
+
+  function piiRefusal(text) {
+    return /\b(?:password|passwd|pin|cvv|cvc|otp|one[-\s]?time(?: code)?)\b/i.test(String(text || ""))
+      ? SECRET_REFUSAL
+      : PII_REFUSAL;
   }
 
   function saveSession() {
@@ -969,7 +988,7 @@
 
   function historyPayload() {
     return state.turns.slice(-6).map(function (t) {
-      return { q: t.q, answer: String(t.answer || "").replace(/<[^>]+>/g, "") };
+      return { q: scrub(t.q), answer: scrub(String(t.answer || "").replace(/<[^>]+>/g, "")) };
     });
   }
 
@@ -977,7 +996,7 @@
     if (!data || typeof data !== "object") return null;
     var answer = data.answer || data.text || data.message || data.reply;
     if (!answer) return null;
-    var link = data.link || (manifest.links && manifest.links.calc);
+    var link = data.linkCard || data.link || (manifest.links && manifest.links.calc);
     if (typeof link === "string") {
       link = {
         title: data.linkTitle || "Open",
@@ -989,11 +1008,11 @@
       };
     }
     return {
-      q: question,
+      q: scrub(question),
       answer: String(answer),
       shortAnswer: String(data.shortAnswer || answer),
       link: link,
-      followUps: Array.isArray(data.followUps) ? data.followUps.slice(0, 2) : (page.questions || []).slice(0, 2).map(function (x) { return x.shortQ || x.q; })
+      followUps: Array.isArray(data.followUps) ? data.followUps.slice(0, 3) : (page.questions || []).slice(0, 2).map(function (x) { return x.shortQ || x.q; })
     };
   }
 
@@ -1148,7 +1167,7 @@
   function pendingHtml() {
     return (
       '<div class="foc-turn" data-foc-pending>' +
-        '<div class="foc-asked-wrap"><div class="foc-asked">' + esc(state.pending) + "</div></div>" +
+        '<div class="foc-asked-wrap"><div class="foc-asked">' + esc(scrub(state.pending)) + "</div></div>" +
         '<p class="foc-status">Checking the desk…</p>' +
       "</div>"
     );
@@ -1199,7 +1218,7 @@
           return (
             (idx && item.page !== before ? pageDivider("On " + pageLabel(item.page)) : "") +
             '<div class="foc-turn" data-foc-turn="' + idx + '">' +
-              '<div class="foc-asked-wrap"><div class="foc-asked">' + esc(item.q) + "</div></div>" +
+              '<div class="foc-asked-wrap"><div class="foc-asked">' + esc(scrub(item.q)) + "</div></div>" +
               '<p class="foc-answer">' + sanitizeAnswer(item.answer) + "</p>" +
               linkCard(item, false) +
             "</div>"
@@ -1213,7 +1232,7 @@
         } else {
           var last = lastTurn();
           var followUps = (last.followUps && last.followUps.length)
-            ? last.followUps.slice(0, 2)
+            ? last.followUps.slice(0, 3)
             : page.questions.filter(function (x) { return x.q !== last.q; }).slice(0, 2).map(function (x) { return x.shortQ || x.q; });
           tailHtml = '<div class="foc-more"><div class="foc-section-label" style="margin:0 0 2px;">Keep exploring</div>' +
             followUps.map(function (fq) {
@@ -1246,9 +1265,10 @@
             '<div class="foc-body" data-foc-body>' + bodyHtml + "</div>" +
             '<div class="foc-composer">' +
               '<form class="foc-form" data-foc-form>' +
-                '<label class="foc-sr" for="foc-input">Ask First Officer a question</label><input id="foc-input" class="foc-input" type="text" data-foc-input placeholder="Ask First Officer anything..." autocomplete="off" maxlength="280" aria-label="Ask First Officer a question" />' +
+                '<label class="foc-sr" for="foc-input">Ask First Officer a question</label><input id="foc-input" class="foc-input" type="text" data-foc-input placeholder="Ask First Officer anything..." autocomplete="off" maxlength="' + ASK_MAX + '" aria-label="Ask First Officer a question" />' +
                 '<button type="submit" class="foc-send"' + (state.busy ? " disabled" : "") + ">Ask</button>" +
               "</form>" +
+              '<p class="foc-count" data-foc-count hidden></p>' +
               '<p class="foc-disclosure" data-foc-disclosure>' + esc(DISCLOSURE) + "</p>" +
             "</div>" +
           "</section>" +
@@ -1299,10 +1319,24 @@
           (state.noteSeen ? '<p class="foc-opener foc-mob-opener">' + esc(page.opener) + "</p>" : "") +
           '<div class="foc-mob-prompts">' + promptButtons(true) + "</div>";
       } else {
+        var mobileFollowUps = (active.followUps && active.followUps.length)
+          ? active.followUps.slice(0, 3)
+          : [];
         bodyHtml =
           complianceNoticeHtml(true) +
+          '<div class="foc-asked-wrap"><div class="foc-asked">' + esc(scrub(active.q)) + "</div></div>" +
           '<p class="foc-mob-answer">' + sanitizeAnswer(active.shortAnswer || active.answer) + "</p>" +
-          linkCard(active, true);
+          linkCard(active, true) +
+          (mobileFollowUps.length
+            ? '<div class="foc-more foc-mob-more"><div class="foc-section-label" style="margin:0 0 2px;">Keep exploring</div>' +
+              mobileFollowUps.map(function (fq) {
+                return (
+                  '<button type="button" class="foc-more-btn" data-foc-followup="' + esc(fq) + '">' +
+                    "<span>" + esc(fq) + "</span>" + ICONS.chev +
+                  "</button>"
+                );
+              }).join("") + "</div>"
+            : "");
       }
       inner =
         '<section class="foc-mob-card' + (answerView ? " is-answer" : "") + motionClass() + '" data-advisor-surface role="dialog" aria-modal="false" aria-label="First Officer Companion">' +
@@ -1322,9 +1356,10 @@
           '<div class="foc-mob-body">' + bodyHtml + "</div>" +
           '<div class="foc-mob-composer">' +
             '<form class="foc-mob-form" data-foc-form>' +
-              '<label class="foc-sr" for="foc-mob-input">Ask First Officer a question</label><input id="foc-mob-input" class="foc-mob-input" type="text" data-foc-input placeholder="Ask First Officer..." autocomplete="off" maxlength="280" aria-label="Ask First Officer a question" />' +
+              '<label class="foc-sr" for="foc-mob-input">Ask First Officer a question</label><input id="foc-mob-input" class="foc-mob-input" type="text" data-foc-input placeholder="Ask First Officer..." autocomplete="off" maxlength="' + ASK_MAX + '" aria-label="Ask First Officer a question" />' +
               '<button type="submit" class="foc-mob-send"' + (state.busy ? " disabled" : "") + ">Ask</button>" +
             "</form>" +
+              '<p class="foc-count" data-foc-count hidden></p>' +
               '<p class="foc-disclosure foc-mob-disclosure" data-foc-disclosure>' + esc(DISCLOSURE) + "</p>" +
           "</div>" +
         "</section>";
@@ -1371,10 +1406,21 @@
   }
 
   function handleQuestion(raw, fromChip) {
-    var q = String(raw || "").trim();
-    if (!q || state.busy) return;
+    var original = String(raw || "").trim();
+    var q = scrub(original);
+    if (!original || state.busy) return;
     settleNote(false);
     state.noteOpen = false;
+    if (hasPii(original)) {
+      pushTurn({
+        q: q,
+        answer: piiRefusal(original),
+        shortAnswer: piiRefusal(original),
+        link: (manifest.links && manifest.links.trust) || (manifest.links && manifest.links.calc),
+        followUps: ["How does read-only access work?", "What happens on the 20-min call?"]
+      }, false);
+      return;
+    }
     if (fromChip) {
       var exact = findPreloaded(q);
       if (exact) {
@@ -1496,10 +1542,47 @@
       render(true);
     });
     var input = root.querySelector("[data-foc-input]");
-    if (input) input.addEventListener("input", function () {
-      state.draft = input.value;
-      saveSession();
-    });
+    if (input) {
+      function paintCount(note) {
+        var el = root.querySelector("[data-foc-count]");
+        if (!el) return;
+        var n = input.value.length;
+        if (note) {
+          el.hidden = false;
+          el.textContent = note;
+          el.classList.add("is-limit");
+          return;
+        }
+        if (n < ASK_MAX - 80) {
+          el.hidden = true;
+          el.textContent = "";
+          el.classList.remove("is-limit");
+          return;
+        }
+        el.hidden = false;
+        el.classList.toggle("is-limit", n >= ASK_MAX);
+        el.textContent = n + " of " + ASK_MAX + " characters";
+      }
+      input.addEventListener("input", function () {
+        state.draft = input.value;
+        paintCount("");
+        saveSession();
+      });
+      input.addEventListener("paste", function (e) {
+        var paste = "";
+        try { paste = (e.clipboardData || window.clipboardData).getData("text") || ""; } catch (err) {}
+        var start = input.selectionStart || 0;
+        var end = input.selectionEnd || 0;
+        var next = input.value.slice(0, start) + paste + input.value.slice(end);
+        if (next.length <= ASK_MAX) return;
+        e.preventDefault();
+        input.value = next.slice(0, ASK_MAX);
+        state.draft = input.value;
+        paintCount("That message was longer than " + ASK_MAX + " characters, so the extra text was not added.");
+        saveSession();
+      });
+      paintCount("");
+    }
     var noteToggle = root.querySelector("[data-foc-note-toggle]");
     if (noteToggle) {
       noteToggle.addEventListener("click", function () { setNoteOpen(!state.noteOpen); });

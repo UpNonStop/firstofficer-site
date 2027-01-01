@@ -28,3 +28,5 @@ jobs:
         run: python3 tools/check_shots.py
       - name: Public pages meet the static accessibility checks
         run: python3 tools/check_a11y.py
+      - name: Companion widget masks PII and honors link cards
+        run: python3 tools/test_fo_companion.py
