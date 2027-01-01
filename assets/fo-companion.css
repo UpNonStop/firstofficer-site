@@ -899,6 +899,14 @@ body.foc-launcher-dragging .foc-launcher {
   right: -7px;
 }
 
+.foc-dock[data-foc-corner="tr"] .foc-launcher-dismiss,
+.foc-dock[data-foc-corner="tl"] .foc-launcher-dismiss,
+.foc-mob-dock.is-min[data-foc-corner="tr"] .foc-launcher-dismiss,
+.foc-mob-dock.is-min[data-foc-corner="tl"] .foc-launcher-dismiss {
+  top: auto;
+  bottom: -46px;
+}
+
 .foc-whisper-dismiss {
   appearance: none;
   position: absolute;
@@ -966,8 +974,9 @@ body.foc-launcher-dragging .foc-launcher {
 .foc-launcher-dismiss {
   appearance: none;
   position: absolute;
-  top: 2px;
-  left: -46px;
+  /* Sit above the round button so Hide never covers the invitation question. */
+  top: -46px;
+  left: 2px;
   width: 44px;
   height: 44px;
   padding: 0;
