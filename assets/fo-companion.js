@@ -3,7 +3,7 @@
   "use strict";
 
   var ENDPOINT_DEFAULT = "https://cuzuzzbezswvejnoskum.supabase.co/functions/v1/fo-web-companion";
-  var TIMEOUT_DEFAULT = 3500;
+  var TIMEOUT_DEFAULT = 12000;
   var DESKTOP_MQ = "(min-width: 960px)";
   var COMPANION_ALLOW_BANK_NAMES = false;
   var HYATT_TRANSFER_NOTE = "Some bank points move to World of Hyatt. The rate can depend on the card, so check it before you move anything.";
@@ -955,12 +955,50 @@
     return host === "firstofficer.upnonstop.com" || /(^|\.)upnonstop\.com$/.test(host);
   }
 
+  var liveFails = 0;
+  var liveCtrl = null;
+
   function liveDisabled() {
     try { return sessionStorage.getItem("fo-companion-live") === "off"; } catch (e) { return false; }
   }
 
   function markLiveOff() {
     try { sessionStorage.setItem("fo-companion-live", "off"); } catch (e) {}
+  }
+
+  function noteLiveSuccess() {
+    liveFails = 0;
+  }
+
+  function noteLiveFailure() {
+    liveFails += 1;
+    if (liveFails >= 2) markLiveOff();
+  }
+
+  function complianceHasFlag(flags, name) {
+    if (Array.isArray(flags)) {
+      for (var i = 0; i < flags.length; i++) {
+        if (flags[i] === name) return true;
+      }
+      return false;
+    }
+    return flags === name;
+  }
+
+  function serviceSaysOff(data) {
+    if (!data || typeof data !== "object") return false;
+    if (data.live === false || data.off === true || data.enabled === false || data.disabled === true) return true;
+    return complianceHasFlag(data.complianceFlags, "companion_dark") || complianceHasFlag(data.complianceFlags, "budget_cap");
+  }
+
+  function cancelAsk() {
+    state.askSeq += 1;
+    state.busy = false;
+    state.pending = "";
+    if (liveCtrl) {
+      try { liveCtrl.abort(); } catch (e) {}
+      liveCtrl = null;
+    }
   }
 
   function timeoutMs() {
@@ -1002,6 +1040,7 @@
       return Promise.resolve(localAnswer(question));
     }
     var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    liveCtrl = ctrl;
     var timedOut = false;
     var timer = setTimeout(function () { timedOut = true; if (ctrl) ctrl.abort(); }, timeoutMs());
     var body = {
@@ -1021,11 +1060,22 @@
       if (!res.ok) throw new Error("companion http " + res.status);
       return res.json();
     }).then(function (data) {
+      if (serviceSaysOff(data)) {
+        markLiveOff();
+        return localAnswer(question);
+      }
       var norm = normalizeRemote(data, question);
       if (!norm) throw new Error("companion empty");
+      noteLiveSuccess();
       return norm;
     }).catch(function (err) {
-      function fallBack() { markLiveOff(); return localAnswer(question); }
+      function fallBack() {
+        if (!state.open || !state.busy) return localAnswer(question);
+        noteLiveFailure();
+        return localAnswer(question);
+      }
+      if (leaving || !state.open || !state.busy) return localAnswer(question);
+      if (!timedOut && err && err.name === "AbortError") return localAnswer(question);
       if (timedOut || !(err instanceof TypeError)) return fallBack();
       /* Leaving the page cancels the request too. Wait a beat: if we are on our way out, the next page asks again. */
       return new Promise(function (resolve) {
@@ -1033,6 +1083,7 @@
       });
     }).then(function (result) {
       clearTimeout(timer);
+      if (liveCtrl === ctrl) liveCtrl = null;
       return result;
     });
   }
@@ -1149,7 +1200,10 @@
     return (
       '<div class="foc-turn" data-foc-pending>' +
         '<div class="foc-asked-wrap"><div class="foc-asked">' + esc(state.pending) + "</div></div>" +
-        '<p class="foc-status">Checking the desk…</p>' +
+        '<p class="foc-status" role="status" aria-live="polite">' +
+          '<span class="foc-typing-cap" aria-hidden="true"><span></span><span></span><span></span></span>' +
+          "Checking the desk…" +
+        "</p>" +
       "</div>"
     );
   }
@@ -1413,6 +1467,7 @@
 
   function closeBox() {
     settleNote(true);
+    cancelAsk();
     state.open = false;
     state.noteOpen = false;
     render(false);
@@ -1472,6 +1527,7 @@
         e.stopPropagation();
         markLauncherHidden();
         stopWhisperLoop();
+        cancelAsk();
         state.open = false;
         render(false);
       });

@@ -1093,6 +1093,16 @@ body.foc-launcher-dragging .foc-launcher {
   font-size: 12px;
   color: var(--foc-muted);
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.foc-status .foc-typing-cap {
+  position: static;
+  top: auto;
+  right: auto;
+  box-shadow: none;
 }
 
 /* Mobile porcelain card */

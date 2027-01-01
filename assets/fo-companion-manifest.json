@@ -1,7 +1,7 @@
 {
   "version": 11,
   "endpoint": "https://cuzuzzbezswvejnoskum.supabase.co/functions/v1/fo-web-companion",
-  "timeoutMs": 3500,
+  "timeoutMs": 12000,
   "assetBase": "",
   "avatar": "img/fo-av.png",
   "exclude": [
